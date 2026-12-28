@@ -1,0 +1,14 @@
+{
+  "name": "qala-otel",
+  "version": "1.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Qala Otel: bron, qəbul, hesab, təmizlik və gecə auditi",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "emr": "node src/emr/emrler.ts",
+    "test": "node --test --test-isolation=none \"test/*.test.ts\""
+  }
+}

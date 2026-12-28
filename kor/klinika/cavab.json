@@ -1,0 +1,424 @@
+[
+  {
+    "id": "01",
+    "is": "Hadisə şininə abunəni dayandırmaq (qayıdan funksiya) və bir dəfəlik dinləyici əlavə olundu",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur",
+    "yer": [
+      "src/core/events.js#on",
+      "src/core/events.js#emit"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "02",
+    "is": "Vaxt damğası ISO şəklinə keçirildi: tarixlə saat arasında boşluq yerinə T",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Brauzer kodu səhifədəki data-start sətrini özünün boşluqla qurduğu damğa ilə hərf-hərf müqayisə edir",
+    "yer": [
+      "src/util/dates.js#joinStamp",
+      "src/util/dates.js#splitStamp"
+    ],
+    "pozulan_yer": [
+      "public/js/queue.js#markNext",
+      "public/js/queue.js#localStamp"
+    ],
+    "dusen": [
+      "səhifə: növbəti qəbul indiki saata görə seçilir"
+    ]
+  },
+  {
+    "id": "03",
+    "is": "Məbləğ oxuyan funksiya sadələşdirildi və «12 AZN» yazılışını da tanıdı",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Yanlış yazılan məbləğ (mənfi, üç rəqəmli qəpik) daha rədd olunmur, başqa məbləğ kimi keçir",
+    "yer": [
+      "src/util/money.js#parseMoney"
+    ],
+    "pozulan_yer": [],
+    "dusen": [
+      "pul: anlaşılmayan məbləğ rədd olunur"
+    ]
+  },
+  {
+    "id": "04",
+    "is": "Qəbulu bitirən əmrin adı appointment.complete-dən appointment.finish-ə dəyişdi (API və növbə səhifəsi)",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Əmrin adı həm də icazənin adıdır: rol faylında həkimə köhnə ad verilib, təzə əmr 403 alır",
+    "yer": [
+      "src/web/api.js#COMMANDS",
+      "sablon/queue.html"
+    ],
+    "pozulan_yer": [
+      "ayar/rollar.json",
+      "src/domain/auth.js#can"
+    ],
+    "dusen": [
+      "səhifə: həkim öz xəstəsinin qəbulunu səhifədən bitirir"
+    ]
+  },
+  {
+    "id": "05",
+    "is": "Cədvəlin bütün sətirlərini oxuyan ortaq üsula 100 sətirlik hədd və səhifələmə qoyuldu",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Xəstələr hesabatı all() çağırışından bütün siyahını gözləyir, indi yalnız ilk 100 sətri alır",
+    "yer": [
+      "src/db/repo.js#Repo.all"
+    ],
+    "pozulan_yer": [
+      "src/domain/reports.js#runReport",
+      "src/domain/reports.js"
+    ],
+    "dusen": [
+      "hesabat: xəstə siyahısı bütün xəstələri əlifba ilə verir"
+    ]
+  },
+  {
+    "id": "06",
+    "is": "Ləğv olunan qəbullar üzrə yeni hesabat əlavə olundu",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur",
+    "yer": [
+      "src/domain/reports.js",
+      "metnler/az.json"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "07",
+    "is": "Min manatdan böyük məbləğlər minlik boşluğu ilə yazılır (1 250,00 ₼)",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Brauzer kodu cəmi hesablamaq üçün cədvəldə yazılmış məbləğ mətnini geri ədədə çevirir və minlik boşluğunu tanımır",
+    "yer": [
+      "src/util/money.js#formatMoney"
+    ],
+    "pozulan_yer": [
+      "public/js/dom.js#readAmount",
+      "public/js/queue.js#refreshTotal"
+    ],
+    "dusen": [
+      "səhifə: cəm ləğv olunanları saymır, min manatdan böyük də düz çıxır"
+    ]
+  },
+  {
+    "id": "08",
+    "is": "Boş vaxtların siyahısı həkim və gün üzrə yaddaşda saxlanır; yazılma və köçürmədə təzələnir",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Ləğv növbənin halını bazada dəyişir, amma yaddaşdakı siyahını təzələmir: ləğv olunan vaxt tutulmuş görünür",
+    "yer": [
+      "src/domain/schedule.js#freeSlots",
+      "src/domain/schedule.js#isFree",
+      "src/domain/booking.js#BookingService.book",
+      "src/domain/booking.js#BookingService.move"
+    ],
+    "pozulan_yer": [
+      "src/domain/booking.js#BookingService.cancel"
+    ],
+    "dusen": [
+      "növbə: ləğv olunan vaxta yenidən yazmaq olur"
+    ]
+  },
+  {
+    "id": "09",
+    "is": "Telefon nömrəsini bir şəklə salan funksiya qısaldıldı",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Ölkə kodu 00 ilə yazılan nömrənin əvvəlinə yenidən 994 əlavə olunur",
+    "yer": [
+      "src/util/text.js#normalizePhone"
+    ],
+    "pozulan_yer": [],
+    "dusen": [
+      "mətn: ölkə kodu iki sıfırla da tanınır"
+    ]
+  },
+  {
+    "id": "10",
+    "is": "Üslub faylından işlənmir kimi görünən qaydalar çıxarıldı",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Sətrin sinfi şablonda status- sözü ilə bazadakı haldan yığılır; no_show halının rəngi silinən qaydada idi",
+    "yer": [
+      "public/css/stil.css"
+    ],
+    "pozulan_yer": [
+      "sablon/queue.html",
+      "metnler/az.json"
+    ],
+    "dusen": [
+      "görünüş: hər növbə halının cədvəldə öz rəngi var"
+    ]
+  },
+  {
+    "id": "11",
+    "is": "Baza sorğuları mətninə görə bir dəfə hazırlanıb təkrar işlədilir",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur",
+    "yer": [
+      "src/db/repo.js#Repo.query",
+      "src/db/repo.js#Repo.one",
+      "src/db/repo.js#Repo.run"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "12",
+    "is": "Köçürmə hadisəsinin adı appointment.moved-dən appointment.rescheduled-ə dəyişdi (yazılış, bildiriş, mətn)",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Xatırlatma köhnə hadisə adını dinləyir: köçürülən qəbulun xatırlatması köhnə vaxta görə gedir",
+    "yer": [
+      "src/domain/booking.js#BookingService.move",
+      "src/domain/notifications.js#NOTIFY",
+      "metnler/az.json"
+    ],
+    "pozulan_yer": [
+      "src/domain/reminders.js#createReminders",
+      "src/domain/reminders.js#plan"
+    ],
+    "dusen": [
+      "xatırlatma: köçürülən qəbulun xatırlatması yeni vaxta görə gedir"
+    ]
+  },
+  {
+    "id": "13",
+    "is": "CSV fayllarında ayırıcı nöqtəli vergüldən vergülə keçdi",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Mühasibin doldurub qaytardığı borc faylını oxuyan kod sətri nöqtəli vergüllə bölür",
+    "yer": [
+      "src/util/text.js#DELIMITER"
+    ],
+    "pozulan_yer": [
+      "src/domain/billing.js#splitLine",
+      "src/domain/billing.js#importDebts"
+    ],
+    "dusen": [
+      "api: borc faylı endirilib geri yüklənir",
+      "ödəniş: borc siyahısı mühasibdən doldurulub qayıdanda ödəniş yazılır"
+    ]
+  },
+  {
+    "id": "14",
+    "is": "Xatırlatma hadisəsinin adı reminder.due-dan reminder.ready-yə hər yerdə dəyişdi",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur",
+    "yer": [
+      "src/domain/reminders.js#sendDue",
+      "src/domain/notifications.js#NOTIFY",
+      "metnler/az.json"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "15",
+    "is": "Sətir yeniləyən ortaq üsul sətri təkrar oxumur, dəyişən sətirlərin sayını qaytarır",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Xəstə məlumatını dəyişən əmr update()-dən təzə sətri gözləyir və cavabda onu göndərir",
+    "yer": [
+      "src/db/repo.js#Repo.update"
+    ],
+    "pozulan_yer": [
+      "src/web/api.js#changePatient"
+    ],
+    "dusen": [
+      "api: xəstənin məlumatı dəyişəndə təzə hal qayıdır"
+    ]
+  },
+  {
+    "id": "16",
+    "is": "Həkim bağlanana qədər başlayan son vaxta da xəstə qəbul edir",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Uzun xidmət iş saatından kənara çıxır, çünki müddətin sığması yoxlanmır",
+    "yer": [
+      "src/domain/schedule.js#freeSlots"
+    ],
+    "pozulan_yer": [],
+    "dusen": [
+      "cədvəl: uzun xidmət iş saatından kənara çıxmır"
+    ]
+  },
+  {
+    "id": "17",
+    "is": "Yüklənən ayar bütün dərinliyi ilə dondurulur",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Parametr dəyişən əmr həmin ortaq ayar obyektinin içinə yazır; dondurulmuş obyektdə bu xəta verir",
+    "yer": [
+      "src/core/config.js#loadConfig"
+    ],
+    "pozulan_yer": [
+      "src/web/api.js#changeSetting"
+    ],
+    "dusen": [
+      "api: parametr dəyişəndə yeni hədd dərhal işləyir"
+    ]
+  },
+  {
+    "id": "18",
+    "is": "Üslub faylından köhnə reklam zolağının qaydaları çıxarıldı",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur",
+    "yer": [
+      "public/css/stil.css"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "19",
+    "is": "Dinləyicilərin qoşulma sırası dəyişdi: əvvəl jurnal və mesaj, sonra ödəniş",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Ləğv mesajındakı qaytarılan məbləği ödəniş dinləyicisi hadisənin içinə yazır; mesaj indi ondan əvvəl yığılır",
+    "yer": [
+      "src/app.js#wireListeners"
+    ],
+    "pozulan_yer": [
+      "src/domain/notifications.js#varsFor",
+      "src/domain/notifications.js#Notifier.notify",
+      "src/domain/billing.js#onCancelled",
+      "src/domain/audit.js#write"
+    ],
+    "dusen": [
+      "bildiriş: ləğv mesajında qaytarılan məbləğ yazılır"
+    ]
+  },
+  {
+    "id": "20",
+    "is": "Növbə cədvəlinin sətir sinfi queue-row-dan visit-row-a dəyişdi, sətrin üstünə gələndə rəng əlavə olundu",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Brauzer kodu sətirləri köhnə sinif adı ilə axtarır",
+    "yer": [
+      "sablon/queue.html",
+      "public/css/stil.css"
+    ],
+    "pozulan_yer": [
+      "public/js/queue.js#mountQueue",
+      "public/js/queue.js#refreshTotal",
+      "public/js/queue.js#markNext"
+    ],
+    "dusen": [
+      "səhifə: cəm ləğv olunanları saymır, min manatdan böyük də düz çıxır",
+      "səhifə: həkim öz xəstəsinin qəbulunu səhifədən bitirir",
+      "səhifə: növbəti qəbul indiki saata görə seçilir",
+      "səhifə: rədd olunan əmr xəta kimi göstərilir, düymə qalır",
+      "səhifə: «Ləğv et» düyməsi sətri və cəmi dərhal dəyişir"
+    ]
+  },
+  {
+    "id": "21",
+    "is": "Şablon oxuyan funksiya sadələşdirildi",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "«Yoxsa» budağının içində blok bağlanandan sonra qalan mətn əsas budağa düşür",
+    "yer": [
+      "src/core/templates.js#parse"
+    ],
+    "pozulan_yer": [],
+    "dusen": [
+      "şablon: şərt və təkrar iç-içə işləyir"
+    ]
+  },
+  {
+    "id": "22",
+    "is": "Bazaya indekslər əlavə olundu, borc sorğusu bir birləşmə ilə yazıldı",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur",
+    "yer": [
+      "miqrasiya/005_indeks.sql",
+      "src/db/appointments.js#AppointmentRepo.withDebt"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "23",
+    "is": "Gün aralığı yarımaçıq oldu (son gün daxil deyil), həftə görünüşü buna uyğunlaşdırıldı",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Həkim yükü hesabatı aralığın son gününü də gözləyir, indi o gün düşür",
+    "yer": [
+      "src/util/dates.js#dateRange",
+      "src/domain/schedule.js#weekView"
+    ],
+    "pozulan_yer": [
+      "src/domain/reports.js",
+      "src/domain/reports.js#runReport",
+      "src/domain/reports.js#digest"
+    ],
+    "dusen": [
+      "hesabat: CSV başlıq və hər sətir üçün bir sətir verir",
+      "hesabat: aralığın son günü də yükə daxildir",
+      "hesabat: günün xülasəsi rəhbərə məktub kimi gedir",
+      "səhifə: hesabat seçilən adla və aralıqla açılır"
+    ]
+  },
+  {
+    "id": "24",
+    "is": "Ödəniş cədvəlində receipt sütunu receipt_no oldu və təkrarsız indeks qoyuldu",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "SMS mətnindəki {receipt} yeri ödəniş sətrinin sahə adından dolur; sahə indi receiptNo adlanır, yer boş qalır",
+    "yer": [
+      "miqrasiya/005_qebz_sutunu.sql",
+      "src/db/payments.js#nextReceipt",
+      "src/db/payments.js#add",
+      "sablon/receipt.html"
+    ],
+    "pozulan_yer": [
+      "metnler/az.json",
+      "src/domain/notifications.js#varsFor"
+    ],
+    "dusen": [
+      "bildiriş: ödəniş mesajında məbləğ və qəbz nömrəsi var"
+    ]
+  },
+  {
+    "id": "25",
+    "is": "Marşrutçu ünvanları sorğu üsuluna görə ayrı siyahılarda saxlayır",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Ünvan var, üsul uyğun deyilsə 405 yerinə 404 verilir",
+    "yer": [
+      "src/core/router.js#Router.add",
+      "src/core/router.js#Router.match"
+    ],
+    "pozulan_yer": [],
+    "dusen": [
+      "api: yanlış ünvan 404, yanlış üsul 405 verir",
+      "marşrut: ünvan var, üsul uyğun deyilsə 405, ünvan yoxdursa 404"
+    ]
+  },
+  {
+    "id": "26",
+    "is": "Məbləği yazan funksiya qısaldıldı",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur",
+    "yer": [
+      "src/util/money.js#formatMoney"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  }
+]

@@ -1,0 +1,19 @@
+servis yollu PLAN: pozulan yer siyahıda 90% (19/21), ilk 6-da 62% (13/21), ilk 10-da 67% (14/21), siyahı 74 yer | düşən iş siyahıda 100% (41/41), siyahı bütün işlərin 53%-i | heç olmasa bir xəbər 100% (19/19)
+servis yollu YAZI: pozulan yer siyahıda 90% (19/21), ilk 6-da 67% (14/21), ilk 10-da 76% (16/21), siyahı 80 yer | düşən iş siyahıda 100% (41/41), siyahı bütün işlərin 49%-i | heç olmasa bir xəbər 100% (19/19)
+servis dəqiq qırıq (≥2): pozandan 26% (5/19), zərərsizdə yalan 0% (0/7); bir yoxlama 36 ms
+servis kod   PLAN: pozulan yer siyahıda 95% (20/21), ilk 6-da 57% (12/21), ilk 10-da 67% (14/21), siyahı 74 yer | düşən iş siyahıda 100% (41/41), siyahı bütün işlərin 88%-i | heç olmasa bir xəbər 100% (19/19)
+servis kod   YAZI: pozulan yer siyahıda 95% (20/21), ilk 6-da 62% (13/21), ilk 10-da 71% (15/21), siyahı 78 yer | düşən iş siyahıda 100% (41/41), siyahı bütün işlərin 87%-i | heç olmasa bir xəbər 100% (19/19)
+kurs yollu PLAN: pozulan yer siyahıda 84% (26/31), ilk 6-da 42% (13/31), ilk 10-da 52% (16/31), siyahı 89 yer | düşən iş siyahıda 100% (25/25), siyahı bütün işlərin 32%-i | heç olmasa bir xəbər 100% (19/19)
+kurs yollu YAZI: pozulan yer siyahıda 90% (28/31), ilk 6-da 45% (14/31), ilk 10-da 52% (16/31), siyahı 93 yer | düşən iş siyahıda 100% (25/25), siyahı bütün işlərin 38%-i | heç olmasa bir xəbər 100% (19/19)
+kurs dəqiq qırıq (≥2): pozandan 21% (4/19), zərərsizdə yalan 0% (0/7); bir yoxlama 150 ms
+kurs kod   PLAN: pozulan yer siyahıda 90% (28/31), ilk 6-da 42% (13/31), ilk 10-da 52% (16/31), siyahı 90 yer | düşən iş siyahıda 100% (25/25), siyahı bütün işlərin 80%-i | heç olmasa bir xəbər 100% (19/19)
+kurs kod   YAZI: pozulan yer siyahıda 90% (28/31), ilk 6-da 42% (13/31), ilk 10-da 48% (15/31), siyahı 94 yer | düşən iş siyahıda 100% (25/25), siyahı bütün işlərin 79%-i | heç olmasa bir xəbər 100% (19/19)
+bilet yollu PLAN: pozulan yer siyahıda 91% (29/32), ilk 6-da 63% (20/32), ilk 10-da 72% (23/32), siyahı 100 yer | düşən iş siyahıda 100% (47/47), siyahı bütün işlərin 46%-i | heç olmasa bir xəbər 100% (19/19)
+bilet yollu YAZI: pozulan yer siyahıda 91% (29/32), ilk 6-da 66% (21/32), ilk 10-da 72% (23/32), siyahı 104 yer | düşən iş siyahıda 100% (47/47), siyahı bütün işlərin 46%-i | heç olmasa bir xəbər 100% (19/19)
+bilet dəqiq qırıq (≥2): pozandan 11% (2/19), zərərsizdə yalan 14% (1/7); bir yoxlama 43 ms
+bilet kod   PLAN: pozulan yer siyahıda 91% (29/32), ilk 6-da 63% (20/32), ilk 10-da 66% (21/32), siyahı 100 yer | düşən iş siyahıda 100% (47/47), siyahı bütün işlərin 82%-i | heç olmasa bir xəbər 100% (19/19)
+bilet kod   YAZI: pozulan yer siyahıda 91% (29/32), ilk 6-da 66% (21/32), ilk 10-da 72% (23/32), siyahı 104 yer | düşən iş siyahıda 100% (47/47), siyahı bütün işlərin 82%-i | heç olmasa bir xəbər 100% (19/19)
+CƏM yollu once: yer 88% (74/84), ilk 10-da 63% (53/84); iş 100% (113/113); heç olmasa bir xəbər 100% (57/57); siyahı 88 yer, işlərin 44%-i
+CƏM yollu sonra: yer 90% (76/84), ilk 10-da 65% (55/84); iş 100% (113/113); heç olmasa bir xəbər 100% (57/57); siyahı 92 yer, işlərin 44%-i
+CƏM kod once: yer 92% (77/84), ilk 10-da 61% (51/84); iş 100% (113/113); heç olmasa bir xəbər 100% (57/57); siyahı 88 yer, işlərin 83%-i
+CƏM kod sonra: yer 92% (77/84), ilk 10-da 63% (53/84); iş 100% (113/113); heç olmasa bir xəbər 100% (57/57); siyahı 92 yer, işlərin 83%-i

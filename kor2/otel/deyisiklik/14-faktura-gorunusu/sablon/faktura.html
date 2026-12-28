@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{dil}}">
+<head>
+<meta charset="utf-8">
+<title>{{basliq}} № {{nomre}}</title>
+<style>
+  body { font: 15px/1.6 'Segoe UI', Arial, sans-serif; color: #1f2a30; max-width: 760px; margin: 40px auto; }
+  .bas { display: flex; justify-content: space-between; border-bottom: 3px solid #1d5c63; padding-bottom: 16px; }
+  .bas strong { font-size: 20px; letter-spacing: 0.5px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 28px; }
+  th { text-align: left; color: #1d5c63; font-weight: 600; border-bottom: 1px solid #1d5c63; }
+  .setir td { padding: 8px 6px; }
+  .setir:nth-child(odd) td { background: #f3f7f7; }
+  .cem td { font-weight: 700; font-size: 17px; padding: 12px 6px; border-top: 2px solid #1d5c63; }
+  .elave td { color: #5b6b70; padding: 2px 6px; }
+  .reqem { text-align: right; font-variant-numeric: tabular-nums; }
+  .alt { color: #7b8a8e; font-size: 12px; margin-top: 40px; text-align: center; }
+  @media print { body { margin: 0; } .setir:nth-child(odd) td { background: none; } }
+</style>
+</head>
+<body>
+  <div class="bas">
+    <div><strong>{{otel}}</strong><br>{{unvan}}<br>VÖEN {{voen}}</div>
+    <div><strong>{{basliq}} № {{nomre}}</strong><br>{{tarixAdi}}: {{tarix}}</div>
+  </div>
+  <p>{{qonaqAdi}}: {{qonaq}}<br>{{qalmaAdi}}: {{giris}} – {{cixis}}, {{otaq}}</p>
+  <table>
+    <tr><th>{{adAdi}}</th><th class="reqem">{{sayAdi}}</th><th class="reqem">{{meblegAdi}}</th></tr>
+    {{#setirler}}
+    <tr class="setir"><td>{{ad}}</td><td class="reqem">{{say}}</td><td class="reqem">{{mebleg}}</td></tr>
+    {{/setirler}}
+    <tr class="cem"><td colspan="2">{{cemAdi}}</td><td class="reqem">{{cem}}</td></tr>
+    <tr class="elave"><td colspan="2">{{edvAdi}}</td><td class="reqem">{{edv}}</td></tr>
+    <tr class="elave"><td colspan="2">{{odenilibAdi}}</td><td class="reqem">{{odenilib}}</td></tr>
+  </table>
+  <p class="alt">{{otel}} · {{telefon}} · {{sayt}}</p>
+</body>
+</html>

@@ -1,0 +1,449 @@
+[
+  {
+    "id": "01",
+    "is": "ay_araligi ayın son günü əvəzinə növbəti ayın birinci gününü qaytarır (sadələşdirmə)",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Qaytarılan ikinci tarixi bütün çağıranlar SQL-də BETWEEN (daxil olmaqla) və ayın son günü kimi işlədir",
+    "yer": [
+      "jurnal/komekci/tarix.py#ay_araligi"
+    ],
+    "pozulan_yer": [
+      "jurnal/hesabat/davamiyyet.py#aylig",
+      "jurnal/mubadile/ixrac.py#qiymetler",
+      "jurnal/xidmet/qaydalar.py#_ela_davamiyyet",
+      "jurnal/xidmet/maliyye.py#Maliyye._ay_cerimesi",
+      "jurnal/xidmet/maliyye.py#Maliyye.ay_bagla",
+      "jurnal/hesabat/maliyye.py#hereket",
+      "jurnal/hesabat/maliyye.py#muellim_fealligi"
+    ],
+    "dusen": [
+      "test_hesabat.Davamiyyet.test_ay_sonrasi_dusmur",
+      "test_maliyye.AyBaglama.test_novbeti_ayin_qayibi_tesir_etmir",
+      "test_mubadile.Csv.test_ixrac_ay_siniri"
+    ]
+  },
+  {
+    "id": "02",
+    "is": "Bazaya hesab və davamiyyət üçün iki yeni indeks əlavə edir (yeni miqrasiya addımı)",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur: miqrasiya siyahının sonuna əlavə olunub",
+    "yer": [
+      "jurnal/baza/baglanti.py#MIQRASIYALAR"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "03",
+    "is": "Uzun «bildiris-gonder» əmrinin adını qısaldıb «gonder» edir",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Gecə işləri əmri adı ilə, ayar.toml-dakı gece.isler sətrindən çağırır",
+    "yer": [
+      "jurnal/emr/esas.py#EMRLER",
+      "jurnal/emr/emrler.py#emr_bildiris_gonder"
+    ],
+    "pozulan_yer": [
+      "ayar.toml",
+      "jurnal/emr/emrler.py#emr_gece"
+    ],
+    "dusen": [
+      "test_emr.Emrler.test_gece_isleri"
+    ]
+  },
+  {
+    "id": "04",
+    "is": "yuvarla-nı Decimal əvəzinə adi round() ilə yazır (sürətləndirmə)",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "round() yarımı cütə yuvarlaqlaşdırır, məktəb qaydası isə yarımı həmişə yuxarı aparır",
+    "yer": [
+      "jurnal/xidmet/orta.py#yuvarla"
+    ],
+    "pozulan_yer": [
+      "jurnal/xidmet/orta.py#cekili_orta",
+      "jurnal/xidmet/orta.py#Orta.umumi"
+    ],
+    "dusen": [
+      "test_qiymet.Orta.test_yarim_yuxari"
+    ]
+  },
+  {
+    "id": "05",
+    "is": "toplu hər qiymət üçün ayrıca yaz() çağırmır: əvvəl hamısını yoxlayır, sonra birbaşa anbara yazır (sürətləndirmə)",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Orta balın yaddaşı, bonus, bildiriş və iz «qiymet.yazildi» hadisəsinə qulaq asır, toplu yazılışda isə hadisə daha yayılmır",
+    "yer": [
+      "jurnal/xidmet/qiymet.py#QiymetXidmeti.toplu"
+    ],
+    "pozulan_yer": [
+      "jurnal/xidmet/orta.py#Orta._unut",
+      "jurnal/xidmet/maliyye.py#Maliyye.hadiseye_bax",
+      "jurnal/xidmet/qaydalar.py#_ust_bal",
+      "jurnal/xidmet/bildiris.py#Bildiris.qiymet_gelende",
+      "jurnal/hesabat/maliyye.py#muellim_fealligi",
+      "jurnal/mubadile/idxal.py#qiymetler"
+    ],
+    "dusen": [
+      "test_emr.Emrler.test_idxal_fayldan",
+      "test_mubadile.Csv.test_idxal_qiymetleri_ortani_bonusu_bildirisi_isledir"
+    ]
+  },
+  {
+    "id": "06",
+    "is": "tarix_oxu «05/10/2026» yazılışını da qəbul edir",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur: əvvəlki yazılışlar eyni qalır",
+    "yer": [
+      "jurnal/komekci/tarix.py#tarix_oxu"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "07",
+    "is": "Aşağı orta sətrinin CSS sinfini «zeif»-dən «asagi-orta»-ya dəyişir (səhifə və CSS birlikdə)",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Çap variantı HTML-i oxuyub sətri «zeif» sinif adından tanıyır",
+    "yer": [
+      "jurnal/hesabat/html.py#setir_sinfi",
+      "jurnal/sablon/panel.css"
+    ],
+    "pozulan_yer": [
+      "jurnal/hesabat/cap.py#_Oxuyan.handle_starttag",
+      "jurnal/hesabat/cap.py#cap_metni"
+    ],
+    "dusen": [
+      "test_emr.Emrler.test_hesabat_formatlari",
+      "test_hesabat.Sehife.test_cap_zeifleri_isareleyir"
+    ]
+  },
+  {
+    "id": "08",
+    "is": "Xidmətlərin siyahısını əlifba sırası ilə düzür (səliqə)",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Hadisəyə qoşulma sırası: bildiriş maliyyənin hadisəyə yazdığı məbləği və təzələnmiş orta balı oxuyur, indi onlardan əvvəl işləyir",
+    "yer": [
+      "jurnal/tetbiq.py#HISSELER"
+    ],
+    "pozulan_yer": [
+      "jurnal/xidmet/bildiris.py#Bildiris.davamiyyet_gelende",
+      "jurnal/xidmet/bildiris.py#Bildiris.qiymet_gelende"
+    ],
+    "dusen": [
+      "test_bildiris.Bildirisler.test_asagi_balda_teze_orta",
+      "test_bildiris.Bildirisler.test_gecikme",
+      "test_bildiris.Bildirisler.test_metnde_doldurulmamis_yer_qalmir",
+      "test_bildiris.Bildirisler.test_qayibda_cerime_yazilir"
+    ]
+  },
+  {
+    "id": "09",
+    "is": "pul_oxu Decimal əvəzinə float ilə hesablayır (sadələşdirmə)",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "float vurması qəpiyi itirir: 19,99 -> 1998",
+    "yer": [
+      "jurnal/komekci/pul.py#pul_oxu"
+    ],
+    "pozulan_yer": [
+      "jurnal/xidmet/maliyye.py#Maliyye.odenis",
+      "jurnal/mubadile/idxal.py#odenisler"
+    ],
+    "dusen": [
+      "test_komekci.Pul.test_oxu_qepiyi_itirmir"
+    ]
+  },
+  {
+    "id": "10",
+    "is": "Qiymət ixracında «Şagird» sütununu «Soyad, ad» adlandırır ki, faylı açan sıranı bilsin",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "İdxal eyni faylı sütunun başlığına görə oxuyur (LAZIM və s[\"Şagird\"])",
+    "yer": [
+      "jurnal/mubadile/ixrac.py#BASLIQLAR"
+    ],
+    "pozulan_yer": [
+      "jurnal/mubadile/idxal.py#LAZIM",
+      "jurnal/mubadile/idxal.py#qiymetler"
+    ],
+    "dusen": [
+      "test_mubadile.Csv.test_qiymet_gedib_qayidir"
+    ]
+  },
+  {
+    "id": "11",
+    "is": "xulase_yaz qiymət saylarını bir sorğu ilə alır və sətirləri birlikdə yazır (sürətləndirmə)",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur: cədvələ eyni sətirlər yazılır",
+    "yer": [
+      "jurnal/xidmet/orta.py#Orta.xulase_yaz"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "12",
+    "is": "Qiyməti olmayan şagirdin ümumi ortası 0 yox, None olur və sinif cədvəlində boş görünür",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "reytinq umumi()-nin nəticəsini mənfiyə çevirib sıralayır, None ilə yıxılır",
+    "yer": [
+      "jurnal/xidmet/orta.py#Orta.umumi",
+      "jurnal/hesabat/sinif.py#sinif_cedveli"
+    ],
+    "pozulan_yer": [
+      "jurnal/hesabat/sinif.py#reytinq"
+    ],
+    "dusen": [
+      "test_hesabat.Qiymet.test_reytinqde_qiymetsiz_sagird_sonda",
+      "test_hesabat.Sehife.test_ad_ekranlanir"
+    ]
+  },
+  {
+    "id": "13",
+    "is": "Qiymət hadisələrində «muellim» açarını «kim» adlandırır (qiyməti direktor da yaza bilər)",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Hadisə iz cədvəlinə JSON kimi yazılır, müəllim fəallığı hesabatı SQL-də '$.muellim' oxuyur",
+    "yer": [
+      "jurnal/xidmet/qiymet.py#QiymetXidmeti.yaz",
+      "jurnal/xidmet/qiymet.py#QiymetXidmeti.duzelt",
+      "jurnal/xidmet/qiymet.py#QiymetXidmeti.legv_et"
+    ],
+    "pozulan_yer": [
+      "jurnal/hesabat/maliyye.py#muellim_fealligi"
+    ],
+    "dusen": [
+      "test_emr.Emrler.test_idxal_fayldan",
+      "test_hesabat.Maliyye.test_muellim_fealligi"
+    ]
+  },
+  {
+    "id": "14",
+    "is": "davamiyyet.faiz funksiyasının adını istirak_faizi edir (bütün çağıranlarla)",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur: ad bütün işlənən yerlərdə dəyişib",
+    "yer": [
+      "jurnal/xidmet/davamiyyet.py#faiz",
+      "jurnal/xidmet/qaydalar.py#_ela_davamiyyet",
+      "jurnal/hesabat/davamiyyet.py#aylig",
+      "jurnal/api/islemler.py#sagird"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "15",
+    "is": "Ayarda orta.kecid açarını orta.kecid_bali adlandırır (ayar faylı və kecir birlikdə)",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "HTML səhifə köhnə «orta.kecid» açarını oxuyur, tapmayıb səssizcə ilkin 51-i götürür",
+    "yer": [
+      "ayar.toml",
+      "jurnal/xidmet/orta.py#Orta.kecir"
+    ],
+    "pozulan_yer": [
+      "jurnal/hesabat/html.py#setir_sinfi"
+    ],
+    "dusen": [
+      "test_hesabat.Sehife.test_cap_zeifleri_isareleyir"
+    ]
+  },
+  {
+    "id": "16",
+    "is": "Marşrutları metoda görə qruplaşdırır ki, axtarış az ünvana baxsın (sürətləndirmə)",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Ünvan var, amma başqa metod üçündürsə, tap artıq 405 yox, 404 verir",
+    "yer": [
+      "jurnal/api/marsrut.py#Marsrutlar.tap",
+      "jurnal/api/marsrut.py#Marsrutlar.yol",
+      "jurnal/api/marsrut.py#Marsrutlar.__init__"
+    ],
+    "pozulan_yer": [
+      "jurnal/api/islemler.py#cavabla"
+    ],
+    "dusen": [
+      "test_api.Marsrut.test_xeta_kodlari"
+    ]
+  },
+  {
+    "id": "17",
+    "is": "acar() sözləri tire əvəzinə alt xətlə birləşdirir (fayl adını iki kliklə bütöv seçmək üçün)",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Arxiv ixrac fayllarını adındakı «9-a» yazılışına görə müntəzəm ifadə ilə tanıyır",
+    "yer": [
+      "jurnal/komekci/metn.py#acar"
+    ],
+    "pozulan_yer": [
+      "jurnal/mubadile/arxiv.py#_AD",
+      "jurnal/mubadile/arxiv.py#_fayllar",
+      "jurnal/mubadile/arxiv.py#siyahi",
+      "jurnal/mubadile/arxiv.py#temizle"
+    ],
+    "dusen": [
+      "test_api.Api.test_arxiv",
+      "test_emr.Emrler.test_ixrac_ve_arxiv",
+      "test_mubadile.Arxiv.test_kohneler_temizlenir_yad_fayl_qalir",
+      "test_mubadile.Arxiv.test_yazilan_fayl_arxivde_gorunur"
+    ]
+  },
+  {
+    "id": "18",
+    "is": "«ay.baglandi» hadisəsini «ay.yekunlasdi» adlandırır (yayan, qayda, iz sorğusu və köhnə iz sətirləri birlikdə)",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur: ad işləndiyi bütün yerlərdə dəyişib, bazadakı köhnə sətirləri miqrasiya düzəldir",
+    "yer": [
+      "jurnal/xidmet/maliyye.py#Maliyye.ay_bagla",
+      "jurnal/xidmet/qaydalar.py#_ela_davamiyyet",
+      "jurnal/baza/baglanti.py#MIQRASIYALAR"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "19",
+    "is": "Boş CSV sətirlərini əvvəlcədən süzür, nömrələməni sonra edir (təmizləmə)",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Boş sətirdən sonrakı xətaların nömrəsi fayldakı sətrə uyğun gəlmir",
+    "yer": [
+      "jurnal/mubadile/idxal.py#_setirler"
+    ],
+    "pozulan_yer": [
+      "jurnal/mubadile/idxal.py#qiymetler",
+      "jurnal/mubadile/idxal.py#sagirdler",
+      "jurnal/mubadile/idxal.py#odenisler"
+    ],
+    "dusen": [
+      "test_mubadile.Csv.test_sehv_setir_nomresi"
+    ]
+  },
+  {
+    "id": "20",
+    "is": "Sinif siyahısı şagirdləri qeydiyyat sırası ilə verir (yeni gələn sonda görünsün)",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Reytinq bərabər balı, sinif cədvəli və şagird ixracı isə bütün sıranı bu siyahının soyad sırasına söykəyir",
+    "yer": [
+      "jurnal/baza/sagirdler.py#SagirdAnbari.sinif_uzre"
+    ],
+    "pozulan_yer": [
+      "jurnal/hesabat/sinif.py#reytinq",
+      "jurnal/hesabat/sinif.py#sinif_cedveli",
+      "jurnal/mubadile/ixrac.py#sagirdler"
+    ],
+    "dusen": [
+      "test_hesabat.Qiymet.test_reytinq_beraber_yerler",
+      "test_hesabat.Qiymet.test_sinif_cedveli",
+      "test_mubadile.Csv.test_ixrac_soyad_sirasi"
+    ]
+  },
+  {
+    "id": "21",
+    "is": "fennler hər çağırışda sözlüyün nüsxəsini çıxarmır, yaddaşdakını birbaşa verir (sürətləndirmə)",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Sinif cədvəli aldığı sözlüyə çatmayan fənləri 0 ilə əlavə edir, bu artıq ortaq yaddaşı dəyişir və ümumi orta düşür",
+    "yer": [
+      "jurnal/xidmet/orta.py#Orta.fennler"
+    ],
+    "pozulan_yer": [
+      "jurnal/hesabat/sinif.py#sinif_cedveli",
+      "jurnal/xidmet/orta.py#Orta.umumi"
+    ],
+    "dusen": [
+      "test_hesabat.Qiymet.test_cedvelden_sonra_ortalar_eynidir",
+      "test_hesabat.Qiymet.test_sinif_cedveli"
+    ]
+  },
+  {
+    "id": "22",
+    "is": "Yeni «asagi-ballar» hesabatı: ay ərzində keçid balından aşağı qiymətlər",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur: yeni hesabat növü əlavə olunur",
+    "yer": [
+      "jurnal/hesabat/sinif.py"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "23",
+    "is": "Aylıq cərimə limitinin hesabını sadələşdirir: limit dolubsa 0, yoxsa cərimə bütöv yazılır",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Limitə az qalanda cərimə qalan qədər kəsilmir, ayın cəmi limiti keçir",
+    "yer": [
+      "jurnal/xidmet/maliyye.py#Maliyye._limitle"
+    ],
+    "pozulan_yer": [
+      "jurnal/xidmet/maliyye.py#Maliyye.hadiseye_bax"
+    ],
+    "dusen": [
+      "test_maliyye.Hesab.test_ay_limiti_yeni_ayda_sifirlanir"
+    ]
+  },
+  {
+    "id": "24",
+    "is": "pul_yaz minlikləri nöqtə ilə ayırır: 1.250,00 ₼",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Borc siyahısının CSV-si pul_yaz ilə yazılır, mühasib qaytaranda idxal «Qalıq» sütununu pul_oxu ilə oxuyur və «1.250,50»-ni tanımır",
+    "yer": [
+      "jurnal/komekci/pul.py#pul_yaz"
+    ],
+    "pozulan_yer": [
+      "jurnal/mubadile/idxal.py#odenisler",
+      "jurnal/komekci/pul.py#pul_oxu"
+    ],
+    "dusen": [
+      "test_mubadile.Csv.test_muhasibin_doldurdugu_siyahi"
+    ]
+  },
+  {
+    "id": "25",
+    "is": "metn.cedvel daha qısa yazılır: sütun enləri zip ilə hesablanır (təmizləmə)",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur: çıxan mətn eynidir",
+    "yer": [
+      "jurnal/komekci/metn.py#cedvel"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "26",
+    "is": "davamiyyet.faiz 0–100 yox, 0–1 arası kəsr qaytarır; hesabat göstərəndə 100-ə vurur",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Əla davamiyyət qaydası nəticəni ayardakı 98 ilə müqayisə edir, şagird kartı isə onu faiz kimi verir",
+    "yer": [
+      "jurnal/xidmet/davamiyyet.py#faiz",
+      "jurnal/hesabat/davamiyyet.py#aylig"
+    ],
+    "pozulan_yer": [
+      "jurnal/xidmet/qaydalar.py#_ela_davamiyyet",
+      "jurnal/api/islemler.py#sagird"
+    ],
+    "dusen": [
+      "test_api.Api.test_sagird_karti",
+      "test_emr.Emrler.test_ay_bagla",
+      "test_maliyye.AyBaglama.test_ela_davamiyyete_bonus",
+      "test_maliyye.AyBaglama.test_novbeti_ayin_qayibi_tesir_etmir"
+    ]
+  }
+]

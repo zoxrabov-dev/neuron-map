@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>{{ nomre }}</title>
+<style>
+{{ stil|xam }}</style>
+</head>
+<body class="sened">
+<h1>{% t "Sertifikat" %}</h1>
+<p class="ad">{{ telebe.ad }}</p>
+<p>{{ telebe.fenn }}, {{ netice.orta }} {% t "bal" %} ({{ netice.qiymet }})</p>
+<p>№ {{ nomre }}, {{ gun|uzun }}</p>
+{% daxil "imza.html" %}
+</body>
+</html>

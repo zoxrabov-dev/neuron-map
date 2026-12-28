@@ -1,0 +1,449 @@
+[
+  {
+    "id": "01",
+    "is": "Az qalan xammalın siyahısı hər kart üçün ayrıca sorğu əvəzinə bir SQL sorğusu ilə götürülür (sürət).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "pozulan bağ yoxdur: siyahının tərkibi, yuvarlanması və sırası eyni qalır.",
+    "yer": [
+      "istehsal/baza/anbar.py#Anbar.az_qalanlar"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "02",
+    "is": "Anbar hadisələrinin adı əmr adları ilə qarışmasın deyə dəyişir: anbar.medaxil → anbar.qebul, anbar.mexaric → anbar.cixis; xəbərdarlığı bağlayan dinləyici də təzələnir.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Hadisə adı: planlayıcı abunə olduğu adları dövrdə f\"anbar.{is_adi}\" ilə qurur, köhnə adlarda qalır və mal gələndə çatışmayanların yaddaşı sıfırlanmır.",
+    "yer": [
+      "istehsal/baza/anbar.py#Anbar.medaxil",
+      "istehsal/baza/anbar.py#Anbar.mexaric",
+      "istehsal/dinleyici.py#qosul.xeberi_bagla"
+    ],
+    "pozulan_yer": [
+      "istehsal/plan.py#Planlayici.__init__"
+    ],
+    "dusen": [
+      "testler/test_plan.py › Catismayan › test_mal_gelenden_sonra_siyahi_tezelenir"
+    ]
+  },
+  {
+    "id": "03",
+    "is": "Növbənin uzunluğu dəqiqə hesabı əvəzinə datetime fərqi ilə tapılır.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Funksiyanın özü: gecə yarısını keçən növbənin uzunluğu mənfi çıxır; tutum, plan və gecə payı bununla səhv olur.",
+    "yer": [
+      "istehsal/novbe.py#uzunluq"
+    ],
+    "pozulan_yer": [],
+    "dusen": [
+      "testler/test_emrler.py › EmrSetri › test_maya_cedveli",
+      "testler/test_emrler.py › EmrSetri › test_plan_gecikeni_deyir",
+      "testler/test_hesabat.py › SifarisVereqi › test_xercler_ve_cemi",
+      "testler/test_maya.py › MayaHesabi › test_gece_isi_bahadir",
+      "testler/test_maya.py › MayaHesabi › test_qaime_birbasa_xerclerden_goturulur",
+      "testler/test_maya.py › MayaHesabi › test_satis_qiymeti",
+      "testler/test_maya.py › MayaHesabi › test_sonulu_qayda_hesaba_girmir",
+      "testler/test_novbe.py › NovbeTesti › test_gece_payi",
+      "testler/test_novbe.py › NovbeTesti › test_gece_yarisini_kecen_novbe",
+      "testler/test_novbe.py › NovbeTesti › test_is_gunu_tutumu_fasilesiz_sayilir",
+      "testler/test_plan.py › NovbelerUzrePlan › test_geciken_sifaris",
+      "testler/test_plan.py › NovbelerUzrePlan › test_istirahet_gunu_atlanir",
+      "testler/test_plan.py › NovbelerUzrePlan › test_sigmayan_is_novbeti_novbeye_kecir",
+      "testler/test_server.py › Api › test_bir_sifaris_maya_ile"
+    ]
+  },
+  {
+    "id": "04",
+    "is": "hereket cədvəlində mebleg sütununun adı deyer olur (sxem, köçürmə, yazan və oxuyan yerlər təzələnir).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Bazada sütun adı: aylıq qırıntı hesabı öz SQL-ində köhnə mebleg sütununu oxuyur.",
+    "yer": [
+      "istehsal/baza/__init__.py#KOCURMELER",
+      "istehsal/baza/__init__.py#VERSIYA",
+      "istehsal/baza/anbar.py#Anbar._hereket",
+      "istehsal/baza/anbar.py#Anbar.hereketler",
+      "istehsal/baza/anbar.py#Anbar.qirinti_yaz",
+      "istehsal/baza/sxem.sql",
+      "istehsal/emrler.py#hereket_emri",
+      "istehsal/hesabat.py#Hesabat.gunluk"
+    ],
+    "pozulan_yer": [
+      "istehsal/qirinti.py#ayliq"
+    ],
+    "dusen": [
+      "testler/test_emrler.py › EmrSetri › test_qirinti_ayliq_cedvelde",
+      "testler/test_keyfiyyet.py › Qirinti › test_ayliq_hesab",
+      "testler/test_keyfiyyet.py › Qirinti › test_normadan_artiq_itki"
+    ]
+  },
+  {
+    "id": "05",
+    "is": "Sifariş siyahısında ən yeni sifariş üstdə göstərilir.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Sıra asılılığı: növbə planı işləri siyahi() verən sıra ilə paylayır, təcili və vaxtı yaxın işin əvvəl gəlməsi o sıradan idi.",
+    "yer": [
+      "istehsal/baza/sifaris.py#siyahi"
+    ],
+    "pozulan_yer": [
+      "istehsal/plan.py#Planlayici.cedvel"
+    ],
+    "dusen": [
+      "testler/test_plan.py › NovbelerUzrePlan › test_tecili_ve_vaxti_yaxin_is_evvel_gelir"
+    ]
+  },
+  {
+    "id": "06",
+    "is": "Vəziyyət nişanının CSS sinifləri bir qaydaya salınır: veziyyet-hazir → nisan--hazir (üslub, sifariş vərəqi və panel birlikdə).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "pozulan bağ yoxdur: sinfin adı yazılan üç yerin hamısı birlikdə dəyişir.",
+    "yer": [
+      "istehsal/sablon/panel.html",
+      "istehsal/sablon/sifaris.html",
+      "istehsal/sablon/uslub.css"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "07",
+    "is": "Hesabat faylının adında tarix gün.ay.il kimi yazılır.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Fayl adı və tarix formatı: «son hesabat» səhifəsi faylları ada görə düzüb axırıncını götürür, gün.ay.il yazılışında əlifba sırası tarix sırası deyil.",
+    "yer": [
+      "istehsal/hesabat.py#Hesabat.fayl_adi"
+    ],
+    "pozulan_yer": [
+      "istehsal/server.py#son_hesabat"
+    ],
+    "dusen": [
+      "testler/test_server.py › Panel › test_son_hesabat_en_tezesidir"
+    ]
+  },
+  {
+    "id": "08",
+    "is": "Faiz hesabı Decimal-sız, adi round() ilə yazılır (sadələşdirmə).",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Funksiyanın özü: round() yarımı cüt ədədə yuvarlayır, yarım qəpik həmişə yuxarı getmir.",
+    "yer": [
+      "istehsal/ortaq/pul.py#faiz"
+    ],
+    "pozulan_yer": [],
+    "dusen": [
+      "testler/test_pul.py › Faiz › test_yarim_qepik_yuxari_yuvarlanir"
+    ]
+  },
+  {
+    "id": "09",
+    "is": "Resept CSV-si böyük fayllar üçün hər məhsula ayrıca yazmaq əvəzinə birbaşa toplu SQL ilə bazaya düşür.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Ortaq hal və göndərilməyən hadisə: açılmış reseptlərin yaddaşı təmizlənmir, resept.deyisdi yayılmır; tələb və çatışmayanlar köhnə reseptlə qalır.",
+    "yer": [
+      "istehsal/csv_is.py#_resept"
+    ],
+    "pozulan_yer": [
+      "istehsal/resept.py#ReseptKitabi.ac",
+      "istehsal/plan.py#Planlayici.catismayanlar"
+    ],
+    "dusen": [
+      "testler/test_plan.py › Catismayan › test_resept_idxalindan_sonra_siyahi_tezelenir",
+      "testler/test_plan.py › Teleb › test_resept_idxalindan_sonra_teleb_tezelenir"
+    ]
+  },
+  {
+    "id": "10",
+    "is": "Az qalan mal və alış ünvanları /api/anbar/ altına yığılır.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Sətirlə yazılan ünvan: panel səhifəsinin JS-i ünvanı '/api/' + 'az-qalan' kimi qurub köhnə yerə müraciət edir.",
+    "yer": [
+      "istehsal/server.py#alis",
+      "istehsal/server.py#az_qalan"
+    ],
+    "pozulan_yer": [
+      "istehsal/sablon/panel.html"
+    ],
+    "dusen": [
+      "testler/test_server.py › Panel › test_paneldeki_her_unvan_cavab_verir"
+    ]
+  },
+  {
+    "id": "11",
+    "is": "maya.menfeet_faizi ayarının adı maya.satis_elavesi olur (ayar faylı, susmaya dəyəri və oxuyan iki yer birlikdə).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "pozulan bağ yoxdur: açarın yazıldığı və oxunduğu bütün yerlər birlikdə dəyişir, şablondakı ad qalır.",
+    "yer": [
+      "ayar.toml",
+      "istehsal/ayar.py#SUSMAYA",
+      "istehsal/hesabat.py#Hesabat.sifaris_vereqi",
+      "istehsal/maya/elave.py#menfeet"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "12",
+    "is": "Hadisə şinində bir dinləyicinin xətası qalanlarını saxlamır: xəta jurnala yazılır, o biri dinləyicilər işləyir.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Xətanın yuxarı qalxması: keçid tranzaksiyası yalnız dinləyicinin xətası ona çatanda geri qayıdır; xəta şində udulanda sifariş xammal çatmasa da irəli keçir.",
+    "yer": [
+      "istehsal/ortaq/hadise.py#Sin.yay"
+    ],
+    "pozulan_yer": [
+      "istehsal/axin.py#Axin.kec"
+    ],
+    "dusen": [
+      "testler/test_axin.py › SifarisYolu › test_istehsal_yarimciq_baslamir",
+      "testler/test_axin.py › SifarisYolu › test_xammal_catmayanda_planlanmir",
+      "testler/test_emrler.py › EmrSetri › test_xeta_ekrana_cixir_ve_kod_birdir",
+      "testler/test_server.py › Api › test_xammal_catmayanda_409"
+    ]
+  },
+  {
+    "id": "13",
+    "is": "Qaimə xərci qaydasının kod adı qaime əvəzinə umumi_xerc olur, ekrandakı başlıq dəyişmir.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Qeydiyyat adı ilə şablondakı ad: sifariş vərəqinin qəlibində $qaime yazılıb, yeri dolmur.",
+    "yer": [
+      "istehsal/maya/elave.py#qaime"
+    ],
+    "pozulan_yer": [
+      "istehsal/sablon/sifaris.html"
+    ],
+    "dusen": [
+      "testler/test_hesabat.py › SifarisVereqi › test_butun_yerler_dolur",
+      "testler/test_hesabat.py › SifarisVereqi › test_xercler_ve_cemi"
+    ]
+  },
+  {
+    "id": "14",
+    "is": "Partiyaya tədarükçü sahəsi əlavə olunur (sütun, köçürmə, əmr seçimi və CSV sütunu).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "pozulan bağ yoxdur: yeni sütunun və arqumentin susmaya dəyəri var, köhnə çağırışlar olduğu kimi işləyir.",
+    "yer": [
+      "istehsal/baza/__init__.py#KOCURMELER",
+      "istehsal/baza/__init__.py#VERSIYA",
+      "istehsal/baza/anbar.py#Anbar.medaxil",
+      "istehsal/baza/sxem.sql",
+      "istehsal/csv_is.py#_medaxil",
+      "istehsal/emrler.py#medaxil_emri"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "15",
+    "is": "Resept mətni sözlərə bölmək əvəzinə regex ilə oxunur.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Funksiyanın özü: vergüllü miqdar («lak 0,4») daha başa düşülmür.",
+    "yer": [
+      "istehsal/resept.py#metnden"
+    ],
+    "pozulan_yer": [],
+    "dusen": [
+      "testler/test_emrler.py › EmrSetri › test_resept_gosterilir_ve_deyisir",
+      "testler/test_resept.py › ReseptMetni › test_miqdar_ve_say"
+    ]
+  },
+  {
+    "id": "16",
+    "is": "Anbar hərəkətinin tarixinə saat da yazılır və hərəkət siyahısında göstərilir.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Bazada saxlanan tarix formatı: gündəlik hesabat hərəkəti WHERE tarix = 'YYYY-MM-DD' ilə axtarır, saatlı yazı ona düşmür.",
+    "yer": [
+      "istehsal/baza/anbar.py#Anbar._hereket",
+      "istehsal/emrler.py#hereket_emri"
+    ],
+    "pozulan_yer": [
+      "istehsal/hesabat.py#Hesabat.gunluk"
+    ],
+    "dusen": [
+      "testler/test_hesabat.py › Gunluk › test_yalniz_hemin_gunun_hereketi"
+    ]
+  },
+  {
+    "id": "17",
+    "is": "Anbar siyahısında (əmr və API) sifarişlərə ayrılmış mal qalıqdan çıxılır, işlədilə bilən miqdar görünür.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Ortaq köməkçinin mənası: çatışmayanlar ayrılan malı özü bir də çıxır, anbar ixracı isə bütün qalığı gözləyir.",
+    "yer": [
+      "istehsal/baza/anbar.py#Anbar.qaliqlar"
+    ],
+    "pozulan_yer": [
+      "istehsal/plan.py#Planlayici.catismayanlar",
+      "istehsal/csv_is.py#_anbar_setirleri"
+    ],
+    "dusen": [
+      "testler/test_csv.py › Ixrac › test_anbar_basqa_bazaya_eyni_qaliqla_kocur",
+      "testler/test_plan.py › Catismayan › test_basqa_sifarise_ayrilan_mal_sayilmir"
+    ]
+  },
+  {
+    "id": "18",
+    "is": "Pulun yazılışı divmod və əvəzləmələr əvəzinə bir format sətri ilə qurulur (sadələşdirmə).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "pozulan bağ yoxdur: nəticə hər məbləğdə eynidir.",
+    "yer": [
+      "istehsal/ortaq/pul.py#pul_yaz"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "19",
+    "is": "hesabat əmrinin --fayla seçimi --yaz adlanır.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Ayarda sətirlə yazılan əmr: gün sonu ayar.toml-dakı «hesabat gunluk --fayla» sətrini işlədir, seçim tanınmır.",
+    "yer": [
+      "istehsal/emrler.py#hesabat_emri"
+    ],
+    "pozulan_yer": [
+      "ayar.toml"
+    ],
+    "dusen": [
+      "testler/test_emrler.py › EmrSetri › test_gun_sonu_butun_isleri_gorur"
+    ]
+  },
+  {
+    "id": "20",
+    "is": "Ünvan qəlibindəki <kod> hissəsi yalnız hərf və rəqəm qəbul edir (bazaya artıq işarə getməsin).",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Eyni fayldakı ünvanlar: sifariş kodunda tire var (S-2026-0001), \\w+ onu tutmur və <kod>-lu bütün ünvanlar 404 verir.",
+    "yer": [
+      "istehsal/server.py#yol"
+    ],
+    "pozulan_yer": [
+      "istehsal/server.py#sifaris_bir",
+      "istehsal/server.py#sifaris_kec",
+      "istehsal/server.py#sifaris_yoxla",
+      "istehsal/server.py#sifaris_vereqi"
+    ],
+    "dusen": [
+      "testler/test_server.py › Api › test_bir_sifaris_maya_ile",
+      "testler/test_server.py › Api › test_kecid",
+      "testler/test_server.py › Api › test_keyfiyyet_yoxlamasi",
+      "testler/test_server.py › Api › test_xammal_catmayanda_409",
+      "testler/test_server.py › Api › test_xeta_kodlari",
+      "testler/test_server.py › Panel › test_sifaris_vereqi"
+    ]
+  },
+  {
+    "id": "21",
+    "is": "Üç modulda idxallar əlifba sırası ilə düzülür.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Sıra asılılığı: maya qaydaları idxal sırası ilə qeydiyyatdan keçir; elave material-dan əvvəl gələndə faiz qaydaları hələ yığılmamış cəmdən hesablanır.",
+    "yer": [
+      "istehsal/emrler.py",
+      "istehsal/hesabat.py",
+      "istehsal/maya/__init__.py"
+    ],
+    "pozulan_yer": [
+      "istehsal/maya/elave.py#qaime",
+      "istehsal/maya/elave.py#zay_payi",
+      "istehsal/maya/elave.py#menfeet"
+    ],
+    "dusen": [
+      "testler/test_emrler.py › EmrSetri › test_maya_cedveli",
+      "testler/test_hesabat.py › SifarisVereqi › test_xercler_ve_cemi",
+      "testler/test_maya.py › MayaHesabi › test_qaime_birbasa_xerclerden_goturulur",
+      "testler/test_maya.py › MayaHesabi › test_satis_qiymeti",
+      "testler/test_maya.py › MayaHesabi › test_sonulu_qayda_hesaba_girmir",
+      "testler/test_maya.py › MayaHesabi › test_zayin_xerci_qalanlarin_ustune_dusur",
+      "testler/test_server.py › Api › test_bir_sifaris_maya_ile"
+    ]
+  },
+  {
+    "id": "22",
+    "is": "Sifariş siyahısına müştəri üzrə süzgəc əlavə olunur (API və əmr sətri).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "pozulan bağ yoxdur: süzgəc verilməyəndə siyahı əvvəlki kimidir.",
+    "yer": [
+      "istehsal/emrler.py#sifarisler_emri",
+      "istehsal/server.py#sifarisler"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "23",
+    "is": "Keyfiyyət yoxlamasının nəticəsi sifarişin qeydində bir açara — yoxlama altına yığılır, sifariş vərəqi yeni yerdən oxuyur.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Bir yerdə yazılan, başqa yerdə oxunan sahə: qeyd[\"zay\"]-ı maya qaydası və hazır mal hesabı birbaşa oxuyur, tapmayanda 0 götürür.",
+    "yer": [
+      "istehsal/hesabat.py#Hesabat.sifaris_vereqi",
+      "istehsal/keyfiyyet.py#yoxla"
+    ],
+    "pozulan_yer": [
+      "istehsal/maya/elave.py#zay_payi",
+      "istehsal/dinleyici.py#qosul.yararli_say"
+    ],
+    "dusen": [
+      "testler/test_axin.py › SifarisYolu › test_hazir_mala_yalniz_yararli_dusur",
+      "testler/test_maya.py › MayaHesabi › test_zayin_xerci_qalanlarin_ustune_dusur"
+    ]
+  },
+  {
+    "id": "24",
+    "is": "Miqdarlar vergüldən sonra ən çoxu iki rəqəmlə göstərilir.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Ortaq format köməkçisi: anbar ixracı da miqdarı bu funksiya ilə yazır, üçüncü rəqəm faylda itir və başqa bazaya köçəndə qalıq dəyişir.",
+    "yer": [
+      "istehsal/ortaq/__init__.py#miqdar_yaz"
+    ],
+    "pozulan_yer": [
+      "istehsal/csv_is.py#_anbar_setirleri"
+    ],
+    "dusen": [
+      "testler/test_csv.py › Ixrac › test_anbar_basqa_bazaya_eyni_qaliqla_kocur"
+    ]
+  },
+  {
+    "id": "25",
+    "is": "Şinə dinləyicini ayıran ayril() əlavə olunur, yay() siyahının nüsxəsi üzrə gedir.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "pozulan bağ yoxdur: çağırış sırası, qaytarılan say və xətanın yuxarı qalxması eyni qalır.",
+    "yer": [
+      "istehsal/ortaq/hadise.py#Sin.yay"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "26",
+    "is": "Zay faizi əvvəlcə ayrıca hesablanır, sonra həddlə tutuşdurulur (oxunaqlı olsun).",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Funksiyanın özü: faiz tam ədədə aşağı yuvarlanır, həddi bir az keçən iş qəbul olunur.",
+    "yer": [
+      "istehsal/keyfiyyet.py#qerar"
+    ],
+    "pozulan_yer": [],
+    "dusen": [
+      "testler/test_keyfiyyet.py › Qaydalar › test_hedden_bir_az_cox_duzelise_qayidir"
+    ]
+  }
+]

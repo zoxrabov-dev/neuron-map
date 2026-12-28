@@ -1,0 +1,30 @@
+:root {
+  --fon: #f4f5f7;
+  --metn: #1f2933;
+  --xetaReng: #c0392b;
+}
+
+body { margin: 0; font: 15px/1.4 system-ui, sans-serif; color: var(--metn); background: var(--fon); }
+
+.gizli { display: none; }
+
+.bas { display: flex; gap: 24px; align-items: center; padding: 12px 20px; background: #fff; }
+.axtaris { position: relative; }
+.neticeler { position: absolute; margin: 0; padding: 6px; background: #fff; list-style: none; }
+
+.bildiris { padding: 8px 20px; background: #fdecea; color: var(--xetaReng); }
+.mesaj { position: fixed; bottom: 16px; left: 20px; padding: 8px 14px; background: #1f2933; color: #fff; }
+
+.forma { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 20px; }
+.xeta { color: var(--xetaReng); font-size: 13px; }
+
+.lovhe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 0 20px 40px; }
+.sutun { padding: 8px; background: #e9ecf0; border-radius: 8px; }
+
+.kart { margin-bottom: 8px; padding: 10px; background: #fff; border-left: 4px solid transparent; }
+.kart--gecikir { border-left-color: var(--xetaReng); }
+.kart__gun { float: right; font-size: 12px; }
+
+.faktura table { width: 100%; }
+.faktura .cem { font-size: 20px; font-weight: 600; }
+.cek { width: 58mm; font-size: 11px; }

@@ -1,0 +1,435 @@
+[
+  {
+    "id": "01",
+    "is": "Mərhələ keçidləri cədvəlini sətirlər əvəzinə MERHELE sabitləri ilə yazdı.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "KECIDLER cədvəlinin eyni fayldakı oxuyanı: təmirdən hissə gözləməyə keçid cədvəldən düşüb.",
+    "yer": [
+      "src/sifaris.js#KECIDLER"
+    ],
+    "pozulan_yer": [
+      "src/sifaris.js#SifarisXidmeti.merheleDeyis"
+    ],
+    "dusen": [
+      "test/sifaris.test.mjs › mərhələlər › təmirdə hissə çatmasa, sifariş gözləməyə keçir"
+    ]
+  },
+  {
+    "id": "02",
+    "is": "Anbarın hadisə adlarını modulun adına uyğunlaşdırdı: hisse:geldi → anbar:geldi, hisse:azaldi → anbar:azaldi.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Hadisə adı sətirlə: xatırlatma cədvəli hələ hisse:azaldi adını dinləyir, anbardara xəbər getmir.",
+    "yer": [
+      "src/anbar.js#anbarQur.hisseYaz",
+      "src/anbar.js#anbarQur.medaxil",
+      "src/anbar.js#anbarQur.serfEt",
+      "src/axtaris.js#Axtaris.constructor"
+    ],
+    "pozulan_yer": [
+      "src/xatirlatma.js#HADISELER"
+    ],
+    "dusen": [
+      "test/xatirlatma.test.mjs › hadisədən doğan mesajlar › hissə azalanda anbardara xəbər gedir"
+    ]
+  },
+  {
+    "id": "03",
+    "is": "Tək sətir oxuyan sorğularda SELECT * yerinə lazım olan sütunların siyahısını yazdı.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Bazadakı sütun: müştərinin dil sahəsi sorğudan düşüb, mesaj və faktura rus dilli müştəriyə azərbaycanca yazılır.",
+    "yer": [
+      "src/musteri.js#MusteriXidmeti.tap",
+      "src/musteri.js#MusteriXidmeti.masin"
+    ],
+    "pozulan_yer": [
+      "src/xatirlatma.js#musteriMesaji",
+      "src/faktura.js#FakturaXidmeti.melumat"
+    ],
+    "dusen": [
+      "test/faktura.test.mjs › faktura › rus dilli müştəriyə rusca yazılır",
+      "test/xatirlatma.test.mjs › hadisədən doğan mesajlar › rus dilli müştəriyə mesaj ruscadır"
+    ]
+  },
+  {
+    "id": "04",
+    "is": "Daimi müştəri ayarlarını bir bölməyə yığdı: qiymet.daimiSay və daimiGuzest → qiymet.daimi.say və guzest.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Ayar açarı yeganə oxuyanla birlikdə dəyişib, heç nə pozulmur.",
+    "yer": [
+      "ayar.json",
+      "src/musteri.js#MusteriXidmeti.guzestFaizi"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "05",
+    "is": "Böyük məbləğ sətir sonunda iki yerə bölünməsin deyə minliklərin arasına qırılmayan boşluq qoydu.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Pul formatı: anbar siyahısı ixracda bu formatla yazılır, idxal isə yalnız adi boşluğu atır, min manatdan baha hissə oxunmur.",
+    "yer": [
+      "src/ortaq/pul.js#formatla"
+    ],
+    "pozulan_yer": [
+      "src/anbar.js#anbarQur.csvIdxal"
+    ],
+    "dusen": [
+      "test/anbar.test.mjs › sayım siyahısı › ixrac olunan siyahı itkisiz geri yüklənir",
+      "test/emr.test.mjs › əmr sətri › anbar faylı yazılır, düzəldilib geri yüklənir"
+    ]
+  },
+  {
+    "id": "06",
+    "is": "Üstəlik pillələrini bir dəfə hazırlanan cədvələ çıxardı ki, hər hissədə ayar oxunmasın.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Eyni fayldakı köməkçi: həddin özü (20 və 100 manat) artıq aşağı pilləyə düşmür, satış qiyməti dəyişir.",
+    "yer": [
+      "src/qiymet.js#ustelikFaizi"
+    ],
+    "pozulan_yer": [
+      "src/qiymet.js#satisQiymeti"
+    ],
+    "dusen": [
+      "test/qiymet.test.mjs › pillənin həddi aşağı pilləyə aiddir"
+    ]
+  },
+  {
+    "id": "07",
+    "is": "Bazaya yazılan vaxtı ISO 8601 şəklinə keçirdi (tarixlə saatın arasında T).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Tarix formatı: günlük hesabat vaxtı «gün 00:00 – gün 23:59» sətirləri ilə müqayisə edir, T hərfi boşluqdan böyük olduğu üçün gün boş çıxır.",
+    "yer": [
+      "src/ortaq/tarix.js#vaxtYaz"
+    ],
+    "pozulan_yer": [
+      "src/hesabat.js#gunluk"
+    ],
+    "dusen": [
+      "test/emr.test.mjs › əmr sətri › günün hesabatı ekrana yazılır",
+      "test/hesabat.test.mjs › hesabat › günlük cədvəl yekunla bitir",
+      "test/hesabat.test.mjs › hesabat › günün qəbulu, fakturası və işləri sayılır",
+      "test/server.test.mjs › api › hesabatlar ayrı-ayrı ünvandadır",
+      "test/sesli.test.mjs › səsli əmr › günün qazancı deyilir"
+    ]
+  },
+  {
+    "id": "08",
+    "is": "Faktura məlumatında yekun məbləğin sahəsini cem-dən yekun-a çevirdi, sətirlərin öz cemi ilə qarışmasın.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Şablon sahəsi hər iki şablonda birlikdə dəyişib, heç nə pozulmur.",
+    "yer": [
+      "src/faktura.js#FakturaXidmeti.melumat",
+      "sablon/faktura.html",
+      "sablon/cek.html"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "09",
+    "is": "appQur-da xidmətləri iki bölməyə yığdı: müştəri tərəfi və sex tərəfi.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Sıra asılılığı: sifaris:hazir hadisəsini indi faktura anbardan əvvəl eşidir, hissənin qiyməti hələ yazılmayıb və faktura hissəsiz hesablanır.",
+    "yer": [
+      "src/app.js#appQur"
+    ],
+    "pozulan_yer": [
+      "src/faktura.js#FakturaXidmeti.yarat"
+    ],
+    "dusen": [
+      "test/faktura.test.mjs › faktura › maşın hazır olanda iş və hissə ilə birlikdə yaranır",
+      "test/hesabat.test.mjs › hesabat › günlük cədvəl yekunla bitir",
+      "test/hesabat.test.mjs › hesabat › günün qəbulu, fakturası və işləri sayılır"
+    ]
+  },
+  {
+    "id": "10",
+    "is": "telefonla() da tap() və masin() kimi tapmayanda TAPILMADI xətası verir.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Açıq çağırış: tez qəbul boş cavabı «yeni müştəri» kimi başa düşürdü, indi xəta alır və yeni müştəri açmır.",
+    "yer": [
+      "src/musteri.js#MusteriXidmeti.telefonla",
+      "src/musteri.js#MusteriXidmeti.qeydiyyat"
+    ],
+    "pozulan_yer": [
+      "src/sifaris.js#SifarisXidmeti.tezQebul"
+    ],
+    "dusen": [
+      "test/brauzer.test.mjs › qəbul forması › düz yazılmayan sahənin yanında xəta çıxır",
+      "test/brauzer.test.mjs › qəbul forması › forma sifariş açır, sahələr boşalır, kart lövhəyə düşür",
+      "test/server.test.mjs › api › düz olmayan forma sahənin adı ilə qayıdır",
+      "test/server.test.mjs › api › hesabatlar ayrı-ayrı ünvandadır",
+      "test/server.test.mjs › api › köhnə versiya rədd olunur",
+      "test/server.test.mjs › api › qəbul, iş, hissə və mərhələ bir sifarişdə yığılır",
+      "test/server.test.mjs › api › server səhifəni, stili və json cavabı verir",
+      "test/server.test.mjs › api › verilmiş faktura və çek açılır",
+      "test/sifaris.test.mjs › qəbul › forma ilə yeni müştəri və maşın açılır",
+      "test/sifaris.test.mjs › qəbul › forma yarımçıqdırsa, müştəri də yazılmır"
+    ]
+  },
+  {
+    "id": "11",
+    "is": "Usta yükü hesabatında ən çox işləyən usta yuxarıda göstərilir.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Ortaq hal: sort növbənin öz siyahısını yerindəcə düzür, dövrənin sırası dəyişir və növbəti sifariş başqa ustaya düşür.",
+    "yer": [
+      "src/hesabat.js#ustaYuku"
+    ],
+    "pozulan_yer": [
+      "src/novbe.js#novbeQur.ver"
+    ],
+    "dusen": [
+      "test/sifaris.test.mjs › qəbul › aylıq yük hesabatına baxılsa da, növbə öz sırası ilə gedir"
+    ]
+  },
+  {
+    "id": "12",
+    "is": "Yeni səsli əmr: maşının son zəmanətinin nə vaxta qədər olduğunu deyir.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Yeni alət, ifadələri və iki dildə mətni birlikdə əlavə olunub, heç nə pozulmur.",
+    "yer": [
+      "src/aletler/emrler.js",
+      "src/zemanet.js",
+      "metn/sesli.json",
+      "metn/az.json",
+      "metn/ru.json"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "13",
+    "is": "Axtarış xalını bir indexOf ilə hesablamağa keçirdi ki, hər söz üç dəfə yoxlanmasın.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Eyni fayldakı köməkçi: tam uyğun gələn söz sözün əvvəlindən üstün sayılmır, nəticələrin sırası dəyişir.",
+    "yer": [
+      "src/axtaris.js#xalVer"
+    ],
+    "pozulan_yer": [
+      "src/axtaris.js#Axtaris.axtar"
+    ],
+    "dusen": [
+      "test/axtaris.test.mjs › axtarış › tam uyğun gələn söz yuxarıda çıxır"
+    ]
+  },
+  {
+    "id": "14",
+    "is": "Zəmanət ayarlarının adında ölçü vahidi görünsün deyə ay → muddetAy, km → yurusKm etdi.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Ayar açarı: faktura mətni zəmanəti köhnə açarla oxuyur, tapmır və susaraq əvəz dəyəri (6 ay, 10000 km) yazır.",
+    "yer": [
+      "ayar.json",
+      "src/zemanet.js#zemanetMuddeti"
+    ],
+    "pozulan_yer": [
+      "src/faktura.js#FakturaXidmeti.melumat"
+    ],
+    "dusen": [
+      "test/faktura.test.mjs › faktura › zəmanət sətrində ayardakı müddət yazılır"
+    ]
+  },
+  {
+    "id": "15",
+    "is": "Kartın vəziyyət sinfini is- qaydasına keçirdi: kart--gecikir → is-gecikir.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "HTML / CSS sinif adı: bildiriş zolağı gecikənləri köhnə sinfin adı ilə sayır, həmişə sıfır çıxır.",
+    "yer": [
+      "public/js/lovhe.js#lovheQur.kartHtml",
+      "public/stil.css"
+    ],
+    "pozulan_yer": [
+      "public/js/bildiris.js#bildirisQur.gecikenler"
+    ],
+    "dusen": [
+      "test/brauzer.test.mjs › gecikmə bildirişi › gecikən maşın zolaqda və başlıqda sayılır"
+    ]
+  },
+  {
+    "id": "16",
+    "is": "Tez-tez axtarılan sütunlara indeks qoydu, baza məşğul olanda gözləmə əlavə etdi.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "İndeks və gözləmə nəticəni dəyişmir, heç nə pozulmur.",
+    "yer": [
+      "src/baza/sxem.sql",
+      "src/baza/baza.js#Baza.constructor"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "17",
+    "is": "Arxivdə faktura faylının adını qısaltdı: faktura-2026-0001.html → 2026-0001.html (qovluğun adı onsuz da fakturadır).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Fayl adı: server arxiv nüsxəsini köhnə ad qaydası ilə axtarır, verilmiş faktura açılmır.",
+    "yer": [
+      "src/faktura.js#FakturaXidmeti.nomreVer",
+      "src/faktura.js#FakturaXidmeti.faylYolu"
+    ],
+    "pozulan_yer": [
+      "src/http/server.js#arxivdenFaktura"
+    ],
+    "dusen": [
+      "test/server.test.mjs › api › verilmiş faktura və çek açılır"
+    ]
+  },
+  {
+    "id": "18",
+    "is": "sade()-də hərf cədvəlini çıxarıb Unicode ayrılışına (NFD) keçdi.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Ortaq köməkçi: ə və ı işarəli hərf deyil, NFD onları açmır; sadə klaviatura ilə yazılan axtarış və əmr tapılmır.",
+    "yer": [
+      "src/ortaq/metn.js#sade",
+      "src/ortaq/metn.js#LATIN"
+    ],
+    "pozulan_yer": [
+      "src/axtaris.js#Axtaris.axtar",
+      "src/aletler/sesli.js#anla"
+    ],
+    "dusen": [
+      "test/axtaris.test.mjs › axtarış › azərbaycan hərfi olmayan klaviaturadan da tapılır",
+      "test/sesli.test.mjs › səsli əmr › sadə hərflərlə yazılan əmr də başa düşülür"
+    ]
+  },
+  {
+    "id": "19",
+    "is": "Müştəri hadisəsinin adını dəqiqləşdirdi: musteri:deyisdi → musteri:yazildi.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Hadisə adı bütün göndərən və dinləyənlərdə birlikdə dəyişib, heç nə pozulmur.",
+    "yer": [
+      "src/musteri.js#MusteriXidmeti.qeydiyyat",
+      "src/musteri.js#MusteriXidmeti.masinElave",
+      "src/axtaris.js#Axtaris.constructor"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "20",
+    "is": "Uyğun ustanın seçilməsini bir süzgəcə yığdı.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Eyni fabrikdəki köməkçi: işi bilən olmayanda işdə olanların siyahısı qayıtmır, sifariş ustasız qalır.",
+    "yer": [
+      "src/novbe.js#novbeQur.uygunlar"
+    ],
+    "pozulan_yer": [
+      "src/novbe.js#novbeQur.ver"
+    ],
+    "dusen": [
+      "test/novbe.test.mjs › usta növbəsi › işi bilən yoxdursa, işdə olana verilir"
+    ]
+  },
+  {
+    "id": "21",
+    "is": "Hissə yoxlayan aləti anbar aləti adlandırdı: hisse_yoxla → anbar_yoxla.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Adla qeydiyyat: səsli ifadələr siyahısı aləti köhnə adı ilə çağırır, anbar sualına «Tapılmadı» cavabı gəlir.",
+    "yer": [
+      "src/aletler/emrler.js",
+      "src/aletler/emrler.js#hisseYoxla"
+    ],
+    "pozulan_yer": [
+      "metn/sesli.json"
+    ],
+    "dusen": [
+      "test/sesli.test.mjs › səsli əmr › anbarda hissə soruşulanda say və qiymət deyilir",
+      "test/sesli.test.mjs › səsli əmr › bitmiş hissə soruşulanda sıfır deyilir",
+      "test/sesli.test.mjs › səsli əmr › rusca suala rusca cavab verilir",
+      "test/sesli.test.mjs › səsli əmr › sadə hərflərlə yazılan əmr də başa düşülür"
+    ]
+  },
+  {
+    "id": "22",
+    "is": "Növbəti ustanı seçən dövrü süzgəc və ən az yük hesabı ilə yenidən yazdı.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Eyni qayda başqa cür yazılıb: sıra, izin və yük şərti saxlanır, heç nə pozulmur.",
+    "yer": [
+      "src/novbe.js#novbeQur.ver"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "23",
+    "is": "Qəbulda yürüşün ikinci dəfə yazılmasını çıxardı, yürüş onsuz da sifarişin özündədir.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Bir yerdə yazılan, başqa yerdə oxunan sütun: yağ xatırlatması masin.son_km sahəsinə baxır, o isə daha təzələnmir.",
+    "yer": [
+      "src/sifaris.js#SifarisXidmeti.qebul"
+    ],
+    "pozulan_yer": [
+      "src/xatirlatma.js#xatirlatmaQur.yagPlanla"
+    ],
+    "dusen": [
+      "test/emr.test.mjs › əmr sətri › xatırlatma əmri vaxtı çatan mesajı göndərir",
+      "test/xatirlatma.test.mjs › vaxtı çatan işlər › yürüş on min keçəndə yağ xatırladılır, təkrar yazılmır"
+    ]
+  },
+  {
+    "id": "24",
+    "is": "CSV xanasının dırnağa alınma şərtini ayırıcı sabitinə bağladı.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Eyni fayldakı köməkçi: dırnaq və ya yeni sətir olan xana daha qorunmur, cədvəl sınır.",
+    "yer": [
+      "src/hesabat.js#xana"
+    ],
+    "pozulan_yer": [
+      "src/hesabat.js#csv"
+    ],
+    "dusen": [
+      "test/hesabat.test.mjs › hesabat › cədvəldə ayırıcı və dırnaq olan xana qorunur"
+    ]
+  },
+  {
+    "id": "25",
+    "is": "Lövhənin ünvanını sifariş ünvanlarının altına keçirdi: /api/lovhe → /api/sifarisler/lovhe.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Ünvan server və brauzerdə birlikdə dəyişib, :id marşrutundan əvvəl yazılıb, heç nə pozulmur.",
+    "yer": [
+      "src/http/server.js#marsrutlariQur",
+      "public/js/lovhe.js#lovheQur.yenile"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "26",
+    "is": "Rəfdə qalmayan hissəni axtarış qutusunda göstərmir.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Ortaq axtarış: səsli anbar sualı da hissəni bu axtarışla tapır, bitmiş hissə üçün «0 ədəd» əvəzinə «Tapılmadı» deyir.",
+    "yer": [
+      "src/axtaris.js#Axtaris.hisseOxu"
+    ],
+    "pozulan_yer": [
+      "src/aletler/emrler.js#hisseYoxla"
+    ],
+    "dusen": [
+      "test/sesli.test.mjs › səsli əmr › bitmiş hissə soruşulanda sıfır deyilir"
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "merhele.qebul": "Приёмка",
+  "merhele.diaqnoz": "Диагностика",
+  "merhele.hisse_gozleyir": "Ждёт запчасть",
+  "merhele.temirde": "В ремонте",
+  "merhele.hazir": "Готова",
+  "merhele.verildi": "Выдана",
+  "merhele.legv": "Отменён",
+
+  "mesaj.hazir": "{ad}, ваша машина {nomre} готова. Сумма: {mebleg}.",
+  "mesaj.yag": "{ad}, {nomre} прошла {km} км после замены масла. Пора менять.",
+  "mesaj.baxis": "{ad}, для {nomre} подошёл срок ежегодного осмотра: {tarix}.",
+  "mesaj.azaldi": "Склад: {hisse} заканчивается, осталось {qaliq} шт.",
+
+  "faktura.basliq": "Счёт № {nomre}",
+  "faktura.zemanet": "Гарантия: {ay} мес. или {km} км",
+
+  "sesli.anlamadim": "Не понял, повторите.",
+  "sesli.qaliq": "{ad}: есть {qaliq} шт., цена {qiymet}.",
+  "sesli.veziyyet": "{nomre}: {merhele}, работ {isSay}, запчастей {hisseSay}, всего {mebleg}.",
+  "sesli.hazir": "{nomre} готова, счёт {faktura}.",
+  "sesli.usta": "{ad}: открытых заказов {aciq}",
+  "sesli.gun": "Сегодня счетов {say}, всего {mebleg}.",
+
+  "xeta.TAPILMADI": "Не найдено: {acar}.",
+  "xeta.KOHNELIB": "Заказ уже изменил кто-то другой.",
+  "xeta.KECID_OLMAZ": "Нельзя перевести заказ на этот этап.",
+  "xeta.ANBARDA_YOX": "Не хватает на складе: {ad}, есть {var} шт.",
+  "xeta.YANLIS": "Неверные данные: {sahe}."
+}

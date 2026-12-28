@@ -1,0 +1,432 @@
+[
+  {
+    "id": "01",
+    "is": "Ləğv hadisəsinin adını «bron.legv»-dən «bron.legvEdildi»-yə dəyişir ki, o biri hadisələr kimi oxunsun.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Hadisənin adı: webhook abunəsi ayar faylında, gecə hesabatı isə jurnalda köhnə adı axtarır.",
+    "yer": [
+      "src/bron/bronlar.ts#BronXidmeti.legvEt",
+      "src/mesaj/mesajlar.ts#XEBERLER"
+    ],
+    "pozulan_yer": [
+      "ayar/otel.json",
+      "src/gece/hesabat.ts#gunHesabati"
+    ],
+    "dusen": [
+      "test/audit.test.ts › günün hesabatı › gecə auditdən əvvəlki ləğv dünənə yazılır",
+      "test/audit.test.ts › günün hesabatı › ləğvlər və gəlməyənlər günə görə sayılır",
+      "test/veb.test.ts › kanal meneceri › ləğv olunan bron kanala bildirilir"
+    ]
+  },
+  {
+    "id": "02",
+    "is": "Boş otaq təqvimini hər gün üçün ayrı sorğu əvəzinə bir sorğu ilə qurur və bron cədvəlinə indeks qoyur.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur: təqvimin cavabı eynidir, indeks yalnız axtarışı sürətləndirir.",
+    "yer": [
+      "src/otaq/bosluq.ts#bosluqQur.teqvim",
+      "baza/sxem.sql"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "03",
+    "is": "Təmizliyin təcililiyini xadimələrin cədvəlindəki «1 — ən təcili» dərəcəsinə keçirir.",
+    "nov": "yaxin",
+    "gizli": true,
+    "bag": "Bazadakı «oncelik» sütunu: növbənin siyahısı hələ böyük rəqəmi əvvəl verir.",
+    "yer": [
+      "src/temizlik/novbe.ts#ONCELIK",
+      "src/temizlik/novbe.ts#TemizlikNovbesi.elaveEt"
+    ],
+    "pozulan_yer": [
+      "src/temizlik/novbe.ts#TemizlikNovbesi.siyahi"
+    ],
+    "dusen": [
+      "test/temizlik.test.ts › boşalan otaq gündəlik yığışdırmadan əvvəl gəlir",
+      "test/temizlik.test.ts › təcili otaq birinci verilir"
+    ]
+  },
+  {
+    "id": "04",
+    "is": "Məbləğdə minlikləri qırılmaz boşluqla ayırır ki, ekranda iki sətrə bölünməsin.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Pulun yazılışı: SMS hazırlayan funksiya qırılmaz boşluğu yad işarə sayır, hədd 160-dan 70-ə düşür və bir SMS iki olur.",
+    "yer": [
+      "src/ortaq/pul.ts#pulYaz"
+    ],
+    "pozulan_yer": [
+      "src/mesaj/kanallar.ts#smsHazirla"
+    ],
+    "dusen": [
+      "test/mesaj.test.ts › qonağa gedən SMS › bahalı bronun təsdiqi də bir SMS-ə sığır"
+    ]
+  },
+  {
+    "id": "05",
+    "is": "Faktura faylının adına bron kodunu əlavə edir ki, arxivdə koda görə tapılsın.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Faylın adı: aylıq mühasibat paketi arxivdə faylları köhnə ad qəlibi ilə axtarır və heç birini tapmır.",
+    "yer": [
+      "src/hesab/faktura.ts#faylAdi",
+      "src/hesab/faktura.ts#FakturaXidmeti.kes"
+    ],
+    "pozulan_yer": [
+      "src/hesab/muhasibat.ts#ayliqPaket"
+    ],
+    "dusen": [
+      "test/muhasibat.test.ts › aylıq paketə həmin ayın bütün fakturaları düşür",
+      "test/muhasibat.test.ts › paketdə çatmayan faktura nömrəsi göstərilir"
+    ]
+  },
+  {
+    "id": "06",
+    "is": "Azərbaycanca tarixi də ingiliscə kimi artıq sıfırsız yazır (4.3.2026).",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Birbaşa çağırış, tarixin formatı: mühasibata gedən gəlir və kassa ixracı eyni funksiyanı işlədir, orada tarix sıfırlarla (04.03.2026) olmalıdır.",
+    "yer": [
+      "src/ortaq/tarix.ts#tarixYaz"
+    ],
+    "pozulan_yer": [
+      "src/hesab/muhasibat.ts#gelirIxraci",
+      "src/hesab/muhasibat.ts#kassaIxraci"
+    ],
+    "dusen": [
+      "test/muhasibat.test.ts › gəlir ixracında tarix gün.ay.il kimi, sıfırlarla yazılır",
+      "test/muhasibat.test.ts › kassa ixracında hər ödəniş ayrı sətirdir"
+    ]
+  },
+  {
+    "id": "07",
+    "is": "ƏDV ayarının açarını «vergi.edv»-dən «vergi.edvFaizi»-yə dəyişir.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur: açar ayar faylında, tipdə və oxunduğu hər iki yerdə birlikdə dəyişib.",
+    "yer": [
+      "ayar/otel.json",
+      "src/ortaq/ayar.ts",
+      "src/hesab/faktura.ts#FakturaXidmeti.kes",
+      "src/hesab/muhasibat.ts#gelirIxraci"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "08",
+    "is": "Gecə qiymətini bir dəfə hesablayıb yaddaşda saxlayır ki, qiymət səhifəsi və bron sürətlənsin.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Ortaq tarif_istisna cədvəli: qiymət əmri yeni qiyməti birbaşa bazaya yazır, yaddaşdakı köhnə qiymət isə təzələnmir.",
+    "yer": [
+      "src/otaq/tarif.ts#tarifTeqvimi.geceQiymeti"
+    ],
+    "pozulan_yer": [
+      "src/emr/emrler.ts#qiymetEmri"
+    ],
+    "dusen": [
+      "test/emr.test.ts › əmrlər › qiymət əmrindən sonra gecə yeni qiymətlə satılır"
+    ]
+  },
+  {
+    "id": "09",
+    "is": "Kassada düymə iki dəfə basılanda eyni ödənişin ikinci dəfə yazılmasının qarşısını alır.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Eyni sinifdə birbaşa çağırış: hesabı bölən bolusdur eyni dəqiqədə eyni məbləği bir neçə dəfə al-a verir, ikinci hissə təkrar sayılıb yazılmır.",
+    "yer": [
+      "src/hesab/odenis.ts#OdenisXidmeti.al"
+    ],
+    "pozulan_yer": [
+      "src/hesab/odenis.ts#OdenisXidmeti.bolusdur"
+    ],
+    "dusen": [
+      "test/hesab.test.ts › ödəniş › hesab iki nəfər arasında bərabər bölünür"
+    ]
+  },
+  {
+    "id": "10",
+    "is": "Hadisə yayılanda bir dinləyicinin xətasını tutur ki, o biriləri işini görsün.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Dinləyicinin atdığı xəta: borc yoxlaması çıxışı məhz xəta ilə saxlayır, çıxış da faktura yazıla bilməyəndə hər şeyi geri qaytarmaq üçün bu xətaya güvənir.",
+    "yer": [
+      "src/ortaq/hadise.ts#Hadiseler.yay"
+    ],
+    "pozulan_yer": [
+      "src/hesab/folio.ts#folioQur.borcYoxla",
+      "src/qebul/qebul.ts#cixisEt"
+    ],
+    "dusen": [
+      "test/emr.test.ts › əmrlər › resepsion qonağı terminaldan yerləşdirib yola salır",
+      "test/qebul.test.ts › çıxış › borcu olan qonaq hesabı bağlamadan çıxa bilmir",
+      "test/qebul.test.ts › çıxış › faktura yazıla bilməsə, çıxış da baş tutmur"
+    ]
+  },
+  {
+    "id": "11",
+    "is": "Qalınan gecələrin siyahısını gün-gün əlavə etmək əvəzinə bir dəfəyə hesablayır.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur: siyahı eynidir, boş və tərs aralıqda da.",
+    "yer": [
+      "src/ortaq/tarix.ts#geceler"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "12",
+    "is": "Uzadılan qalma üçün ayrıca «uzadilib» halı açır: sxem, uzatma, çıxış, xidmət yazmaq və mətnlər.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Bazadakı «hal» sütununun dəyəri: oteldəkilər, gedənlər və tutulan otaqlar sorğuları yalnız «iceride» halını tanıyır.",
+    "yer": [
+      "baza/sxem.sql",
+      "src/bron/bronlar.ts#BronXidmeti.uzat",
+      "src/qebul/qebul.ts#cixisEt",
+      "src/hesab/folio.ts#folioQur.xidmetYaz",
+      "metn/az.json",
+      "metn/en.json"
+    ],
+    "pozulan_yer": [
+      "src/baza/anbar.ts#anbarQur.icerideOlanlar",
+      "src/baza/anbar.ts#anbarQur.gedenler",
+      "src/otaq/bosluq.ts#bosluqQur.tutulanSay"
+    ],
+    "dusen": [
+      "test/audit.test.ts › gecə auditi › qalmasını uzadan qonaq əlavə gecəni də ödəyir",
+      "test/bosluq.test.ts › boş otaqlar › uzadılan qalmanın gecələri başqasına satılmır",
+      "test/veb.test.ts › sayt › qalmasını uzadan qonaq yeni çıxış günündə gedənlər siyahısındadır"
+    ]
+  },
+  {
+    "id": "13",
+    "is": "Resepsionun günlük siyahısında ödəniş gözləyən bronları da, telefonu və halı ilə göstərir.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Birbaşa çağırış, ortaq sorğu: gecə auditi gəlməyənləri, xatırlatma isə sabahkı qonaqları eyni gelenler funksiyasından alır və ödənməmiş bronları da onlara qatır.",
+    "yer": [
+      "src/baza/anbar.ts#anbarQur.gelenler",
+      "src/veb/unvanlar.ts#unvanlariQur.resepsionGunu"
+    ],
+    "pozulan_yer": [
+      "src/gece/audit.ts#gelmeyenler",
+      "src/mesaj/mesajlar.ts#mesajlariQur.xatirlat"
+    ],
+    "dusen": [
+      "test/audit.test.ts › gecə auditi › ödəniş gözləyən bron gəlməyən sayılmır",
+      "test/mesaj.test.ts › qonağa gedən SMS › təsdiqlənməmiş bronun sahibinə xatırlatma getmir"
+    ]
+  },
+  {
+    "id": "14",
+    "is": "Faktura şablonunun görünüşünü təzələyir: rənglər, şrift, çap üçün qayda.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur: mətn variantının axtardığı «setir» və «cem» sinifləri və bütün doldurma adları yerindədir.",
+    "yer": [
+      "sablon/faktura.html"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "15",
+    "is": "Qonaq səhifəsinin və fakturanın ünvanını qısaldır: /qonaq/:kod yerinə /q/:kod.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Ünvan sətri: mesaj mətnlərindəki link hələ /qonaq/{kod}-dur və 404 verir.",
+    "yer": [
+      "src/veb/unvanlar.ts#YOLLAR"
+    ],
+    "pozulan_yer": [
+      "metn/az.json",
+      "metn/en.json"
+    ],
+    "dusen": [
+      "test/mesaj.test.ts › qonağa gedən SMS › ingiliscə mesajdakı link də işləyir",
+      "test/mesaj.test.ts › qonağa gedən SMS › təsdiqdəki link qonağın səhifəsini açır",
+      "test/mesaj.test.ts › qonağa gedən SMS › ödəniş gözləyən qonağa təsdiq yox, ödəniş linki gedir"
+    ]
+  },
+  {
+    "id": "16",
+    "is": "Saytın qiymət səhifəsində endirimləri böyükdən kiçiyə düzür.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Birbaşa çağırış, sıra asılılığı: uygunEndirim həmin siyahını gəzib sonuncu uyğun pilləni götürür, indi sonuncu ən kiçik endirimdir.",
+    "yer": [
+      "src/otaq/tarif.ts#tarifTeqvimi.endirimPilleleri"
+    ],
+    "pozulan_yer": [
+      "src/otaq/tarif.ts#tarifTeqvimi.uygunEndirim"
+    ],
+    "dusen": [
+      "test/tarif.test.ts › tarif › bir ay qalana ən böyük endirim düşür",
+      "test/tarif.test.ts › tarif › iki həftə qalana endirim 15%-ə qalxır"
+    ]
+  },
+  {
+    "id": "17",
+    "is": "Modulların qurulmasını mənasına görə qruplara bölür: satış, kənarla əlaqə, arxa ofis.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Dinləyicilərin sırası: təşəkkür mesajı indi faktura kəsilməmişdən əvvəl yazılır və bazada faktura nömrəsini tapmır.",
+    "yer": [
+      "src/qur.ts#qur"
+    ],
+    "pozulan_yer": [
+      "src/mesaj/mesajlar.ts#mesajlariQur.deyerler"
+    ],
+    "dusen": [
+      "test/mesaj.test.ts › qonağa gedən SMS › təşəkkür mesajında faktura nömrəsi var"
+    ]
+  },
+  {
+    "id": "18",
+    "is": "Ödəniş hadisəsinin adını «odenis.alindi»-dan «odenis.qebulEdildi»-yə dəyişir.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur: ad yayan yerdə və hər iki dinləyicidə birlikdə dəyişib, ayarda və hesabatda bu ad işlənmir.",
+    "yer": [
+      "src/hesab/odenis.ts#OdenisXidmeti.al",
+      "src/bron/bronlar.ts#BronXidmeti.constructor",
+      "src/mesaj/mesajlar.ts#XEBERLER"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "19",
+    "is": "Faktura şablonunda CSS siniflərini «faktura__…» qaydası ilə adlandırır.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Şablondakı sinif adı: məktubun mətn variantı sətirləri class=\"setir\" və class=\"cem\" ilə axtarır.",
+    "yer": [
+      "sablon/faktura.html"
+    ],
+    "pozulan_yer": [
+      "src/mesaj/kanallar.ts#htmlMetne"
+    ],
+    "dusen": [
+      "test/mesaj.test.ts › faktura məktubu › məktubun mətn variantında xidmətlər və yekun var"
+    ]
+  },
+  {
+    "id": "20",
+    "is": "Bir gündə eyni adlı ikinci minibar xidmətinin itməsini düzəldir: təkrarı atan UNIQUE açar və OR IGNORE çıxır.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Birbaşa çağırış və bazadakı UNIQUE açar: audit otaq haqqını və rüsumu setirYaz ilə yazır, keçmiş gün üçün təkrar işləyəndə ikinci yazının atılmasına güvənir.",
+    "yer": [
+      "baza/sxem.sql",
+      "src/hesab/folio.ts#folioQur.setirYaz"
+    ],
+    "pozulan_yer": [
+      "src/gece/audit.ts#otaqHaqqi",
+      "src/gece/audit.ts#turizmRusumu"
+    ],
+    "dusen": [
+      "test/audit.test.ts › gecə auditi › keçmiş gün üçün təkrar audit haqqı ikiləmir"
+    ]
+  },
+  {
+    "id": "21",
+    "is": "Qalığı sıfırdan aşağı göstərmir ki, əvvəlcədən ödəyən qonaq öz səhifəsində mənfi məbləğ görməsin.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Birbaşa çağırış: çıxış qonağa qaytarılacaq pulu məhz mənfi qalıqdan hesablayır.",
+    "yer": [
+      "src/hesab/folio.ts#folioQur.qaliq"
+    ],
+    "pozulan_yer": [
+      "src/qebul/qebul.ts#cixisEt"
+    ],
+    "dusen": [
+      "test/emr.test.ts › əmrlər › resepsion qonağı terminaldan yerləşdirib yola salır",
+      "test/qebul.test.ts › çıxış › əvvəlcədən ödəyib tez gedən qonağa qalan pul qaytarılır"
+    ]
+  },
+  {
+    "id": "22",
+    "is": "Faktura şablonunu diskdən bir dəfə oxuyub yaddaşda saxlayır.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur: şablon iş vaxtı dəyişmir, məlumat hər fakturada təzədən doldurulur.",
+    "yer": [
+      "src/hesab/faktura.ts#FakturaXidmeti.html"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "23",
+    "is": "Doluluğu aylıq qrafik üçün 0 ilə 1 arası kəsr kimi verir.",
+    "nov": "yaxin",
+    "gizli": true,
+    "bag": "Ortaq sahə: hesabatın mətni «doluluq» sahəsini hazır faiz kimi yazır və «0.8333%» çıxır.",
+    "yer": [
+      "src/gece/hesabat.ts#gunHesabati"
+    ],
+    "pozulan_yer": [
+      "src/gece/hesabat.ts#hesabatMetni"
+    ],
+    "dusen": [
+      "test/audit.test.ts › günün hesabatı › hesabatın mətnində doluluq faizlə yazılır"
+    ]
+  },
+  {
+    "id": "24",
+    "is": "Kanaldan gələn bronun mənbəyinə satış saytının adını (booking.com) yazır.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "«menbe» sahəsi: webhook bronu göndərənin özünə qaytarmamaq üçün menbe ilə abunənin adını tutuşdurur, indi bron kanala geri gedir.",
+    "yer": [
+      "src/veb/unvanlar.ts#unvanlariQur.kanaldan"
+    ],
+    "pozulan_yer": [
+      "src/veb/webhook.ts#webhookQur.bildir"
+    ],
+    "dusen": [
+      "test/veb.test.ts › kanal meneceri › kanaldan gələn bron kanala geri göndərilmir"
+    ]
+  },
+  {
+    "id": "25",
+    "is": "Təmiz otaq şərtini girisOtagi-dən ortaq yararliOtaqlar sorğusuna köçürür.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Birbaşa çağırış: bosSay otaqların ümumi sayını həmin sorğudan götürür, bu gün çirkli olan otaq gələcək günlərə də satılmır.",
+    "yer": [
+      "src/otaq/bosluq.ts#bosluqQur.yararliOtaqlar",
+      "src/otaq/bosluq.ts#bosluqQur.girisOtagi"
+    ],
+    "pozulan_yer": [
+      "src/otaq/bosluq.ts#bosluqQur.bosSay"
+    ],
+    "dusen": [
+      "test/bosluq.test.ts › boş otaqlar › bu gün çirkli olan otaq gələn həftəyə satılır"
+    ]
+  },
+  {
+    "id": "26",
+    "is": "Qonaq səhifəsinə /q/:kod qısa ünvanını əlavə edir və SMS mətnlərindəki linki ona keçirir.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Heç nə pozulmur: köhnə ünvan da qalır, yenisi eyni səhifəni açır.",
+    "yer": [
+      "src/veb/unvanlar.ts#YOLLAR",
+      "src/veb/unvanlar.ts#unvanlariQur",
+      "metn/az.json",
+      "metn/en.json"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  }
+]

@@ -1,0 +1,33 @@
+/* Panel və çap vərəqi üçün ortaq üslub */
+body { font: 15px/1.45 "Segoe UI", sans-serif; color: #222; margin: 24px; }
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 16px; margin: 24px 0 8px; }
+table { border-collapse: collapse; }
+th, td { padding: 4px 12px; border-bottom: 1px solid #ddd; text-align: left; }
+
+.vereq { max-width: 720px; }
+.bas { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
+.alt { margin-top: 32px; color: #777; font-size: 12px; }
+
+.melumat th { width: 140px; color: #555; font-weight: normal; }
+.maya { min-width: 360px; }
+.pul { text-align: right; font-variant-numeric: tabular-nums; }
+.cem td { font-weight: 600; border-top: 2px solid #222; }
+
+.nisan { padding: 2px 10px; border-radius: 10px; font-size: 13px; background: #eee; }
+.veziyyet-qaralama { background: #e5e5e5; }
+.veziyyet-planlandi { background: #d7e6ff; }
+.veziyyet-istehsalda { background: #fff0c2; }
+.veziyyet-yoxlamada { background: #e9ddff; }
+.veziyyet-duzelisde { background: #ffd9c7; }
+.veziyyet-hazir { background: #cdf2d3; }
+.veziyyet-tehvil { background: #b7dcbd; }
+.veziyyet-legv { background: #ddd; text-decoration: line-through; }
+
+.tecili { color: #b3261e; font-weight: 600; }
+.xeber { background: #fff4e0; border-left: 4px solid #e39b1f; padding: 6px 12px; margin: 4px 0; }
+
+@media print {
+  body { margin: 0; }
+  .nisan { border: 1px solid #999; }
+}

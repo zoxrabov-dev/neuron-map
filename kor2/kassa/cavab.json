@@ -1,0 +1,458 @@
+[
+  {
+    "id": "01",
+    "is": "Çekdə və ekranda böyük məbləğlər minlik boşluğu ilə yazılır («1 291.00»).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "fmt.money-in mətnini başqa yerlər yenidən ədəd kimi oxuyur: ödəniş pəncərəsi yekunu Number() ilə, Excel faylı isə onluq vergülə çevirib ədəd kimi verir.",
+    "yer": [
+      "server/util/format.js#money"
+    ],
+    "pozulan_yer": [
+      "public/js/payment.js#due",
+      "server/reports.js#cell"
+    ],
+    "dusen": [
+      "test/reports.test.js › Excel faylı › böyük məbləğ də Excel üçün ədəd olaraq qalır",
+      "test/ui.test.js › ödəniş pəncərəsi › min manatdan böyük alış kartla ödənir"
+    ]
+  },
+  {
+    "id": "02",
+    "is": "Barkodla mal axtarışı axırıncı tapılan malları yadda saxlayır ki, cədvəl hər vuruşda gəzilməsin.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Pozulan yoxdur: saxlanan sətir bazadakı canlı sətirdir, barkodu və satışda olması hər dəfə yoxlanır.",
+    "yer": [
+      "server/catalog/products.js#createCatalog.byBarcode"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "03",
+    "is": "Qaytarma hadisəsinin adı «sale:returned» əvəzinə «return:created» olur, anbar da ona keçirilir.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Jurnal hadisə adını «növ» + «:» + «nə» hissələrindən yığıb qoşulur, köhnə ad orada bütöv yazılmayıb və qalır.",
+    "yer": [
+      "server/sales/returns.js#createReturns.create",
+      "server/stock.js#Stock.attach"
+    ],
+    "pozulan_yer": [
+      "server/audit.js#WATCH",
+      "server/audit.js#attachAudit"
+    ],
+    "dusen": [
+      "test/stock.test.js › jurnal › qaytarma kimin etdiyi ilə jurnala yazılır"
+    ]
+  },
+  {
+    "id": "04",
+    "is": "Barkodun yoxlama rəqəmi qısa yazılır: çəkilər soldan növbə ilə 1 və 3.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Çəki əslində sağdan sayılır; 8 rəqəmli barkodda (7 rəqəmli gövdə) növbə tərs düşür və isValid onu rədd edir.",
+    "yer": [
+      "server/catalog/barcode.js#checkDigit"
+    ],
+    "pozulan_yer": [
+      "server/catalog/barcode.js#isValid"
+    ],
+    "dusen": [
+      "test/catalog.test.js › barkod › 8 rəqəmli barkod da tanınır",
+      "test/catalog.test.js › kataloq › mal barkodu ilə tapılır"
+    ]
+  },
+  {
+    "id": "05",
+    "is": "Kağızın eni ayar faylında ayrıca «printer» bölməsinə keçir, çek onu oradan oxuyur.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Z-hesabat köhnə «receipt.width» açarını oxuyur; açar tapılmayanda səssizcə 32 götürülür.",
+    "yer": [
+      "config/kassa.json",
+      "server/sales/receipt.js#ReceiptPrinter.render",
+      "server/sales/receipt.js#ReceiptPrinter.reprint"
+    ],
+    "pozulan_yer": [
+      "server/shifts.js#Shifts.zText"
+    ],
+    "dusen": [
+      "test/shift.test.js › Z-hesabat › Z-hesabat çekin eni ilə eyni enə düzülür"
+    ]
+  },
+  {
+    "id": "06",
+    "is": "Mal axtarışı ən çoxu 50 nəticə verir ki, siyahı ekrana sığsın.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Anbar qalığı hesabatı bütün malları search('') ilə götürür və 50-dən sonrakılar itir.",
+    "yer": [
+      "server/catalog/products.js#createCatalog.search"
+    ],
+    "pozulan_yer": [
+      "server/reports.js#stockList"
+    ],
+    "dusen": [
+      "test/reports.test.js › hesabat › anbar qalığında bütün mallar var"
+    ]
+  },
+  {
+    "id": "07",
+    "is": "Səbətin yekun və endirim cəmi bir köməkçiyə yığılır, sətir axtarışı findIndex ilə yazılır.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Pozulan yoxdur: nəticələr eynidir.",
+    "yer": [
+      "server/sales/cart.js#Cart.findLine",
+      "server/sales/cart.js#Cart.total",
+      "server/sales/cart.js#Cart.discount",
+      "server/sales/cart.js#Cart.isEmpty"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "08",
+    "is": "Bazaya yazılan vaxt ISO 8601 (UTC, «Z») formatına keçir ki, mühasibat proqramı oxusun.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Saxlanan vaxtı başqa yerlər yerli vaxt kimi hərf mövqeyi ilə kəsir: gün ilk 10 hərf, saat 11–16-cı hərflərdir.",
+    "yer": [
+      "server/util/format.js#timestamp"
+    ],
+    "pozulan_yer": [
+      "server/util/format.js#dateText",
+      "server/reports.js#inRange",
+      "server/reports.js#daily",
+      "server/sales/returns.js#createReturns.create",
+      "server/http/commands.js#parkCart"
+    ],
+    "dusen": [
+      "test/cart.test.js › kənara qoyulan səbət › adsız qoyulan səbət saatı ilə adlanır",
+      "test/receipt.test.js › çekin başlığında mağaza, nömrə, kassir və satış vaxtı var",
+      "test/reports.test.js › hesabat › gecə və axşam satışları öz gününə düşür",
+      "test/returns.test.js › qaytarma › gecə yarısından sonra edilən satışın 14 günü öz günündən sayılır"
+    ]
+  },
+  {
+    "id": "09",
+    "is": "Hər əmrin neçə dəfə çağırıldığı və nə qədər çəkdiyi yığılır.",
+    "nov": "yaxin",
+    "gizli": true,
+    "bag": "Commands.run əmrin geri çağırışla işlədiyini handler.length > 2 ilə bilir; ölçən sarğının parametr sayı 0-dır.",
+    "yer": [
+      "server/http/commands.js#Commands",
+      "server/http/commands.js#Commands.register"
+    ],
+    "pozulan_yer": [
+      "server/http/commands.js#Commands.run"
+    ],
+    "dusen": [
+      "test/http.test.js › HTTP › növbə HTTP ilə bağlananda Z-hesabatın mətni gəlir",
+      "test/receipt.test.js › köhnə çekin nüsxəsi işarə ilə çıxır, mallar eynidir",
+      "test/ui.test.js › növbə və hesabat pəncərəsi › növbə bağlananda Z-hesabat ekrana çıxır",
+      "test/ui.test.js › ödəniş pəncərəsi › son çek siyahıdan təkrar açılır"
+    ]
+  },
+  {
+    "id": "10",
+    "is": "Çek faylları ay qovluğu əvəzinə gün qovluğuna yığılır.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Printerə çek verən HTTP ünvanı faylın yolunu özü qurur və hələ ay qovluğuna baxır.",
+    "yer": [
+      "server/sales/receipt.js#ReceiptPrinter.fileOf"
+    ],
+    "pozulan_yer": [
+      "server/http/server.js#sendReceipt"
+    ],
+    "dusen": [
+      "test/http.test.js › HTTP › printer çekin mətnini nömrəsi ilə götürür"
+    ]
+  },
+  {
+    "id": "11",
+    "is": "Yeni hesabat: satışlar kateqoriyalar üzrə; siyahıya da əlavə olunur.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Pozulan yoxdur: yeni hesabat öz adı ilə qeydiyyatdan keçir.",
+    "yer": [
+      "server/reports.js",
+      "public/index.html"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "12",
+    "is": "Şərtsiz axtarış cədvəlin nüsxəsini çıxarmır, süzgəc dövrlə yazılır — böyük bazada sürət üçün.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "lastSales aldığı massivi yerində tərsinə çevirir (reverse); indi bu, bazanın öz massividir və növbəti çekin nömrəsi köhnə çekdən hesablanır.",
+    "yer": [
+      "server/db/store.js#Store.find"
+    ],
+    "pozulan_yer": [
+      "server/reports.js#lastSales"
+    ],
+    "dusen": [
+      "test/checkout.test.js › son çeklər › siyahıya baxandan sonra növbəti çekin nömrəsi davam edir"
+    ]
+  },
+  {
+    "id": "13",
+    "is": "Faiz hesabında qəpiyin hissəsi atılır ki, endirim elan olunandan çox çıxmasın.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Eyni hesab endirimdən başqa çəkili malın məbləğində, ƏDV-də, qalığın dəyərində və qismən qaytarmada da işlənir; orada yuvarlaqlaşma lazımdır.",
+    "yer": [
+      "server/util/format.js#portion"
+    ],
+    "pozulan_yer": [
+      "server/sales/discounts.js#gross",
+      "server/reports.js#vat",
+      "server/reports.js#stockList",
+      "server/sales/returns.js#createReturns.takeLine"
+    ],
+    "dusen": [
+      "test/cart.test.js › səbət › çəkili malın məbləği qəpiyə yuvarlaqlaşır",
+      "test/receipt.test.js › çekdə mallar, yekun, ödəniş və qalıq yazılır",
+      "test/reports.test.js › hesabat › çəkili malın qalıq dəyəri qəpiyə yuvarlaqlaşır",
+      "test/reports.test.js › hesabat › ƏDV qiymətin içindən çıxarılır, qruplar üzrə",
+      "test/returns.test.js › qaytarma › çəkili malın bir hissəsi qaytarılır",
+      "test/returns.test.js › qaytarma › üç maldan ikisi qaytarılanda məbləğ ən yaxın qəpiyə yuvarlaqlaşır",
+      "test/ui.test.js › səbət ekranı › skaner malı səbətə salır, yekun yazılır"
+    ]
+  },
+  {
+    "id": "14",
+    "is": "CSS-də gizlədən sinfin adı «hidden» əvəzinə «is-hidden» olur.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Səbət ekranı sinfi «empty hidden» mətni ilə özü yazır; CSS-də belə sinif qalmır və boş səbət yazısı gizlənmir.",
+    "yer": [
+      "public/css/kassa.css",
+      "public/index.html",
+      "public/js/app.js#App.show",
+      "public/js/app.js#App.hide",
+      "public/js/office.js#setShift"
+    ],
+    "pozulan_yer": [
+      "public/js/cart.js#render"
+    ],
+    "dusen": [
+      "test/ui.test.js › səbət ekranı › «Səbət boşdur» yazısı yalnız boş səbətdə görünür"
+    ]
+  },
+  {
+    "id": "15",
+    "is": "Sabit məbləğli kuponun sətirlərə bölünməsi sadələşir: hər sətrin payı ayrıca hesablanır.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Qalıq qəpik axırıncı sətrə yazılmır, payların cəmi kuponun məbləğindən fərqlənir.",
+    "yer": [
+      "server/sales/discounts.js#share"
+    ],
+    "pozulan_yer": [
+      "server/sales/discounts.js#amountOff"
+    ],
+    "dusen": [
+      "test/discounts.test.js › endirim › sabit məbləğ sətirlərə bölünür, bir qəpik də itmir"
+    ]
+  },
+  {
+    "id": "16",
+    "is": "Satışdan sonra çek birinci çapa göndərilir ki, müştəri gözləməsin.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Çekin növbədəki sırasını növbənin dinləyicisi satışa yazır; indi çek ondan əvvəl yığılır və sıra boş qalır.",
+    "yer": [
+      "server/app.js#createApp"
+    ],
+    "pozulan_yer": [
+      "server/shifts.js#Shifts.onSale",
+      "server/sales/receipt.js#ReceiptPrinter.render"
+    ],
+    "dusen": [
+      "test/receipt.test.js › köhnə çekin nüsxəsi işarə ilə çıxır, mallar eynidir",
+      "test/receipt.test.js › növbədəki sıra nömrəsi çap olunan çekdə görünür"
+    ]
+  },
+  {
+    "id": "17",
+    "is": "Ehtiyat nüsxə modulu geri çağırışlardan async/await-ə keçir.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Pozulan yoxdur: çağırış forması və nəticələr eynidir.",
+    "yer": [
+      "server/db/backup.js#eachSeries",
+      "server/db/backup.js#folder",
+      "server/db/backup.js#list",
+      "server/db/backup.js#prune",
+      "server/db/backup.js#run",
+      "server/db/backup.js#restoreLast"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "18",
+    "is": "«price.override» əmri səbət əmrlərinin yanına «cart.price» adı ilə keçir.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "İcazələr əmrin adına görə verilir: kassirin «cart.*» icazəsi indi qiymət dəyişməyi də açır.",
+    "yer": [
+      "server/http/commands.js#createCommands",
+      "public/js/cart.js#changePrice"
+    ],
+    "pozulan_yer": [
+      "server/staff.js#ROLES"
+    ],
+    "dusen": [
+      "test/ui.test.js › səbət ekranı › kassir malın qiymətini dəyişə bilmir"
+    ]
+  },
+  {
+    "id": "19",
+    "is": "Növbədəki çek sayının sütunu «receipts» əvəzinə «saleCount» adlanır.",
+    "nov": "yaxin",
+    "gizli": true,
+    "bag": "Baza yalnız TABLES siyahısındakı sütunları yazır; yeni ad orada yoxdur və say itir.",
+    "yer": [
+      "server/shifts.js#Shifts.open",
+      "server/shifts.js#Shifts.onSale",
+      "server/shifts.js#Shifts.zText"
+    ],
+    "pozulan_yer": [
+      "server/db/store.js#TABLES"
+    ],
+    "dusen": [
+      "test/receipt.test.js › növbədəki sıra nömrəsi çap olunan çekdə görünür",
+      "test/shift.test.js › Z-hesabat › hər növbə yalnız öz satışlarını sayır",
+      "test/shift.test.js › Z-hesabat › çek sayı və satış cəmi yazılır"
+    ]
+  },
+  {
+    "id": "20",
+    "is": "Barkodla axtarış mal tapılmayanda özü «Tapılmadı» xətası verir, skaner əmrlərindəki təkrar yoxlama çıxır.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Mal qəbulu tapılmayan barkodu yeni mal sayıb əlavə edir; indi boş cavab əvəzinə xəta alır.",
+    "yer": [
+      "server/catalog/products.js#createCatalog.byBarcode",
+      "server/catalog/products.js#createCatalog.add",
+      "server/http/commands.js#scan",
+      "server/http/commands.js#setProductPrice"
+    ],
+    "pozulan_yer": [
+      "server/stock.js#Stock.receive"
+    ],
+    "dusen": [
+      "test/stock.test.js › mal qəbulu › siyahıdakı yeni mal kataloqa əlavə olunur və satılır"
+    ]
+  },
+  {
+    "id": "21",
+    "is": "CSS-də təkrar rənglər dəyişənlərə çıxarılır.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Pozulan yoxdur: rənglər və siniflər eynidir.",
+    "yer": [
+      "public/css/kassa.css"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "22",
+    "is": "Səbət sətrində «disc» sahəsi satışdakı kimi tam adla «discount» olur.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Qaytarma sətrin sahələrini PRORATED cədvəlindəki adlarla (line[field]) oxuyur, orada köhnə «disc» qalır və endirim NaN olur.",
+    "yer": [
+      "server/sales/discounts.js#rest",
+      "server/sales/discounts.js#share",
+      "server/sales/discounts.js#freeEach",
+      "server/sales/discounts.js#percentOff",
+      "server/sales/discounts.js#apply",
+      "server/sales/cart.js#Cart.add",
+      "server/sales/cart.js#Cart.recalc",
+      "server/sales/cart.js#Cart.discount",
+      "server/sales/receipt.js#lineText",
+      "server/http/commands.js#cartView"
+    ],
+    "pozulan_yer": [
+      "server/sales/returns.js#PRORATED",
+      "server/sales/returns.js#createReturns.takeLine"
+    ],
+    "dusen": [
+      "test/returns.test.js › qaytarma › endirimli maldan müştərinin ödədiyi qədər qaytarılır",
+      "test/shift.test.js › Z-hesabat › qaytarma kassadan və endirimdən çıxılır"
+    ]
+  },
+  {
+    "id": "23",
+    "is": "Diskə yazı 300 ms yığılıb bir dəfəyə edilir, flush dərhal qayıdır.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Növbə bağlanışı flush-ın geri çağırışını «fayllar diskdədir» kimi başa düşüb dərhal nüsxə çıxarır; nüsxəyə köhnə fayllar düşür.",
+    "yer": [
+      "server/db/store.js#Store",
+      "server/db/store.js#Store.flush",
+      "server/db/store.js#Store.close"
+    ],
+    "pozulan_yer": [
+      "server/shifts.js#Shifts.close",
+      "server/db/backup.js#run"
+    ],
+    "dusen": [
+      "test/shift.test.js › növbə › bağlananda günün satışları ehtiyat nüsxəyə düşür"
+    ]
+  },
+  {
+    "id": "24",
+    "is": "Mətn köməkçisi «columns» «spread» adlanır, bütün çağırışlar yenilənir.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Pozulan yoxdur: ad hər yerdə birlikdə dəyişir.",
+    "yer": [
+      "server/util/text.js#columns",
+      "server/sales/receipt.js#lineText",
+      "server/sales/receipt.js#ReceiptPrinter.render",
+      "server/shifts.js#Shifts.zText"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "25",
+    "is": "Qiymət hadisəsinin adı «product:repriced» olur, jurnalın cədvəli də yenilənir.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Pozulan yoxdur: hadisəni verən və dinləyən yer birlikdə dəyişir.",
+    "yer": [
+      "server/catalog/products.js#createCatalog.setPrice",
+      "server/audit.js#WATCH"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "26",
+    "is": "Yarımçıq oxunan barkod üçün kassirə xəbərdarlıq çıxır.",
+    "nov": "yaxin",
+    "gizli": true,
+    "bag": "Skan göndəriləndən sonra yığılan mətn (buffer) boşalmır; onKey dalbadal gələn ikinci kodu birincinin sonuna yapışdırır.",
+    "yer": [
+      "public/js/scanner.js#submit"
+    ],
+    "pozulan_yer": [
+      "public/js/scanner.js#onKey"
+    ],
+    "dusen": [
+      "test/ui.test.js › səbət ekranı › iki mal dalbadal oxunanda ikisi də düşür"
+    ]
+  }
+]

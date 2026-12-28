@@ -1,0 +1,40 @@
+{
+  "shop": {
+    "name": "Bərəkət Market",
+    "address": "Bakı, Nizami küç. 12",
+    "voen": "1400123451"
+  },
+  "http": {
+    "host": "127.0.0.1",
+    "port": 8090
+  },
+  "data": {
+    "dir": "./data",
+    "backups": 14
+  },
+  "printer": {
+    "width": 40
+  },
+  "receipt": {
+    "template": "receipt.txt",
+    "footer": "Alış-verişiniz üçün təşəkkür edirik! Çeki 14 gün saxlayın."
+  },
+  "vat": {
+    "A": 18,
+    "B": 8,
+    "C": 0
+  },
+  "returns": {
+    "days": 14
+  },
+  "shift": {
+    "tolerance": 100
+  },
+  "stock": {
+    "low": 5
+  },
+  "session": {
+    "idle": 15,
+    "attempts": 5
+  }
+}

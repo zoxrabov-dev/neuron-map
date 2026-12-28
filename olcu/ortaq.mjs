@@ -1,0 +1,4 @@
+// cavabdakı sınaq adı ('fayl :: ad', 'dəst > hal', 'modul.Sinif.test') → hüceyrə
+import { isSinaq } from '../../neuron-map/lib/beyin.mjs'; import { isAcar } from '../../neuron-map/lib/emr-yoxla.mjs';
+export function sinaqTapici(S) { const m = new Map(), nax = []; for (const n of S.N.values()) if (isSinaq(n)) { const a = n.ad.replace(/^(test|it|specify) /, ''); (m.get(a) ?? m.set(a, []).get(a)).push(n.k); if (a.includes('*')) nax.push([new RegExp('^' + a.split('*').map(z => z.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$', 's'), n.k]); }
+  return b => { if (b.includes(' :: ')) { const k = isAcar(S, b); if (S.N.get(k)?.i) return k; b = b.split(' :: ').pop(); } const son = b.split(/ [>›] /).pop(); if (m.has(son)) return m.get(son)[0]; const P = b.split('.'), L = m.get(P.at(-1)) ?? []; if (L.length) return L.find(k => P.length > 1 && k.includes(P.at(-2))) ?? L[0]; return nax.find(([r]) => r.test(son))?.[1] ?? null; }; }

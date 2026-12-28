@@ -1,0 +1,3 @@
+<table>
+{% for g in hefte %}<tr><th>{{ g.ad }}, {{ g.gun|tarix }}</th><td>{% for d in g.dersler %}<p>{{ d.bas }}–{{ d.son }} {{ d.fenn }} ({{ d.qrup }}), {% t "otaq" %} {{ d.otaq }}, {{ d.muellim }}</p>{% bos %}<span class="solgun">{% t "dərs yoxdur" %}</span>{% endfor %}</td></tr>
+{% endfor %}</table>

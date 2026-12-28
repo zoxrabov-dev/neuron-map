@@ -1,0 +1,7 @@
+Gecikmə: $sagird
+Hörmətli $valideyn,
+
+$sagird ($sinif) $tarix tarixində dərsə $deqiqe dəqiqə gecikib.
+Hesaba yazılan cərimə: $mebleg.
+
+$mekteb, $telefon

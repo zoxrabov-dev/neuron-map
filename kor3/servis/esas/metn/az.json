@@ -1,0 +1,30 @@
+{
+  "merhele.qebul": "Qəbul",
+  "merhele.diaqnoz": "Diaqnostika",
+  "merhele.hisse_gozleyir": "Hissə gözləyir",
+  "merhele.temirde": "Təmirdə",
+  "merhele.hazir": "Hazırdır",
+  "merhele.verildi": "Verildi",
+  "merhele.legv": "Ləğv olundu",
+
+  "mesaj.hazir": "{ad}, {nomre} nömrəli maşınınız hazırdır. Məbləğ: {mebleg}.",
+  "mesaj.yag": "{ad}, {nomre} son yağ dəyişmədən sonra {km} km gedib. Yağın vaxtıdır.",
+  "mesaj.baxis": "{ad}, {nomre} üçün illik baxış vaxtı çatıb: {tarix}.",
+  "mesaj.azaldi": "Anbar: {hisse} azalıb, {qaliq} ədəd qalıb.",
+
+  "faktura.basliq": "Faktura № {nomre}",
+  "faktura.zemanet": "Zəmanət: {ay} ay və ya {km} km",
+
+  "sesli.anlamadim": "Başa düşmədim, bir də deyin.",
+  "sesli.qaliq": "{ad}: {qaliq} ədəd var, qiyməti {qiymet}.",
+  "sesli.veziyyet": "{nomre}: {merhele}, {isSay} iş, {hisseSay} hissə, cəmi {mebleg}.",
+  "sesli.hazir": "{nomre} hazırdır, faktura {faktura}.",
+  "sesli.usta": "{ad}: {aciq} açıq sifariş",
+  "sesli.gun": "Bu gün {say} faktura, cəmi {mebleg}.",
+
+  "xeta.TAPILMADI": "Tapılmadı: {acar}.",
+  "xeta.KOHNELIB": "Sifarişi başqası dəyişib.",
+  "xeta.KECID_OLMAZ": "Sifarişi bu mərhələyə keçirmək olmaz.",
+  "xeta.ANBARDA_YOX": "Anbarda çatmır: {ad}, {var} ədəd var.",
+  "xeta.YANLIS": "Məlumat düz deyil: {sahe}."
+}

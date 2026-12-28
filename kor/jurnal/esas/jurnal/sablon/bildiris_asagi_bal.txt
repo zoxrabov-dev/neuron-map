@@ -1,0 +1,7 @@
+Aşağı bal: $sagird, $fenn
+Hörmətli $valideyn,
+
+$tarix tarixində $sagird ($sinif) $fenn fənnindən $bal bal aldı.
+Fənn üzrə orta balı indi $orta-dir.
+
+$mekteb, $telefon

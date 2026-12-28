@@ -1,0 +1,8 @@
+Dərsə gəlmədi: $sagird
+Hörmətli $valideyn,
+
+$sagird ($sinif) $tarix tarixində dərsdə olmayıb ($hal).
+Hesaba yazılan cərimə: $mebleg.
+Üzrlü səbəb varsa, sinif rəhbərinə bildirin.
+
+$mekteb, $telefon

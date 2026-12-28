@@ -1,0 +1,57 @@
+{
+  "otel": {
+    "ad": "Qala Otel",
+    "unvan": "Şəki, Nümunə küçəsi 12",
+    "voen": "0000000001",
+    "telefon": "+994000000012",
+    "sayt": "https://qalaotel.example"
+  },
+  "gun": {
+    "girisSaati": "14:00",
+    "cixisSaati": "12:00",
+    "gecCixisFaizi": 50
+  },
+  "vergi": {
+    "edv": 18,
+    "turizmRusumu": 200
+  },
+  "legv": {
+    "pulsuzGun": 2
+  },
+  "mesaj": {
+    "smsUnvani": "https://sms.example/gonder",
+    "epostaUnvani": "https://eposta.example/gonder",
+    "susqunluq": { "bas": "22:00", "son": "09:00" }
+  },
+  "isler": {
+    "varsayilan": { "cehd": 3, "fasile": 5 },
+    "webhook-gonder": { "cehd": 6, "fasile": 10 }
+  },
+  "webhook": {
+    "abuneler": [
+      {
+        "ad": "kanal-meneceri",
+        "unvan": "https://kanal.example/qala/hadise",
+        "acar": "kanal-sinaq-acari",
+        "hadiseler": ["bron.yaradildi", "bron.deyisdi", "bron.legv"]
+      },
+      {
+        "ad": "qapi-kilidi",
+        "unvan": "https://kilid.example/api/kart",
+        "acar": "kilid-sinaq-acari",
+        "hadiseler": ["qonaq.girdi", "qonaq.cixdi"]
+      }
+    ]
+  },
+  "bank": {
+    "unvan": "https://bank.example/ode",
+    "acar": "bank-sinaq-acari"
+  },
+  "cedvel": [
+    { "saat": "03:00", "emr": "audit" },
+    { "saat": "10:00", "emr": "xatirlat" }
+  ],
+  "arxiv": {
+    "qovluq": "arxiv"
+  }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{dil}}">
+<head>
+<meta charset="utf-8">
+<title>{{basliq}} № {{nomre}}</title>
+<style>
+  body { font: 14px/1.5 Georgia, serif; color: #222; max-width: 720px; margin: 32px auto; }
+  .faktura__bas { display: flex; justify-content: space-between; border-bottom: 2px solid #7a5c2e; padding-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+  th { text-align: left; color: #7a5c2e; }
+  .faktura__setir td { border-bottom: 1px solid #e5dfd3; padding: 6px 4px; }
+  .faktura__cem td { font-weight: bold; padding: 10px 4px; }
+  .faktura__elave td { color: #666; padding: 2px 4px; }
+  .faktura__reqem { text-align: right; }
+  .faktura__alt { color: #777; font-size: 12px; margin-top: 32px; }
+</style>
+</head>
+<body>
+  <div class="faktura__bas">
+    <div><strong>{{otel}}</strong><br>{{unvan}}<br>VÖEN {{voen}}</div>
+    <div>{{basliq}} № {{nomre}}<br>{{tarixAdi}}: {{tarix}}</div>
+  </div>
+  <p>{{qonaqAdi}}: {{qonaq}}<br>{{qalmaAdi}}: {{giris}} – {{cixis}}, {{otaq}}</p>
+  <table>
+    <tr><th>{{adAdi}}</th><th class="faktura__reqem">{{sayAdi}}</th><th class="faktura__reqem">{{meblegAdi}}</th></tr>
+    {{#setirler}}
+    <tr class="faktura__setir"><td>{{ad}}</td><td class="faktura__reqem">{{say}}</td><td class="faktura__reqem">{{mebleg}}</td></tr>
+    {{/setirler}}
+    <tr class="faktura__cem"><td colspan="2">{{cemAdi}}</td><td class="faktura__reqem">{{cem}}</td></tr>
+    <tr class="faktura__elave"><td colspan="2">{{edvAdi}}</td><td class="faktura__reqem">{{edv}}</td></tr>
+    <tr class="faktura__elave"><td colspan="2">{{odenilibAdi}}</td><td class="faktura__reqem">{{odenilib}}</td></tr>
+  </table>
+  <p class="faktura__alt">{{otel}} · {{telefon}} · {{sayt}}</p>
+</body>
+</html>

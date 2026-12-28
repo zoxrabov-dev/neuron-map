@@ -1,0 +1,7 @@
+{
+  "couriers": [
+    { "id": 1, "name": "Elvin", "phone": "+994501112233", "vehicle": "bike", "on_shift": true, "load": 1, "limit": 3, "cash": 1250, "point": "40.40000,49.86000" },
+    { "id": 2, "name": "Rauf", "phone": "+994703334455", "vehicle": "foot", "on_shift": true, "load": 3, "limit": 3, "cash": 0, "point": "40.39000,49.85000" },
+    { "id": 3, "name": "Nigar", "phone": "+994553334455", "vehicle": "car", "on_shift": false, "load": 0, "limit": 3, "cash": 0, "point": null }
+  ]
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <title>{{t:ticket.title}} — {{eventTitle}}</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <article class="ticket ticket--{{zone}}">
+    <h1>{{eventTitle}}</h1>
+    <p class="ticket__date">{{startsAt}}</p>
+    <dl>
+      <dt>{{t:ticket.holder}}</dt><dd class="ticket__holder">{{holder}}</dd>
+      <dt>{{t:ticket.row}}</dt><dd class="ticket__row">{{row}}</dd>
+      <dt>{{t:ticket.seat}}</dt><dd class="ticket__seat">{{seat}}</dd>
+      <dt>{{t:ticket.price}}</dt><dd class="ticket__price">{{price}}</dd>
+      <dt>{{t:ticket.gates}}</dt><dd class="ticket__gates">{{gatesAt}}</dd>
+    </dl>
+    <code class="ticket__code">{{code}}</code>
+  </article>
+</body>
+</html>

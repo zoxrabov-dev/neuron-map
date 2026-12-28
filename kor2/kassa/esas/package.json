@@ -1,0 +1,14 @@
+{
+  "name": "kassa",
+  "version": "2.4.1",
+  "private": true,
+  "description": "Mağaza kassası",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "test": "node --test --test-isolation=none \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -1,0 +1,49 @@
+[mekteb]
+ad = "132 nömrəli tam orta məktəb"
+seher = "Bakı"
+telefon = "+994 12 555 01 32"
+
+[orta]
+yuvarlaq = 1
+kecid_bali = 45
+ela = 90
+
+[qaydalar]
+aktiv = ["gecikme", "qayib", "ust_bal", "ela_davamiyyet"]
+ay_limiti = 1000
+
+[qaydalar.gecikme]
+qepik = 50
+guzest = 5
+
+[qaydalar.qayib]
+qepik = 200
+
+[qaydalar.ust_bal]
+hedd = 95
+qepik = 300
+
+[qaydalar.ela_davamiyyet]
+faiz = 98
+qepik = 500
+
+[bildiris]
+kanal = "qovluq"
+asagi_bal = 40
+borc_hedd = 500
+
+[direktor]
+heftelik = ["reytinq", "borclar"]
+
+[gece]
+isler = ["xulase", "borc-xatirlat", "bildiris-gonder"]
+
+[ixrac]
+qovluq = "ixrac"
+saxla_ay = 12
+
+[roller]
+direktor = ["*"]
+muellim = ["sagird:oxu", "qiymet:*", "davamiyyet:*", "hesabat:oxu", "arxiv:oxu"]
+muhasib = ["sagird:oxu", "hesabat:oxu", "maliyye:*"]
+valideyn = ["oz:oxu"]

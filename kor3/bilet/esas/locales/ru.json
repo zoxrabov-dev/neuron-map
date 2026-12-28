@@ -1,0 +1,30 @@
+{
+  "gate": {
+    "ok": "Добро пожаловать! Ряд {row}, место {seat}",
+    "already_used": "Этот билет уже использован ({time})",
+    "refunded": "За этот билет вернули деньги",
+    "wrong_event": "Билет на другое мероприятие",
+    "too_early": "Вход ещё не открыт",
+    "unknown": "Билет не распознан"
+  },
+  "error": {
+    "not_found": "Не найдено",
+    "forbidden": "Нет доступа",
+    "cart_expired": "Время корзины истекло",
+    "seat_taken": "Эти места уже заняты: {seats}",
+    "payment_declined": "Карта отклонена"
+  },
+  "ticket": {
+    "title": "Билет",
+    "row": "Ряд",
+    "seat": "Место",
+    "price": "Цена",
+    "holder": "Имя",
+    "gates": "Вход открывается"
+  },
+  "mail": {
+    "tickets_subject": "Ваши билеты готовы: {event}",
+    "greeting": "Здравствуйте, {name}!"
+  },
+  "zone": { "vip": "VIP", "parter": "Партер", "balkon": "Балкон" }
+}

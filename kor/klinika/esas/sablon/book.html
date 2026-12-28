@@ -1,0 +1,19 @@
+<form id="book-form" class="card">
+  <h1>Yeni qəbul</h1>
+  <label>Həkim
+    <select name="doctorId">
+      {{#each doctors}}<option value="{{id}}">{{fullName}} ({{specialty}})</option>{{/each}}
+    </select>
+  </label>
+  <label>Xidmət
+    <select name="serviceId">
+      {{#each services}}<option value="{{id}}">{{name}} — {{price|money}}</option>{{/each}}
+    </select>
+  </label>
+  <label>Tarix <input name="date" type="date" value="{{date}}"></label>
+  <div id="slots" class="slots"></div>
+  <input name="time" type="hidden" value="">
+  <label>Ad, soyad <input name="fullName"></label>
+  <label>Telefon <input name="phone" placeholder="050 123 45 67"></label>
+  <button id="book-submit">Yaz</button>
+</form>

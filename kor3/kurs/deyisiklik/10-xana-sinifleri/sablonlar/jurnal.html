@@ -1,0 +1,5 @@
+<table>
+<tr><th>№</th><th>{% t "Tələbə" %}</th>{% for g in vereq.gunler %}<th>{{ g|tarix }}</th>{% endfor %}<th>%</th></tr>
+{% for s in vereq.setirler %}<tr><td>{{ nomre }}</td><td>{{ s.ad }}</td>{% for i in s.isareler %}<td class="xana-isare">{{ i }}</td>{% endfor %}<td>{{ s.faiz }}</td></tr>
+{% endfor %}</table>
+<p class="solgun">+ {% t "gəlib" %}, − {% t "gəlməyib" %}, g {% t "gecikib" %}, u {% t "üzrlü" %}</p>

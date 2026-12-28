@@ -1,0 +1,74 @@
+{
+  "mesaj": {
+    "tesdiq": "{ad}, bronunuz təsdiqləndi: {kod}, {giris} – {cixis}, cəmi {cem}. {sayt}/q/{kod}",
+    "gozleyir": "{ad}, {kod} bronu ilkin ödəniş gözləyir: {sayt}/q/{kod}",
+    "deyisdi": "{ad}, {kod} bronunun yeni tarixi: {giris} – {cixis}, cəmi {cem}.",
+    "legv": "{ad}, {kod} bronu ləğv olundu. Cərimə: {cerime}.",
+    "xatirlatma": "{ad}, sabah sizi gözləyirik. Giriş saat {girisSaati}-dan. Bron: {kod}",
+    "xos_geldin": "Xoş gəlmisiniz, {ad}! Otağınız: {otaq}. Çıxış {cixis}, saat {cixisSaati}-dək.",
+    "tesekkur": "{ad}, bizi seçdiyiniz üçün təşəkkür edirik. Faktura № {faktura}.",
+    "qebz": "{kod}: {mebleg} alındı, qalıq {qaliq}."
+  },
+  "eposta": {
+    "faktura": "{otel}: faktura № {nomre}"
+  },
+  "setir": {
+    "otaq": "Otaq haqqı",
+    "rusum": "Turizm rüsumu",
+    "minibar": "Minibar",
+    "restoran": "Restoran",
+    "xidmet": "Əlavə xidmət",
+    "gec_cixis": "Gec çıxış",
+    "cerime": "Cərimə"
+  },
+  "faktura": {
+    "basliq": "Faktura",
+    "tarix": "Tarix",
+    "qonaq": "Qonaq",
+    "qalma": "Qalma",
+    "ad": "Xidmət",
+    "say": "Say",
+    "mebleg": "Məbləğ",
+    "cem": "Cəmi",
+    "edv": "O cümlədən ƏDV",
+    "odenilib": "Ödənilib"
+  },
+  "hal": {
+    "gozleyir": "ödəniş gözləyir",
+    "tesdiq": "təsdiqlənib",
+    "iceride": "qonaq oteldədir",
+    "cixib": "çıxıb",
+    "legv": "ləğv olunub",
+    "gelmedi": "gəlməyib"
+  },
+  "hesabat": {
+    "basliq": "{gun} günün hesabatı",
+    "doluluq": "Doluluq: {faiz}% ({dolu}/{otaq})",
+    "gelir": "Gəlir: {gelir}",
+    "orta": "Orta gecə qiyməti: {orta}",
+    "legv": "Ləğv: {say}",
+    "gelmeyen": "Gəlməyən: {say}"
+  },
+  "xeta": {
+    "bron_tapilmadi": "Bron tapılmadı: {kod}",
+    "yer_yoxdur": "Bu günlərə boş otaq yoxdur.",
+    "nov_yoxdur": "Belə otaq növü yoxdur: {nov}",
+    "tutum_asilib": "Otaq {tutum} nəfərlikdir.",
+    "tarix_yanlis": "Tarix səhvdir.",
+    "hal_uygun_deyil": "Bu bronla indi bunu etmək olmaz ({hal}).",
+    "gun_uygun_deyil": "Giriş günü {giris}-dir.",
+    "otaq_hazir_deyil": "Hazır otaq yoxdur.",
+    "borc_var": "Qalıq ödənilməyib: {borc}.",
+    "mebleg_yanlis": "Məbləğ səhvdir.",
+    "usul_yanlis": "Ödəniş üsulu tanınmır: {usul}",
+    "imza_yanlis": "İmza səhvdir.",
+    "unvan_yoxdur": "Belə ünvan yoxdur.",
+    "emr_yoxdur": "Belə əmr yoxdur: {emr}",
+    "emr_yanlis": "Yazılış: {istifade}"
+  },
+  "sms": {
+    "legv_oldu": "{kod} ləğv olundu. Cərimə: {cerime}.",
+    "qaliq": "{kod}: qalıq {qaliq}.",
+    "anlasilmadi": "Başa düşmədik. Yazın: LEGV və ya QALIQ, sonra bron kodu."
+  }
+}

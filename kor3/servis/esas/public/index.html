@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <title>Lövhə</title>
+  <link rel="stylesheet" href="/stil.css">
+</head>
+<body>
+  <header class="bas">
+    <h1>Qoşa Təkər</h1>
+    <div class="axtaris">
+      <input id="axtar" type="search" placeholder="Nömrə, ad, telefon, hissə">
+      <ul id="neticeler" class="neticeler gizli"></ul>
+    </div>
+  </header>
+  <div id="bildiris" class="bildiris gizli"></div>
+
+  <form id="qebul-forma" class="forma">
+    <label>Ad <input name="ad"></label><span class="xeta gizli" data-xeta="ad"></span>
+    <label>Telefon <input name="telefon"></label><span class="xeta gizli" data-xeta="telefon"></span>
+    <label>Nömrə <input name="nomre"></label><span class="xeta gizli" data-xeta="nomre"></span>
+    <label>Marka <input name="marka"></label><span class="xeta gizli" data-xeta="marka"></span>
+    <label>Yürüş <input name="km" type="number"></label>
+    <label>Şikayət <input name="sikayet"></label>
+    <label>İşin növü
+      <select name="novu">
+        <option value="muherrik">Mühərrik</option>
+        <option value="yag">Yağ dəyişmə</option>
+        <option value="eylec">Əyləc</option>
+        <option value="asqi">Asqı</option>
+        <option value="elektrik">Elektrik</option>
+      </select>
+    </label>
+    <button type="submit">Qəbul et</button>
+  </form>
+
+  <main id="lovhe" class="lovhe">
+    <section class="sutun" data-merhele="qebul"><h2>Qəbul <b class="say"></b></h2><div class="sutun__kartlar"></div></section>
+    <section class="sutun" data-merhele="diaqnoz"><h2>Diaqnostika <b class="say"></b></h2><div class="sutun__kartlar"></div></section>
+    <section class="sutun" data-merhele="hisse_gozleyir"><h2>Hissə gözləyir <b class="say"></b></h2><div class="sutun__kartlar"></div></section>
+    <section class="sutun" data-merhele="temirde"><h2>Təmirdə <b class="say"></b></h2><div class="sutun__kartlar"></div></section>
+    <section class="sutun" data-merhele="hazir"><h2>Hazırdır <b class="say"></b></h2><div class="sutun__kartlar"></div></section>
+  </main>
+  <p id="mesaj" class="mesaj gizli"></p>
+
+  <script type="module">
+    import { sorguQur } from '/js/sorgu.js';
+    import { lovheQur } from '/js/lovhe.js';
+    import { bildirisQur } from '/js/bildiris.js';
+    import { axtarisQutusuQur, qebulFormasiQur } from '/js/kart.js';
+
+    const sorgu = sorguQur();
+    bildirisQur(document);
+    const lovhe = lovheQur(document, { sorgu });
+    qebulFormasiQur(document, { sorgu, lovhe });
+    axtarisQutusuQur(document, { sorgu });
+    lovhe.yenile();
+    setInterval(lovhe.yenile, 30_000);
+  </script>
+</body>
+</html>

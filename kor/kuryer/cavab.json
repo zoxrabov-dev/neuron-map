@@ -1,0 +1,461 @@
+[
+  {
+    "id": "01",
+    "is": "Çəki pilləsi və zona axtarışını qısa ifadələrlə yazır, nəticə eynidir",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "pozulmur",
+    "yer": [
+      "server/tariff.py#weight_add",
+      "server/tariff.py#zone_add"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "02",
+    "is": "Böyük məbləğləri oxunaqlı edir: minliklər boşluqla ayrılır (1 254.24)",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Pul mətni CSV-yə yazılıb gecə hesabında geri oxunur, qəbzin HTML-indəki məbləği də brauzer mətndən oxuyur",
+    "yer": [
+      "server/formats.py#money"
+    ],
+    "pozulan_yer": [
+      "server/formats.py#parse_money",
+      "server/cli.py#reconcile",
+      "web/js/util.js#parseMoney",
+      "web/js/panels.js#createPanel"
+    ],
+    "dusen": [
+      "page.test.mjs › böyük məbləğ qəbzdə düz toplanır",
+      "test_reports.ExportTests.test_nightly_steps"
+    ]
+  },
+  {
+    "id": "03",
+    "is": "«Yolda» halının adını tərəfdaş API-dəki kimi in_transit edir",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Hal adı SQL görünüşündə (kuryer yükü) və brauzerin STATUS cədvəlində, CSS sinfində mətnlə yazılıb",
+    "yer": [
+      "server/status.py#ON_WAY"
+    ],
+    "pozulan_yer": [
+      "server/schema.sql",
+      "web/js/util.js#STATUS",
+      "web/style.css"
+    ],
+    "dusen": [
+      "page.test.mjs › kuryer panelində yük və kassa",
+      "page.test.mjs › sifariş addım-addım çatdırılır",
+      "page.test.mjs › statistika paneli günün işini göstərir",
+      "test_couriers.CourierTests.test_courier_on_the_way_still_counts_as_loaded"
+    ]
+  },
+  {
+    "id": "04",
+    "is": "order.status hadisəsinə aydın ad verir: order.status_changed, göndərən, dinləyən və tarixçəni oxuyan yer birlikdə dəyişir",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "pozulmur",
+    "yer": [
+      "server/orders.py#OrderService.change_status",
+      "server/listeners.py#install",
+      "server/stats.py#average_minutes"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "05",
+    "is": "Sifarişin yaşını yazan funksiyanı vahidlər cədvəlinə keçirir",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Funksiyanın öz sərhədi: tam 60 dəqiqə saat kimi yazılmır",
+    "yer": [
+      "web/js/util.js#ageText"
+    ],
+    "pozulan_yer": [
+      "web/js/util.js#ageText"
+    ],
+    "dusen": [
+      "util.test.mjs › yaş mətni"
+    ]
+  },
+  {
+    "id": "06",
+    "is": "Tarixçə cədvəlinin adını order_events-dən order_log-a dəyişir",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Statistika eyni cədvəli öz SQL mətnində köhnə adla oxuyur",
+    "yer": [
+      "server/schema.sql",
+      "server/listeners.py#install",
+      "server/orders.py#OrderService.history"
+    ],
+    "pozulan_yer": [
+      "server/stats.py#average_minutes"
+    ],
+    "dusen": [
+      "page.test.mjs › statistika paneli günün işini göstərir",
+      "test_api.ApiTests.test_day_stats",
+      "test_reports.ExportTests.test_nightly_steps",
+      "test_reports.StatsTests.test_average_delivery_time",
+      "test_reports.StatsTests.test_counts_and_revenue",
+      "test_reports.StatsTests.test_courier_table_includes_finished_shift",
+      "test_reports.StatsTests.test_late_orders",
+      "test_reports.StatsTests.test_nothing_delivered"
+    ]
+  },
+  {
+    "id": "07",
+    "is": "Sətirdəki əsas düymənin əmr adını aydınlaşdırır: next əvəzinə advance",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "data-action dəyəri main.js-dəki actions obyektində açar kimi axtarılır, tapılmayanda səssiz keçilir",
+    "yer": [
+      "web/js/board.js#Board.buttons"
+    ],
+    "pozulan_yer": [
+      "web/js/main.js#start"
+    ],
+    "dusen": [
+      "page.test.mjs › ağır yük maşın olmayanda kuryersiz qalır",
+      "page.test.mjs › kuryer panelində yük və kassa",
+      "page.test.mjs › sifariş addım-addım çatdırılır",
+      "page.test.mjs › statistika paneli günün işini göstərir",
+      "page.test.mjs › xəritədə kuryerlər və götürüləcək yer"
+    ]
+  },
+  {
+    "id": "08",
+    "is": "Kuryer siyahısında yalnız növbədə olanları göstərir",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "all() kuryeri id ilə tapmaq, növbəni dəyişmək və günün kuryer cədvəli üçün də çağırılır",
+    "yer": [
+      "server/couriers.py#CourierBook.all"
+    ],
+    "pozulan_yer": [
+      "server/couriers.py#CourierBook.get",
+      "server/stats.py#by_courier",
+      "server/app.py#set_shift"
+    ],
+    "dusen": [
+      "test_api.ApiTests.test_shift_end_reports_cash",
+      "test_reports.StatsTests.test_courier_table_includes_finished_shift"
+    ]
+  },
+  {
+    "id": "09",
+    "is": "Sifarişə təxmini yol müddətini (eta_min) əlavə edir və açıq sifarişin sətrində göstərir",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "pozulmur",
+    "yer": [
+      "server/orders.py#OrderService.get",
+      "server/orders.py#OrderService.list_orders",
+      "server/orders.py#to_json",
+      "web/js/board.js#Board.row",
+      "web/style.css"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "10",
+    "is": "Dəyər dəyişməyibsə, abunəçiləri çağırmır ki, səhifə boş yerə yenidən çəkilməsin",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "main.js sifariş massivini yerində dəyişib eyni massivi set() ilə verir, ortaq obyekt olduğundan dəyişiklik görünmür",
+    "yer": [
+      "web/js/store.js#createStore"
+    ],
+    "pozulan_yer": [
+      "web/js/main.js#start"
+    ],
+    "dusen": [
+      "page.test.mjs › kuryer panelində yük və kassa",
+      "page.test.mjs › ləğv olunan sifariş açıq siyahıdan çıxır",
+      "page.test.mjs › sifariş addım-addım çatdırılır",
+      "page.test.mjs › statistika paneli günün işini göstərir"
+    ]
+  },
+  {
+    "id": "11",
+    "is": "Keçid cədvəlinin əvəzinə halların sırasını işlədir, cədvəl təkrarı azalır",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "can_move-un öz qaydası: addım atlamaq və götürülməmiş sifarişi qaytarmaq mümkün olur",
+    "yer": [
+      "server/status.py#FLOW",
+      "server/status.py#ALL",
+      "server/status.py#FINAL",
+      "server/status.py#can_move"
+    ],
+    "pozulan_yer": [
+      "server/status.py#can_move"
+    ],
+    "dusen": [
+      "test_orders.StatusTests.test_cannot_skip_steps",
+      "test_orders.StatusTests.test_return_only_after_pickup"
+    ]
+  },
+  {
+    "id": "12",
+    "is": "Şənbə və bazar üçün ayrıca çağırış qiyməti əlavə edir",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "config.get ortaq yaddaşdakı lüğəti verir: hesab onu dəyişir və bütün sonrakı qiymətlər, brauzerə gedən ayar da dəyişmiş qalır",
+    "yer": [
+      "server/tariff.py#quote",
+      "config/settings.json"
+    ],
+    "pozulan_yer": [
+      "server/config.py#public",
+      "server/config.py#load"
+    ],
+    "dusen": [
+      "test_api.ApiTests.test_settings_stay_the_same_during_the_week"
+    ]
+  },
+  {
+    "id": "13",
+    "is": "Sifariş siyahısını hissə-hissə verir (limit, offset) ki, səhifə tez açılsın",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Günün CSV faylı və statistikası bütün sifarişləri eyni list_orders-dən gözləyir",
+    "yer": [
+      "server/orders.py#OrderService.list_orders",
+      "server/app.py#list_orders"
+    ],
+    "pozulan_yer": [
+      "server/exports.py#write_day",
+      "server/stats.py#day_report"
+    ],
+    "dusen": [
+      "test_reports.ExportTests.test_every_order_of_the_day_is_written"
+    ]
+  },
+  {
+    "id": "14",
+    "is": "Gün üzrə axtarışı indekslə sürətləndirir: substr əvəzinə tarix aralığı",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "pozulmur",
+    "yer": [
+      "server/schema.sql",
+      "server/orders.py#OrderService.list_orders",
+      "server/stats.py#average_minutes"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "15",
+    "is": "Ünvan parametrində yalnız hərf, rəqəm və _ qəbul edir ki, qəribə simvollar bazaya çatmasın",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Eyni naxışla qeydiyyatdan keçən izləmə kodu (K-260305-0001) və statistika günü (2026-03-05) tire ilə yazılır",
+    "yer": [
+      "server/router.py#Router._compile"
+    ],
+    "pozulan_yer": [
+      "server/app.py#track",
+      "server/app.py#day_stats"
+    ],
+    "dusen": [
+      "page.test.mjs › statistika paneli günün işini göstərir",
+      "test_api.ApiTests.test_day_stats",
+      "test_api.ApiTests.test_tracking_by_code"
+    ]
+  },
+  {
+    "id": "16",
+    "is": "CSV yazmağı csv modulu olmadan, birbaşa sətirlərlə edir",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Yazılan faylın özü: vergüllü ünvan iki sütuna bölünür",
+    "yer": [
+      "server/exports.py#write_day"
+    ],
+    "pozulan_yer": [
+      "server/exports.py#write_day"
+    ],
+    "dusen": [
+      "test_reports.ExportTests.test_address_with_comma"
+    ]
+  },
+  {
+    "id": "17",
+    "is": "Kuryer cavabında load sahəsini active adlandırır, bazadakı adla eyni olur",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Brauzerin kuryer paneli JSON-dan load sahəsini oxuyur",
+    "yer": [
+      "server/couriers.py#to_json"
+    ],
+    "pozulan_yer": [
+      "web/js/panels.js#courierRow",
+      "web/js/panels.js#PANELS.couriers"
+    ],
+    "dusen": [
+      "page.test.mjs › kuryer panelində yük və kassa"
+    ]
+  },
+  {
+    "id": "18",
+    "is": "Hadisə dinləyicilərini mənaya görə qruplaşdırır: müştəri mesajları bir yerdə, daxili işlər bir yerdə",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Dinləyicilər qeydiyyat sırası ilə işləyir: qəbul mesajı kuryer təyin olunandan sonra yazılmalıdır",
+    "yer": [
+      "server/listeners.py#install"
+    ],
+    "pozulan_yer": [
+      "server/listeners.py#greet",
+      "server/events.py#Bus.emit"
+    ],
+    "dusen": [
+      "test_orders.OrderTests.test_customer_messages"
+    ]
+  },
+  {
+    "id": "19",
+    "is": "Siyahını bir fraqmentdə yığıb bir dəfəyə səhifəyə qoyur",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "pozulmur",
+    "yer": [
+      "web/js/board.js#Board.render"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "20",
+    "is": "Formanın yazılarını və sahə adlarını səliqəyə salır: çəki sahəsi weight_kg olur, nümunə yazı əlavə edilir",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "readForm çəkini form.elements-dən weight adı ilə oxuyur, tapmayanda 0 sayır",
+    "yer": [
+      "web/index.html"
+    ],
+    "pozulan_yer": [
+      "web/js/orderForm.js#readForm"
+    ],
+    "dusen": [
+      "page.test.mjs › ağır yük maşın olmayanda kuryersiz qalır"
+    ]
+  },
+  {
+    "id": "21",
+    "is": "Mühasibatın istəyi ilə günün faylına daha aydın ad verir: hesabat-<gün>.csv",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Gecə hesabı (reconcile) həmin faylı öz qurduğu köhnə adla axtarır",
+    "yer": [
+      "server/exports.py#write_day"
+    ],
+    "pozulan_yer": [
+      "server/cli.py#reconcile",
+      "scripts/nightly.sh"
+    ],
+    "dusen": [
+      "test_reports.ExportTests.test_nightly_steps",
+      "test_reports.ExportTests.test_reconcile_counts_only_delivered"
+    ]
+  },
+  {
+    "id": "22",
+    "is": "Məsafəni onda birə yuvarlaqlaşdırır ki, hər yerdə eyni rəqəm görünsün",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "road_km və tarif həmin məsafəni vurub qiymətə çevirir, qiymət bir neçə qəpik dəyişir",
+    "yer": [
+      "server/geo.py#distance_km"
+    ],
+    "pozulan_yer": [
+      "server/geo.py#road_km",
+      "server/tariff.py#quote",
+      "server/orders.py#OrderService.estimate"
+    ],
+    "dusen": [
+      "page.test.mjs › böyük məbləğ qəbzdə düz toplanır",
+      "page.test.mjs › formadan verilən sifariş siyahıya düşür",
+      "page.test.mjs › kuryer panelində yük və kassa",
+      "page.test.mjs › qəbz açılır, alınacaq məbləğ və marşrut görünür",
+      "page.test.mjs › statistika paneli günün işini göstərir",
+      "test_orders.OrderTests.test_cancelled_orders_do_not_count_for_discount",
+      "test_orders.OrderTests.test_customer_messages",
+      "test_orders.OrderTests.test_every_fifth_order_is_cheaper",
+      "test_orders.OrderTests.test_price_of_known_route",
+      "test_reports.ExportTests.test_reconcile_counts_only_delivered",
+      "test_reports.ExportTests.test_rows_oldest_first",
+      "test_reports.ReceiptTests.test_html"
+    ]
+  },
+  {
+    "id": "23",
+    "is": "Gecə saatı yoxlamasını zəncirli müqayisə ilə qısaldır",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "is_night-ın öz məntiqi: aralıq gecəyarısından keçir",
+    "yer": [
+      "server/tariff.py#is_night"
+    ],
+    "pozulan_yer": [
+      "server/tariff.py#is_night"
+    ],
+    "dusen": [
+      "test_tariff.TariffTests.test_night_hours_wrap_midnight",
+      "test_tariff.TariffTests.test_night_price"
+    ]
+  },
+  {
+    "id": "24",
+    "is": "Hal rənglərini dəyişənlərə çıxarır, qaranlıq görünüş əlavə edir, yan sütunun sinfini hər iki faylda dəyişir",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "pozulmur",
+    "yer": [
+      "web/style.css",
+      "web/index.html"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "25",
+    "is": "Proyeksiyada təkrarlanan hesabı bir ölçü funksiyasına yığır",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Proyeksiyanın öz işi: en dairəsi tərs çevrilir, şimal aşağı düşür",
+    "yer": [
+      "web/js/map.js#createProjection"
+    ],
+    "pozulan_yer": [
+      "web/js/map.js#createProjection"
+    ],
+    "dusen": [
+      "map-store.test.mjs › pikseldən nöqtəyə və geri",
+      "map-store.test.mjs › şimal yuxarıdadır, şərq sağda"
+    ]
+  },
+  {
+    "id": "26",
+    "is": "free_km ayar açarını included_km edir: ayar faylı, tarif, qəbz və brauzerə verilən hissə birlikdə dəyişir",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "pozulmur",
+    "yer": [
+      "config/settings.json",
+      "server/config.py#public",
+      "server/tariff.py#quote",
+      "server/receipt.py#lines"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  }
+]

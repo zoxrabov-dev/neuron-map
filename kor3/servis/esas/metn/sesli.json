@@ -1,0 +1,14 @@
+[
+  { "dil": "az", "alet": "hisse_yoxla", "sahe": "hisse", "ifade": ["anbarda * varmı", "neçə * qalıb", "* neçəyədir"] },
+  { "dil": "ru", "alet": "hisse_yoxla", "sahe": "hisse", "ifade": ["есть ли на складе *", "сколько осталось *", "почём *"] },
+  { "dil": "az", "alet": "sifaris_veziyyeti", "sahe": "nomre", "ifade": ["* nə vəziyyətdədir", "* necə oldu"] },
+  { "dil": "ru", "alet": "sifaris_veziyyeti", "sahe": "nomre", "ifade": ["что с машиной *", "как там *"] },
+  { "dil": "az", "alet": "sifaris_hazir", "sahe": "nomre", "ifade": ["* hazırdır", "* bitdi"] },
+  { "dil": "ru", "alet": "sifaris_hazir", "sahe": "nomre", "ifade": ["* готова"] },
+  { "dil": "az", "alet": "usta_yuku", "ifade": ["ustaların yükü", "kim boşdur"] },
+  { "dil": "ru", "alet": "usta_yuku", "ifade": ["кто свободен"] },
+  { "dil": "az", "alet": "gunluk_hesabat", "ifade": ["bu gün nə qazandıq", "günün hesabatı"] },
+  { "dil": "ru", "alet": "gunluk_hesabat", "ifade": ["сколько заработали сегодня"] },
+  { "dil": "az", "alet": "musteri_tap", "sahe": "sorgu", "ifade": ["müştəri *", "* kimdir"] },
+  { "dil": "ru", "alet": "musteri_tap", "sahe": "sorgu", "ifade": ["клиент *"] }
+]

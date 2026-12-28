@@ -1,0 +1,8 @@
+{
+  "title": "Böyük zal",
+  "sections": [
+    { "zone": "vip", "rows": ["A"], "seats": 6 },
+    { "zone": "parter", "rows": ["B", "C"], "seats": 8 },
+    { "zone": "balkon", "rows": ["D", "E"], "seats": 12, "skip": [5] }
+  ]
+}

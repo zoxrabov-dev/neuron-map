@@ -1,0 +1,15 @@
+{{shop}}
+{{address}}
+VÖEN: {{voen}}
+{{rule}}
+ÇEK № {{no}}
+Tarix: {{date}}
+Kassir: {{cashier}}
+Növbə {{shift}}, sıra {{order}}
+{{rule}}
+{{lines}}
+{{rule}}
+{{total}}
+{{payments}}
+{{rule}}
+{{footer}}

@@ -1,0 +1,8 @@
+body { font: 16px/1.4 system-ui, sans-serif; margin: 2rem; background: #f6f6f4; }
+.card { background: #fff; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.big { font-size: 2rem; }
+.note { padding: .25rem 0; }
+.note-pinned { font-weight: 600; }
+.budget-ok { border-left: 6px solid #3a9d5d; }
+.budget-near { border-left: 6px solid #e0a526; }
+.budget-over { border-left: 6px solid #cf3f3f; }

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>$kod — $sex_adi</title>
+<style>
+$uslub
+</style>
+</head>
+<body class="vereq">
+<header class="bas">
+  <h1>Sifariş $kod</h1>
+  <span class="nisan veziyyet-$veziyyet">$veziyyet_adi</span>
+</header>
+<table class="melumat">
+  <tr><th>Müştəri</th><td>$musteri</td></tr>
+  <tr><th>Məhsul</th><td>$mehsul, $say ədəd</td></tr>
+  <tr><th>Son tarix</th><td>$son_tarix</td></tr>
+  <tr><th>Əmək</th><td>$emek_muddeti</td></tr>
+  <tr><th>Qüsurlar</th><td>$qusurlar</td></tr>
+</table>
+
+<h2>Xammal</h2>
+<table class="melumat">
+$xammal_setirleri
+</table>
+
+<h2>Maya və qiymət</h2>
+<table class="melumat maya">
+  <tr><td>Xammal</td><td class="pul">$xammal</td></tr>
+  <tr><td>Qayıdan qırıntı</td><td class="pul">$qirinti</td></tr>
+  <tr><td>Əmək haqqı</td><td class="pul">$emek</td></tr>
+  <tr><td>Enerji</td><td class="pul">$enerji</td></tr>
+  <tr><td>İcarə, idarə, nəqliyyat</td><td class="pul">$qaime</td></tr>
+  <tr><td>Zayın payı</td><td class="pul">$zay_payi</td></tr>
+  <tr><td>Mənfəət ($menfeet_faizi %)</td><td class="pul">$menfeet</td></tr>
+  <tr class="cem"><td>Cəmi</td><td class="pul">$cemi</td></tr>
+  <tr><td>Bir ədədi</td><td class="pul">$bir_ededi</td></tr>
+</table>
+<footer class="alt">$sex_adi, $unvan</footer>
+</body>
+</html>

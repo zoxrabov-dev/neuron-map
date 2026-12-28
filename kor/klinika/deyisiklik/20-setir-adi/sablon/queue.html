@@ -1,0 +1,29 @@
+<section id="queue" data-date="{{date}}">
+  <h1>Növbə: {{date|date}}</h1>
+  <p class="days"><a href="/queue?date={{prev}}">Əvvəlki gün</a> <a href="/queue?date={{next}}">Sonrakı gün</a></p>
+  {{#if rows}}
+  <table class="grid visits">
+    <thead><tr><th>Saat</th><th>Xəstə</th><th>Həkim</th><th>Otaq</th><th>Qiymət</th><th>Hal</th><th></th></tr></thead>
+    <tbody>
+      {{#each rows}}
+      <tr class="visit-row status-{{status}}" data-id="{{id}}" data-start="{{startsAt}}">
+        <td class="col-time">{{startsAt|time}}</td>
+        <td class="col-patient">{{patient}}{{#if vip}} <span class="tag">VIP</span>{{/if}}</td>
+        <td>{{doctor}}</td>
+        <td>{{room}}</td>
+        <td class="col-price">{{price|money}}</td>
+        <td class="col-status">{{status|status}}</td>
+        <td class="col-actions">
+          {{#if canArrive}}<button data-command="appointment.arrive">Gəldi</button>{{/if}}
+          {{#if canComplete}}<button data-command="appointment.complete">Bitdi</button>{{/if}}
+          {{#if canCancel}}<button data-command="appointment.cancel" data-ask="Qəbul ləğv edilsin?">Ləğv et</button>{{/if}}
+        </td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  <p class="total">Cəmi: <span id="queue-total"></span></p>
+  {{else}}
+  <p class="empty">Bu gün üçün növbə yoxdur.</p>
+  {{/if}}
+</section>

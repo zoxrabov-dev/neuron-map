@@ -1,0 +1,26 @@
+{
+  "name": "Şəfa Klinikası",
+  "port": 8080,
+  "sessionHours": 12,
+  "booking": {
+    "slotMinutes": 30,
+    "horizonDays": 30,
+    "maxActivePerPatient": 3,
+    "minNoticeMinutes": 60,
+    "noShowAfterMinutes": 45
+  },
+  "cancel": { "freeHours": 24, "lateFeePercent": 20 },
+  "payment": {
+    "methods": ["cash", "card", "transfer"],
+    "vipDiscountPercent": 10
+  },
+  "reminders": { "hoursBefore": 24 },
+  "notifications": { "quietFrom": "22:00", "quietTo": "08:00", "maxTries": 3 },
+  "reports": { "daily": ["income", "load"], "digestTo": "rehber@sefa.example" },
+  "jobs": [
+    { "name": "reminders.send", "everyMinutes": 10 },
+    { "name": "appointments.noShow", "everyMinutes": 30 },
+    { "name": "outbox.flush", "everyMinutes": 1 },
+    { "name": "reports.digest", "everyMinutes": 1440 }
+  ]
+}

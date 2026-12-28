@@ -1,0 +1,19 @@
+otel yollu PLAN: pozulan yer siyahıda 81% (22/27), ilk 6-da 41% (11/27), ilk 10-da 52% (14/27), siyahı 98 yer | düşən iş siyahıda 100% (33/33), siyahı bütün işlərin 53%-i | heç olmasa bir xəbər 100% (19/19)
+otel yollu YAZI: pozulan yer siyahıda 85% (23/27), ilk 6-da 44% (12/27), ilk 10-da 59% (16/27), siyahı 100 yer | düşən iş siyahıda 100% (33/33), siyahı bütün işlərin 56%-i | heç olmasa bir xəbər 100% (19/19)
+otel dəqiq qırıq (≥2): pozandan 5% (1/19), zərərsizdə yalan 0% (0/7); bir yoxlama 71 ms
+otel kod   PLAN: pozulan yer siyahıda 81% (22/27), ilk 6-da 44% (12/27), ilk 10-da 56% (15/27), siyahı 100 yer | düşən iş siyahıda 100% (33/33), siyahı bütün işlərin 88%-i | heç olmasa bir xəbər 100% (19/19)
+otel kod   YAZI: pozulan yer siyahıda 85% (23/27), ilk 6-da 48% (13/27), ilk 10-da 56% (15/27), siyahı 103 yer | düşən iş siyahıda 100% (33/33), siyahı bütün işlərin 87%-i | heç olmasa bir xəbər 100% (19/19)
+sex yollu PLAN: pozulan yer siyahıda 83% (19/23), ilk 6-da 43% (10/23), ilk 10-da 61% (14/23), siyahı 70 yer | düşən iş siyahıda 100% (53/53), siyahı bütün işlərin 30%-i | heç olmasa bir xəbər 100% (19/19)
+sex yollu YAZI: pozulan yer siyahıda 83% (19/23), ilk 6-da 35% (8/23), ilk 10-da 57% (13/23), siyahı 75 yer | düşən iş siyahıda 100% (53/53), siyahı bütün işlərin 39%-i | heç olmasa bir xəbər 100% (19/19)
+sex dəqiq qırıq (≥2): pozandan 0% (0/19), zərərsizdə yalan 0% (0/7); bir yoxlama 221 ms
+sex kod   PLAN: pozulan yer siyahıda 83% (19/23), ilk 6-da 57% (13/23), ilk 10-da 61% (14/23), siyahı 74 yer | düşən iş siyahıda 89% (47/53), siyahı bütün işlərin 75%-i | heç olmasa bir xəbər 100% (19/19)
+sex kod   YAZI: pozulan yer siyahıda 87% (20/23), ilk 6-da 57% (13/23), ilk 10-da 57% (13/23), siyahı 77 yer | düşən iş siyahıda 98% (52/53), siyahı bütün işlərin 76%-i | heç olmasa bir xəbər 100% (19/19)
+kassa yollu PLAN: pozulan yer siyahıda 77% (24/31), ilk 6-da 32% (10/31), ilk 10-da 42% (13/31), siyahı 79 yer | düşən iş siyahıda 100% (37/37), siyahı bütün işlərin 80%-i | heç olmasa bir xəbər 100% (19/19)
+kassa yollu YAZI: pozulan yer siyahıda 81% (25/31), ilk 6-da 35% (11/31), ilk 10-da 48% (15/31), siyahı 83 yer | düşən iş siyahıda 100% (37/37), siyahı bütün işlərin 71%-i | heç olmasa bir xəbər 100% (19/19)
+kassa dəqiq qırıq (≥2): pozandan 5% (1/19), zərərsizdə yalan 0% (0/7); bir yoxlama 49 ms
+kassa kod   PLAN: pozulan yer siyahıda 77% (24/31), ilk 6-da 32% (10/31), ilk 10-da 48% (15/31), siyahı 80 yer | düşən iş siyahıda 100% (37/37), siyahı bütün işlərin 92%-i | heç olmasa bir xəbər 100% (19/19)
+kassa kod   YAZI: pozulan yer siyahıda 77% (24/31), ilk 6-da 39% (12/31), ilk 10-da 55% (17/31), siyahı 83 yer | düşən iş siyahıda 100% (37/37), siyahı bütün işlərin 91%-i | heç olmasa bir xəbər 100% (19/19)
+CƏM yollu once: yer 80% (65/81), ilk 10-da 51% (41/81); iş 100% (123/123); heç olmasa bir xəbər 100% (57/57); siyahı 82 yer, işlərin 54%-i
+CƏM yollu sonra: yer 83% (67/81), ilk 10-da 54% (44/81); iş 100% (123/123); heç olmasa bir xəbər 100% (57/57); siyahı 86 yer, işlərin 56%-i
+CƏM kod once: yer 80% (65/81), ilk 10-da 54% (44/81); iş 95% (117/123); heç olmasa bir xəbər 100% (57/57); siyahı 85 yer, işlərin 85%-i
+CƏM kod sonra: yer 83% (67/81), ilk 10-da 56% (45/81); iş 99% (122/123); heç olmasa bir xəbər 100% (57/57); siyahı 88 yer, işlərin 85%-i

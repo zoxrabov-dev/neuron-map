@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>{{basliq}}</title><link rel="stylesheet" href="/stil.css"></head>
+<body class="faktura">
+<header>
+  <strong>{{servis.ad}}</strong>
+  <div>{{servis.unvan}}, {{servis.telefon}}</div>
+</header>
+<h1>{{basliq}}</h1>
+<p>{{tarix|tarix}}, usta {{usta}}</p>
+<p class="musteri">{{musteri.ad}}, {{musteri.telefon}}</p>
+<p class="masin">{{masin.nomre}} {{masin.ad}}, {{masin.km}} km</p>
+<table>
+{{#isler}}  <tr class="is"><td>{{ad}}</td><td>{{deqiqe|saat}}</td><td>{{#pulsuz}}zəmanət{{/pulsuz}}{{^pulsuz}}{{qiymet|pul}}{{/pulsuz}}</td></tr>
+{{/isler}}
+{{#hisseler}}  <tr class="hisse"><td>{{ad}}</td><td>{{say}} × {{qiymet|pul}}</td><td>{{cem|pul}}</td></tr>
+{{/hisseler}}
+</table>
+{{#guzest}}<p class="guzest">Daimi müştəri güzəşti: {{guzest|pul}}</p>
+{{/guzest}}
+<p class="edv">ƏDV: {{edv|pul}}</p>
+<p class="cem">Cəmi: {{yekun|pul}}</p>
+<footer>{{zemanet}}</footer>
+</body>
+</html>

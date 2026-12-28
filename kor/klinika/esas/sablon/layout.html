@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <title>{{title}} — {{clinic}}</title>
+  <link rel="stylesheet" href="/css/stil.css">
+</head>
+<body>
+  <header class="top">
+    <strong class="brand">{{clinic}}</strong>
+    {{#if user}}
+    <nav class="menu">
+      <a href="/queue">Növbə</a>
+      {{#if canBook}}<a href="/book">Yeni qəbul</a>{{/if}}
+      {{#if canReport}}<a href="/reports">Hesabat</a>{{/if}}
+    </nav>
+    <form method="post" action="/logout"><span class="who">{{user.fullName}}</span> <button class="link">Çıxış</button></form>
+    {{/if}}
+  </header>
+  <main>
+    <p id="message" class="message hidden"></p>
+    {{{content}}}
+  </main>
+  {{#if script}}<script type="module" src="/js/{{script}}.js"></script>{{/if}}
+</body>
+</html>

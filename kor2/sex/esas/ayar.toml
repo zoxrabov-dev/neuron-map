@@ -1,0 +1,61 @@
+# Nar Mebel sexinin ayarları.
+# Burada yazılmayan açar üçün istehsal/ayar.py içindəki SUSMAYA işləyir.
+
+[sex]
+ad = "Nar Mebel"
+unvan = "Bakı, Keşlə küç. 14"
+
+[baza]
+fayl = "sex.db"
+
+[novbe]
+is_gunleri = [1, 2, 3, 4, 5, 6]        # 1 = bazar ertəsi
+bayramlar = ["01.01", "08.03", "20.03", "21.03", "28.05", "31.12"]
+fasile_deq = 30
+
+[novbe.seher]
+baslama = "08:00"
+bitme = "16:30"
+isci = 3
+
+[novbe.gece]
+baslama = "22:00"
+bitme = "06:00"
+isci = 1
+
+[anbar]
+ehtiyat_faizi = 10                     # alış siyahısında artıq götürülən
+
+[maya]
+sonulu = []                            # hesaba qatılmayan qaydalar
+emek_saat = "6,50"                     # bir adam-saat, manat
+gece_elave = 40                        # gecə növbəsinə əlavə, %
+enerji_saat = "1,20"
+qaime_faizi = 15
+menfeet_faizi = 25
+
+[keyfiyyet]
+zay_hedd = 5                           # %, bundan çoxu düzəlişə qayıdır
+
+[keyfiyyet.masa]
+hundurluk = { nov = "araliq", az = 740, cox = 760 }
+rutubet = { nov = "araliq", az = 6, cox = 12 }
+sethi = { nov = "olmaz", siyahi = ["çat", "ləkə"] }
+
+[keyfiyyet.stul]
+hundurluk = { nov = "araliq", az = 440, cox = 460 }
+yuk = { nov = "en_az", hedd = 110 }
+
+[csv]
+ayirici = ";"
+sifaris_sutunlari = ["kod", "musteri", "mehsul_kod", "say", "son_tarix", "veziyyet"]
+
+[hesabat]
+qovluq = "hesabatlar"
+
+[gun_sonu]
+emrler = ["anbar --az", "hesabat gunluk --fayla", "ixrac anbar"]
+
+[server]
+unvan = "127.0.0.1"
+port = 8040

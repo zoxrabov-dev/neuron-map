@@ -1,0 +1,11 @@
+Birinci kor imtahan, təkrar sayma: 2026-12-27 16:29 (Nyu-York). Arada yalnız sinaq/olcu/ortaq.mjs-də sınaq adının ayırıcısı düzəlib (« > » və « › »); torun kodu (lib/) dəyişməyib.
+klinika yollu PLAN: pozulan yer siyahıda 69% (20/29), ilk 6-da 31% (9/29), ilk 10-da 34% (10/29), siyahı 82 yer | düşən iş siyahıda 100% (28/28), siyahı bütün işlərin 48%-i | heç olmasa bir xəbər 100% (19/19)
+klinika yollu YAZI: pozulan yer siyahıda 69% (20/29), ilk 6-da 28% (8/29), ilk 10-da 31% (9/29), siyahı 82 yer | düşən iş siyahıda 96% (27/28), siyahı bütün işlərin 47%-i | heç olmasa bir xəbər 100% (19/19)
+klinika dəqiq qırıq (≥2): pozandan 16% (3/19), zərərsizdə yalan 0% (0/7); bir yoxlama 52 ms
+kuryer yollu PLAN: pozulan yer siyahıda 82% (28/34), ilk 6-da 59% (20/34), ilk 10-da 65% (22/34), siyahı 71 yer | düşən iş siyahıda 100% (55/55), siyahı bütün işlərin 52%-i | heç olmasa bir xəbər 100% (19/19)
+kuryer yollu YAZI: pozulan yer siyahıda 85% (29/34), ilk 6-da 53% (18/34), ilk 10-da 62% (21/34), siyahı 73 yer | düşən iş siyahıda 100% (55/55), siyahı bütün işlərin 53%-i | heç olmasa bir xəbər 100% (19/19)
+kuryer dəqiq qırıq (≥2): pozandan 16% (3/19), zərərsizdə yalan 0% (0/7); bir yoxlama 116 ms
+CƏM yollu once: yer 76% (48/63), ilk 10-da 51% (32/63); iş 100% (83/83); heç olmasa bir xəbər 100% (38/38); siyahı 77 yer, işlərin 50%-i
+CƏM yollu sonra: yer 78% (49/63), ilk 10-da 48% (30/63); iş 99% (82/83); heç olmasa bir xəbər 100% (38/38); siyahı 77 yer, işlərin 50%-i
+CƏM kod once: yer 76% (48/63), ilk 10-da 49% (31/63); iş 100% (83/83); heç olmasa bir xəbər 100% (38/38); siyahı 77 yer, işlərin 92%-i
+CƏM kod sonra: yer 78% (49/63), ilk 10-da 49% (31/63); iş 100% (83/83); heç olmasa bir xəbər 100% (38/38); siyahı 76 yer, işlərin 90%-i

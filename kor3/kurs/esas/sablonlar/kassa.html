@@ -1,0 +1,8 @@
+<p>{{ gun|uzun }}</p>
+<table>
+<tr><th>{% t "Qəbz" %}</th><th>{% t "Tələbə" %}</th><th>{% t "Üsul" %}</th><th>{% t "Məbləğ" %}</th></tr>
+{% for s in setirler %}<tr><td>{{ s.qebz }}</td><td>{{ s.ad|bosdursa:"silinib" }}</td><td>{{ s.usul|t }}</td><td class="reqem">{{ s.mebleg|pul }}</td></tr>
+{% bos %}<tr><td colspan="4">{% t "Ödəniş olmayıb" %}</td></tr>
+{% endfor %}</table>
+{% for u in usullar %}<p>{{ u.ad|t }}: {{ u.cem|pul }}</p>
+{% endfor %}<p class="cem">{% t "Cəmi" %}: {{ cemi|pul }}</p>

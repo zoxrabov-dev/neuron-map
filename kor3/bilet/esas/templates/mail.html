@@ -1,0 +1,9 @@
+<div class="mail">
+  <p>{{greeting}}</p>
+  <h2>{{eventTitle}} — {{startsAt}}</h2>
+  <ul>
+    {{#tickets}}<li>{{row}}/{{seat}} · {{zoneName}} · {{price}} · <a href="/tickets/{{code}}">{{code}}</a></li>
+    {{/tickets}}
+  </ul>
+  <p>{{countLine}}</p>
+</div>

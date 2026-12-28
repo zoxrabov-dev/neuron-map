@@ -1,0 +1,20 @@
+$sex_adi — gündəlik hesabat, $tarix
+
+SİFARİŞLƏR
+  açıq:     $aciq
+  hazır:    $hazir
+  gecikən:  $geciken
+
+ANBAR
+  mədaxil:  $medaxil
+  məxaric:  $mexaric
+  qırıntı:  $qirinti
+
+HAZIR MAL
+$hazir_mal
+
+NÖVBƏLƏR
+$novbeler
+
+AZ QALAN XAMMAL
+$az_qalanlar

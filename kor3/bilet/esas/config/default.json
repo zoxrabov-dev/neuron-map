@@ -1,0 +1,52 @@
+{
+  "app": {
+    "name": "Bilet Evi",
+    "locale": "az",
+    "currency": "AZN",
+    "offsetMinutes": 240,
+    "port": 8080,
+    "adminKey": "local-admin",
+    "adminEmail": "kassa@bilet.example"
+  },
+  "booking": {
+    "holdMinutes": 10,
+    "extendMinutes": 5,
+    "maxSeats": 8
+  },
+  "pricing": {
+    "feePercent": 5,
+    "groupFrom": 5,
+    "groupPercent": 10,
+    "zoneFactor": { "vip": 3, "parter": 1.5, "balkon": 1 },
+    "promo": { "ERKEN": 15, "TELEBE": 20, "DOST": 5 }
+  },
+  "refund": {
+    "fullDays": 7,
+    "partialDays": 2,
+    "partialPercent": 50,
+    "keepFee": true
+  },
+  "gate": {
+    "openMinutesBefore": 90,
+    "secret": "qapi-acari"
+  },
+  "webhooks": {
+    "endpoints": [],
+    "secret": "webhook-acari",
+    "events": ["order.paid", "order.refunded", "event.soldout"],
+    "maxAttempts": 3
+  },
+  "live": {
+    "keep": 50,
+    "channels": {
+      "seat.held": "seat",
+      "seat.released": "seat",
+      "seat.sold": "seat",
+      "ticket.checked": "gate"
+    }
+  },
+  "schedule": [
+    { "job": "holds.expire", "everyMinutes": 1 },
+    { "job": "report.daily", "everyMinutes": 1440 }
+  ]
+}

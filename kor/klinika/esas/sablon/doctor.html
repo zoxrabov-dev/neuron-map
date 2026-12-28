@@ -1,0 +1,11 @@
+<section class="doctor">
+  <h1>{{doctor.fullName}}</h1>
+  <p>{{doctor.specialty}}, otaq {{doctor.room}}</p>
+  <table class="grid week">
+    <tbody>
+      {{#each days}}
+      <tr class="day"><th>{{date|date}}</th><td>{{#if open}}{{free}} boş vaxt{{#if first}}, ilk: {{first}}{{/if}}{{else}}qəbul yoxdur{{/if}}</td></tr>
+      {{/each}}
+    </tbody>
+  </table>
+</section>

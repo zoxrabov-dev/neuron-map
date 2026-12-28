@@ -1,0 +1,20 @@
+<section class="reports">
+  <h1>Hesabat</h1>
+  <form method="get" action="/reports">
+    <select name="name">
+      {{#each names}}<option value="{{name}}"{{#if selected}} selected{{/if}}>{{title}}</option>{{/each}}
+    </select>
+    <input name="from" type="date" value="{{from}}">
+    <input name="to" type="date" value="{{to}}">
+    <button>Göstər</button>
+  </form>
+  <h2>{{report.title}}: {{from|date}} – {{to|date}}</h2>
+  <table class="grid">
+    <thead><tr>{{#each report.columns}}<th>{{title}}</th>{{/each}}</tr></thead>
+    <tbody>
+      {{#each lines}}<tr>{{#each cells}}<td>{{this}}</td>{{/each}}</tr>
+      {{/each}}
+    </tbody>
+  </table>
+  <a class="download" href="/api/reports/{{report.name}}.csv?from={{from}}&amp;to={{to}}">CSV yüklə</a>
+</section>

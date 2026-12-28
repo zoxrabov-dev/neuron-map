@@ -1,0 +1,30 @@
+{
+  "servis": {
+    "ad": "Qoşa Təkər avtoservisi",
+    "unvan": "Bakı, Həsən Əliyev küç. 114",
+    "telefon": "+994125554040",
+    "anbardar": "+994505550101"
+  },
+  "qiymet": {
+    "saat": 4500,
+    "edv": 18,
+    "ustelik": [
+      { "qeder": 2000, "faiz": 45 },
+      { "qeder": 10000, "faiz": 30 },
+      { "qeder": 50000, "faiz": 20 },
+      { "faiz": 12 }
+    ],
+    "daimiGuzest": 5,
+    "daimiSay": 3
+  },
+  "anbar": { "azHedd": 3 },
+  "zemanet": { "muddetAy": 12, "yurusKm": 20000 },
+  "xatirlatma": { "yagKm": 10000, "baxisAy": 12, "sakitBaslayir": 21, "sakitBitir": 9 },
+  "lovhe": { "gecikmeGun": 3 },
+  "ustalar": [
+    { "ad": "Elçin", "bacariq": ["muherrik", "yag"], "derece": 1.2 },
+    { "ad": "Rauf", "bacariq": ["eylec", "asqi"], "derece": 1 },
+    { "ad": "Samir", "bacariq": ["elektrik", "muherrik"], "derece": 1.1 },
+    { "ad": "Vüqar", "bacariq": ["yag", "eylec", "asqi"], "derece": 1 }
+  ]
+}

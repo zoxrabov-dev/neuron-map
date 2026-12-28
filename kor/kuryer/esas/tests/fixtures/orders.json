@@ -1,0 +1,28 @@
+{
+  "orders": [
+    {
+      "id": 3, "code": "K-260305-0003", "status": "new", "customer": "Aytən", "phone": "+994501234567",
+      "pickup": { "address": "Nizami 12", "point": "40.37700,49.84500" },
+      "dropoff": { "address": "Bakıxanov 5", "point": "40.41000,49.92000" },
+      "route": "40.37700,49.84500;40.41000,49.92000", "km": 9.48, "weight": 800, "express": true,
+      "price": 1138, "cod": 0, "courier": null, "note": "",
+      "created_at": "2026-03-05T14:10:00", "updated_at": "2026-03-05T14:10:00"
+    },
+    {
+      "id": 2, "code": "K-260305-0002", "status": "on_way", "customer": "Orxan", "phone": "+994551234567",
+      "pickup": { "address": "Fizuli 8", "point": "40.38000,49.84000" },
+      "dropoff": { "address": "Təbriz 20", "point": "40.40500,49.87000" },
+      "route": "40.38000,49.84000;40.40500,49.87000", "km": 4.86, "weight": 0, "express": false,
+      "price": 422, "cod": 2550, "courier": { "id": 1, "name": "Elvin", "phone": "+994501112233" }, "note": "",
+      "created_at": "2026-03-05T12:20:00", "updated_at": "2026-03-05T13:00:00"
+    },
+    {
+      "id": 1, "code": "K-260305-0001", "status": "delivered", "customer": "Lalə", "phone": "+994701234567",
+      "pickup": { "address": "Fizuli 8", "point": "40.38000,49.84000" },
+      "dropoff": { "address": "Nizami 40", "point": "40.38500,49.85000" },
+      "route": "40.38000,49.84000;40.38500,49.85000", "km": 1.33, "weight": 0, "express": false,
+      "price": 250, "cod": 1000, "courier": { "id": 1, "name": "Elvin", "phone": "+994501112233" }, "note": "",
+      "created_at": "2026-03-05T10:00:00", "updated_at": "2026-03-05T10:40:00"
+    }
+  ]
+}

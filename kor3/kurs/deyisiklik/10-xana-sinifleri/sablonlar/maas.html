@@ -1,0 +1,6 @@
+<p>{{ ay|ay }}</p>
+<table>
+<tr><th>{% t "Müəllim" %}</th><th>{% t "Saat" %}</th><th>{% t "Əsas" %}</th><th>{% t "Staj" %}</th><th>{% t "Mükafat" %}</th><th>{% t "Vergi" %}</th><th>{% t "Əlinə" %}</th></tr>
+{% for s in setirler %}<tr><td>{{ s.ad }}</td><td>{{ s.deqiqe|saat }}</td><td class="xana-reqem">{{ s.esas|pul }}</td><td class="xana-reqem">{{ s.staj|pul }}</td><td class="xana-reqem">{{ s.mukafat|pul }}</td><td class="xana-reqem">{{ s.vergi|pul }}</td><td class="xana-reqem">{{ s.net|pul }}</td></tr>
+{% endfor %}</table>
+<p class="cem">{% t "Cəmi" %}: {{ cemi|pul }}</p>

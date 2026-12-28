@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{dil}}">
+<head>
+<meta charset="utf-8">
+<title>{{basliq}} № {{nomre}}</title>
+<style>
+  body { font: 14px/1.5 Georgia, serif; color: #222; max-width: 720px; margin: 32px auto; }
+  .bas { display: flex; justify-content: space-between; border-bottom: 2px solid #7a5c2e; padding-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+  th { text-align: left; color: #7a5c2e; }
+  .setir td { border-bottom: 1px solid #e5dfd3; padding: 6px 4px; }
+  .cem td { font-weight: bold; padding: 10px 4px; }
+  .elave td { color: #666; padding: 2px 4px; }
+  .reqem { text-align: right; }
+  .alt { color: #777; font-size: 12px; margin-top: 32px; }
+</style>
+</head>
+<body>
+  <div class="bas">
+    <div><strong>{{otel}}</strong><br>{{unvan}}<br>VÖEN {{voen}}</div>
+    <div>{{basliq}} № {{nomre}}<br>{{tarixAdi}}: {{tarix}}</div>
+  </div>
+  <p>{{qonaqAdi}}: {{qonaq}}<br>{{qalmaAdi}}: {{giris}} – {{cixis}}, {{otaq}}</p>
+  <table>
+    <tr><th>{{adAdi}}</th><th class="reqem">{{sayAdi}}</th><th class="reqem">{{meblegAdi}}</th></tr>
+    {{#setirler}}
+    <tr class="setir"><td>{{ad}}</td><td class="reqem">{{say}}</td><td class="reqem">{{mebleg}}</td></tr>
+    {{/setirler}}
+    <tr class="cem"><td colspan="2">{{cemAdi}}</td><td class="reqem">{{cem}}</td></tr>
+    <tr class="elave"><td colspan="2">{{edvAdi}}</td><td class="reqem">{{edv}}</td></tr>
+    <tr class="elave"><td colspan="2">{{odenilibAdi}}</td><td class="reqem">{{odenilib}}</td></tr>
+  </table>
+  <p class="alt">{{otel}} · {{telefon}} · {{sayt}}</p>
+</body>
+</html>

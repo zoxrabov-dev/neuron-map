@@ -1,0 +1,483 @@
+[
+  {
+    "id": "01",
+    "is": "Abunə qəlibini hər hadisədə yox, abunə olanda bir dəfə hazırlayır (sürətləndirmə).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "",
+    "yer": [
+      "src/core/bus.ts#matches",
+      "src/core/bus.ts#EventBus.on",
+      "src/core/bus.ts#EventBus.emit",
+      "src/core/bus.ts#EventBus.listeners"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "02",
+    "is": "Göstərilən məbləğdə minlikləri ayırır (1,250.00).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "CSV faylındakı pul formatı: toCsv məbləği formatMoney ilə yazır, fromCsv onu parseMoney ilə geri oxuyur və vergülü kəsr kimi başa düşür.",
+    "yer": [
+      "src/util/money.ts#formatMoney"
+    ],
+    "pozulan_yer": [
+      "src/services/expenses.ts#createExpenses"
+    ],
+    "dusen": [
+      "CSV: çıxarılan fayl eyni məbləğlərlə geri oxunur"
+    ],
+    "pozulan_daxili": [
+      "createExpenses.toCsv",
+      "createExpenses.fromCsv"
+    ]
+  },
+  {
+    "id": "03",
+    "is": "Qeyd hadisəsinin yükündən mətni çıxarır ki, hadisə tarixçəsi yüngül olsun.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "«note.added» hadisəsinin `text` sahəsi: axtarış indeksi mətni oradan götürür.",
+    "yer": [
+      "src/services/notes.ts#createNotes"
+    ],
+    "pozulan_yer": [
+      "src/services/search.ts#SearchIndex.attach"
+    ],
+    "dusen": [
+      "API: etiket və axtarış",
+      "axtarış: hərf fərqi və böyük hərf mane olmur",
+      "axtarış: iki hərfli söz də tapılır",
+      "axtarış: qeyd, xatırlatma və xərc birlikdə",
+      "axtarış: silinən qeyd bot açılandan sonra da qayıtmır"
+    ],
+    "yer_daxili": [
+      "createNotes.add"
+    ]
+  },
+  {
+    "id": "04",
+    "is": "Mesaj həddini vaxt siyahısı əvəzinə pəncərə sayğacı ilə sayır (sürətləndirmə).",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Öz məntiqi: `>=` əvəzinə `>` — həddən bir mesaj artıq keçir.",
+    "yer": [
+      "src/middleware/guards.ts#rateLimit"
+    ],
+    "pozulan_yer": [],
+    "dusen": [
+      "hədd: dəqiqədə icazə veriləndən çox mesaj keçmir",
+      "hədd: xəbərdarlıq istifadəçinin seçdiyi dildədir"
+    ]
+  },
+  {
+    "id": "05",
+    "is": "Qapıda bir neçə gözləyən sual saxlanır (növbə).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Söhbətin `pending` sahəsi: qapı artıq `waiting`-ə yazır, app.ts isə adi «hə» sözünü tanımaq üçün `session.pending`-i oxuyur.",
+    "yer": [
+      "src/services/gate.ts#Gate.check",
+      "src/services/gate.ts#Gate.take",
+      "src/middleware/session.ts#freshSession",
+      "src/core/types.ts#Session"
+    ],
+    "pozulan_yer": [
+      "src/app.ts#createBot"
+    ],
+    "dusen": [
+      "qapı: cavab adi sözlə də verilir",
+      "qapı: hər şeyi silmək yalnız öz yazılarına aiddir"
+    ],
+    "pozulan_daxili": [
+      "createBot.route"
+    ]
+  },
+  {
+    "id": "06",
+    "is": "«Bot haqqında» əmri əlavə edir (/about, üç dildə).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "",
+    "yer": [
+      "src/commands/system.ts#systemCommands",
+      "src/ai/planner.ts#createPlanner",
+      "dil/az.json",
+      "dil/ru.json",
+      "dil/en.json"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "07",
+    "is": "Silinən qeyd bazada qalır, yalnız silinmə vaxtı yazılır (sonra bərpa üçün).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "«notes» cədvəlini birbaşa oxuyan yerlər `deletedAt` sahəsini bilmir: günün yekunu, lövhə və axtarışın təzədən qurulması silinəni sayır.",
+    "yer": [
+      "src/services/notes.ts#createNotes",
+      "src/core/types.ts#Note"
+    ],
+    "pozulan_yer": [
+      "src/services/stats.ts#Stats.digest",
+      "src/web/panel.ts#createWeb",
+      "src/services/search.ts#SearchIndex.rebuild"
+    ],
+    "dusen": [
+      "axtarış: silinən qeyd bot açılandan sonra da qayıtmır",
+      "lövhə: silinən qeyd sayılmır və görünmür",
+      "yekun: silinən qeyd sayılmır"
+    ],
+    "yer_daxili": [
+      "createNotes.own",
+      "createNotes.list",
+      "createNotes.remove"
+    ],
+    "pozulan_daxili": [
+      "createWeb.panel"
+    ]
+  },
+  {
+    "id": "08",
+    "is": "Sözlərə bölmədə üç hərfdən qısa sözləri atır.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Çağırış: axtarış indeksi və sorğu tokenize ilə qurulur, iki hərfli söz («ev») tapılmır.",
+    "yer": [
+      "src/util/text.ts#tokenize"
+    ],
+    "pozulan_yer": [
+      "src/services/search.ts#SearchIndex.query",
+      "src/services/search.ts#SearchIndex.put"
+    ],
+    "dusen": [
+      "axtarış: iki hərfli söz də tapılır"
+    ]
+  },
+  {
+    "id": "09",
+    "is": "Gün açarını yerli vaxtın ISO yazısından götürür (qısaltma, nəticə eynidir).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "",
+    "yer": [
+      "src/util/dates.ts#dayKey"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "10",
+    "is": "Xərc cəmi alətinin adını «expense.report» edir.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Alət adı sətirlə verilir: model planında «expense.sum» yazır.",
+    "yer": [
+      "src/tools/builtin.ts#registerTools"
+    ],
+    "pozulan_yer": [
+      "src/ai/model.ts#RULES"
+    ],
+    "dusen": [
+      "AI: ayın xərcini deyir"
+    ]
+  },
+  {
+    "id": "11",
+    "is": "Təkrarlanan xatırlatmanın növbəti vaxtını indiki vaxtdan hesablayır (sadələşdirmə).",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Öz məntiqi: növbəti vaxt öz saatından sürüşür.",
+    "yer": [
+      "src/services/reminders.ts#ReminderService.tick"
+    ],
+    "pozulan_yer": [],
+    "dusen": [
+      "xatırlatma: bot bir neçə gün bağlı qalsa, bir dəfə gəlir",
+      "xatırlatma: hər gün təkrarlanan öz saatını saxlayır"
+    ]
+  },
+  {
+    "id": "12",
+    "is": "Say formasını əl ilə yazılmış qayda əvəzinə Intl.PluralRules ilə seçir.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Dil fayllarındakı açar sonluğu: az və en üçün Intl «other» qaytarır, fayllarda isə `_many` var.",
+    "yer": [
+      "src/i18n/translator.ts#pluralForm"
+    ],
+    "pozulan_yer": [
+      "dil/az.json",
+      "dil/en.json",
+      "src/commands/notes.ts#noteCommands",
+      "src/commands/reminders.ts#reminderCommands",
+      "src/commands/expenses.ts#expenseCommands",
+      "src/commands/system.ts#digestText"
+    ],
+    "dusen": [
+      "AI: adi cümlə ilə qeyd və bərkitmə",
+      "CSV: çıxarılan fayl eyni məbləğlərlə geri oxunur",
+      "qeyd: bərkidilən yuxarı qalxır, təkrar açılır",
+      "qeyd: etiketə görə süzülür",
+      "qeyd: ingiliscə say düz yazılır",
+      "qeyd: uzun siyahıda istənilən sətir silinir",
+      "qeyd: yazılır və siyahıda təzədən köhnəyə çıxır",
+      "xatırlatma: siyahı vaxta görə düzülür",
+      "yekun: axşam bir dəfə gəlir, günün rəqəmləri düzdür",
+      "yekun: gecə yarısından sonra yeni gün başlayır"
+    ]
+  },
+  {
+    "id": "13",
+    "is": "Mesaj həddini söhbət yüklənməmişdən qabağa çəkir (bazaya az müraciət).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Orta qatların sırası: hədd qatı admini `ctx.session`-dan, xəta mətni dili `language` qatından alır; ikisi də hələ işləməyib.",
+    "yer": [
+      "src/app.ts#createBot"
+    ],
+    "pozulan_yer": [
+      "src/middleware/guards.ts#rateLimit",
+      "src/middleware/guards.ts#errorBoundary",
+      "src/middleware/session.ts#language"
+    ],
+    "dusen": [
+      "hədd: admin üçün hədd yoxdur",
+      "hədd: xəbərdarlıq istifadəçinin seçdiyi dildədir"
+    ]
+  },
+  {
+    "id": "14",
+    "is": "Qeyd hadisələrinə bütün qeydi və uzunluğunu əlavə edir.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "",
+    "yer": [
+      "src/services/notes.ts#createNotes"
+    ],
+    "pozulan_yer": [],
+    "dusen": [],
+    "yer_daxili": [
+      "createNotes.add",
+      "createNotes.edit"
+    ]
+  },
+  {
+    "id": "15",
+    "is": "Gün açarını birbaşa ISO yazısından götürür, saat fərqini saymır.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Çağırış: xərcin günü, ayın hesabatı, günün yekunu və göstərilən vaxt dayKey ilə hesablanır; gecə yarısı ilə 04:00 arası yanlış günə düşür.",
+    "yer": [
+      "src/util/dates.ts#dayKey"
+    ],
+    "pozulan_yer": [
+      "src/services/expenses.ts#createExpenses",
+      "src/services/stats.ts#Stats.digest"
+    ],
+    "dusen": [
+      "hesabat: ayın son gecəsi yazılan xərc yeni aya düşür",
+      "yekun: gecə yarısından sonra yeni gün başlayır"
+    ],
+    "pozulan_daxili": [
+      "createExpenses.add",
+      "createExpenses.report"
+    ]
+  },
+  {
+    "id": "16",
+    "is": "Axtarış lazımi sayda nəticə yığan kimi dayanır (sürətləndirmə).",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Öz məntiqi: hədd sıralamadan əvvəl tətbiq olunur, ən uyğun nəticə itir.",
+    "yer": [
+      "src/services/search.ts#SearchIndex.query"
+    ],
+    "pozulan_yer": [],
+    "dusen": [
+      "axtarış: ən uyğun birinci gəlir, say məhduddur"
+    ]
+  },
+  {
+    "id": "17",
+    "is": "Sətir nömrəsini 36-lıq say sistemi ilə qısaldır (n_a).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "id-nin yazılış forması: silmə əmri id-ni `hərf_rəqəm` qəlibi ilə tanıyır, onuncu sətirdən sonra hərfli id uyğun gəlmir.",
+    "yer": [
+      "src/store/schema.ts#nextId"
+    ],
+    "pozulan_yer": [
+      "src/commands/system.ts#systemCommands"
+    ],
+    "dusen": [
+      "qeyd: uzun siyahıda istənilən sətir silinir"
+    ],
+    "pozulan_daxili": [
+      "systemCommands → «delete» əmri"
+    ]
+  },
+  {
+    "id": "18",
+    "is": "Baza faylını əvvəl qaralamaya yazıb sonra adını dəyişir (yarımçıq fayl qalmasın).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "",
+    "yer": [
+      "src/store/json-store.ts#JsonStore.flush"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "19",
+    "is": "Hadisəni bütün dinləyicilərə eyni vaxtda verir (Promise.all).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Dinləyicilərin sırası: büdcə yoxlaması ayın cəmi yazılandan sonra işləməlidir, indi köhnə cəmi görür.",
+    "yer": [
+      "src/core/bus.ts#EventBus.emit"
+    ],
+    "pozulan_yer": [
+      "src/services/stats.ts#Stats.#checkBudget",
+      "src/services/stats.ts#Stats.#onExpense"
+    ],
+    "dusen": [
+      "büdcə: həddi keçən xərcdən dərhal sonra xəbər gəlir",
+      "büdcə: ilk xərc həddi keçsə də xəbər gəlir"
+    ]
+  },
+  {
+    "id": "20",
+    "is": "Vaxtda «7pm» yazılışını başa düşür.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Öz məntiqi: 12-lik hesab pm yazılmayanda da işləyir, 18:00 səhər 6 olur.",
+    "yer": [
+      "src/util/dates.ts#parseWhen",
+      "src/util/dates.ts#CLOCK_RE"
+    ],
+    "pozulan_yer": [],
+    "dusen": [
+      "vaxt: başa düşülməyəndə boş qayıdır",
+      "vaxt: günorta və axşam saatları",
+      "vaxt: saat keçibsə, sabahkı gündür",
+      "xatırlatma: bot bir neçə gün bağlı qalsa, bir dəfə gəlir",
+      "xatırlatma: hər gün təkrarlanan öz saatını saxlayır",
+      "xatırlatma: siyahı vaxta görə düzülür",
+      "yekun: axşam bir dəfə gəlir, günün rəqəmləri düzdür"
+    ]
+  },
+  {
+    "id": "21",
+    "is": "Büdcənin «over» vəziyyətini «exceeded» adlandırır.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Vəziyyətin adından açar və sinif adı qurulur: dil fayllarında `budget.over`, üslubda `.budget-over` qalıb.",
+    "yer": [
+      "src/services/stats.ts#Stats.budgetState",
+      "src/services/stats.ts#BudgetState"
+    ],
+    "pozulan_yer": [
+      "dil/az.json",
+      "dil/ru.json",
+      "dil/en.json",
+      "sablon/panel.css",
+      "src/web/panel.ts#createWeb",
+      "src/commands/expenses.ts#expenseCommands",
+      "src/app.ts#createBot"
+    ],
+    "dusen": [
+      "büdcə: həddi keçən xərcdən dərhal sonra xəbər gəlir",
+      "büdcə: vəziyyət üç pilləlidir",
+      "lövhə: büdcənin hər vəziyyətinin öz rəngi var"
+    ],
+    "pozulan_daxili": [
+      "createWeb.panel",
+      "expenseCommands → «budget» əmri",
+      "createBot → «budget.alert» dinləyicisi"
+    ]
+  },
+  {
+    "id": "22",
+    "is": "Ayarın oxunuşunu bir sətrə yığır (təmizləmə).",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Çağırış: 0 və false olan ayar ehtiyat qiymətlə əvəz olunur — həddin söndürülməsi və yekunun söndürülməsi işləmir.",
+    "yer": [
+      "src/core/config.ts#Config.get"
+    ],
+    "pozulan_yer": [
+      "src/middleware/guards.ts#rateLimit",
+      "src/services/stats.ts#Stats.digestDue"
+    ],
+    "dusen": [
+      "hədd: sıfır yazılsa, hədd yoxdur",
+      "yekun: söndürüləndə gəlmir"
+    ]
+  },
+  {
+    "id": "23",
+    "is": "Dil mətnlərini bir dəfə bölüb yadda saxlayır (sürətləndirmə).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "",
+    "yer": [
+      "src/i18n/translator.ts#interpolate"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "24",
+    "is": "Bazadan siyahı oxuyanda sətirlərin nüsxəsini çıxarmır (sürətləndirmə).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Ortaq hal: lövhə aldığı qeydlərin mətnini yerində qısaldır və HTML üçün dəyişir, indi bu, bazanın özünü dəyişir.",
+    "yer": [
+      "src/store/json-store.ts#JsonStore.find"
+    ],
+    "pozulan_yer": [
+      "src/web/panel.ts#createWeb"
+    ],
+    "dusen": [
+      "lövhə: açıb baxmaq qeydi dəyişmir"
+    ],
+    "pozulan_daxili": [
+      "createWeb.panel"
+    ]
+  },
+  {
+    "id": "25",
+    "is": "Plan addımında istinad mətnin içində də işləyir («Bilet $1.id»).",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Öz məntiqi: ədəd sətrə çevrilir, olmayan nəticə «undefined» mətni olur.",
+    "yer": [
+      "src/ai/planner.ts#resolveRefs"
+    ],
+    "pozulan_yer": [],
+    "dusen": [
+      "plan: olmayan nəticə boş qalır",
+      "plan: əvvəlki addımın nəticəsi öz növündə ötürülür"
+    ]
+  },
+  {
+    "id": "26",
+    "is": "Türk lirəsini tanıyır.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "",
+    "yer": [
+      "src/util/money.ts#SIGNS",
+      "src/util/money.ts#WORDS",
+      "src/util/money.ts#MONEY_RE",
+      "ayar/mezenne.json"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  }
+]

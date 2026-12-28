@@ -1,0 +1,75 @@
+{
+  "mesaj": {
+    "tesdiq": "{ad}, your booking is confirmed: {kod}, {giris} – {cixis}, total {cem}. {sayt}/qonaq/{kod}",
+    "gozleyir": "{ad}, booking {kod} is waiting for a deposit: {sayt}/qonaq/{kod}",
+    "deyisdi": "{ad}, new dates for booking {kod}: {giris} – {cixis}, total {cem}.",
+    "legv": "{ad}, booking {kod} is cancelled. Fee: {cerime}.",
+    "xatirlatma": "{ad}, we look forward to seeing you tomorrow. Check-in from {girisSaati}. Booking: {kod}",
+    "xos_geldin": "Welcome, {ad}! Your room: {otaq}. Check-out {cixis} by {cixisSaati}.",
+    "tesekkur": "{ad}, thank you for staying with us. Invoice No. {faktura}.",
+    "qebz": "{kod}: {mebleg} received, balance {qaliq}."
+  },
+  "eposta": {
+    "faktura": "{otel}: invoice No. {nomre}"
+  },
+  "setir": {
+    "otaq": "Accommodation",
+    "rusum": "Tourism fee",
+    "minibar": "Minibar",
+    "restoran": "Restaurant",
+    "xidmet": "Extra service",
+    "gec_cixis": "Late check-out",
+    "cerime": "Penalty"
+  },
+  "faktura": {
+    "basliq": "Invoice",
+    "tarix": "Date",
+    "qonaq": "Guest",
+    "qalma": "Stay",
+    "ad": "Service",
+    "say": "Qty",
+    "mebleg": "Amount",
+    "cem": "Total",
+    "edv": "Including VAT",
+    "odenilib": "Paid"
+  },
+  "hal": {
+    "gozleyir": "waiting for deposit",
+    "tesdiq": "confirmed",
+    "iceride": "in house",
+    "uzadilib": "stay extended",
+    "cixib": "checked out",
+    "legv": "cancelled",
+    "gelmedi": "no-show"
+  },
+  "hesabat": {
+    "basliq": "Daily report, {gun}",
+    "doluluq": "Occupancy: {faiz}% ({dolu}/{otaq})",
+    "gelir": "Revenue: {gelir}",
+    "orta": "Average daily rate: {orta}",
+    "legv": "Cancellations: {say}",
+    "gelmeyen": "No-shows: {say}"
+  },
+  "xeta": {
+    "bron_tapilmadi": "Booking not found: {kod}",
+    "yer_yoxdur": "No rooms available for these dates.",
+    "nov_yoxdur": "Unknown room type: {nov}",
+    "tutum_asilib": "This room sleeps {tutum}.",
+    "tarix_yanlis": "Invalid dates.",
+    "hal_uygun_deyil": "Not possible for this booking now ({hal}).",
+    "gun_uygun_deyil": "Check-in date is {giris}.",
+    "otaq_hazir_deyil": "No room is ready yet.",
+    "borc_var": "Outstanding balance: {borc}.",
+    "mebleg_yanlis": "Invalid amount.",
+    "usul_yanlis": "Unknown payment method: {usul}",
+    "imza_yanlis": "Invalid signature.",
+    "unvan_yoxdur": "No such address.",
+    "emr_yoxdur": "Unknown command: {emr}",
+    "emr_yanlis": "Usage: {istifade}"
+  },
+  "sms": {
+    "legv_oldu": "{kod} is cancelled. Fee: {cerime}.",
+    "qaliq": "{kod}: balance {qaliq}.",
+    "anlasilmadi": "Sorry, we did not get that. Send CANCEL or BALANCE and your booking code."
+  }
+}

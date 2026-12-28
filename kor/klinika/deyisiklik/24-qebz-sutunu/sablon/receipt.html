@@ -1,0 +1,11 @@
+<section class="card receipt">
+  <h1>Qəbz {{payment.receiptNo}}</h1>
+  <dl>
+    <dt>Xəstə</dt><dd>{{appointment.patient}}</dd>
+    <dt>Xidmət</dt><dd>{{appointment.service}}</dd>
+    <dt>Tarix</dt><dd>{{payment.paidAt|stamp}}</dd>
+    <dt>Məbləğ</dt><dd class="amount">{{payment.amount|money}}</dd>
+    <dt>Üsul</dt><dd>{{payment.method|method}}</dd>
+    <dt>Qalan borc</dt><dd>{{balance|money}}</dd>
+  </dl>
+</section>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuryer — dispetçer</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Kuryer</h1>
+    <nav class="tabs">
+      <button type="button" data-panel="couriers">Kuryerlər</button>
+      <button type="button" data-panel="stats">Statistika</button>
+    </nav>
+    <span id="day-total" class="day-total"></span>
+  </header>
+
+  <main class="layout">
+    <section class="orders">
+      <div class="filters">
+        <button type="button" data-filter="active">Açıq</button>
+        <button type="button" data-filter="new">Yeni</button>
+        <button type="button" data-filter="delivered">Çatdırılan</button>
+        <button type="button" data-filter="all">Hamısı</button>
+      </div>
+      <ul id="order-list" class="order-list"></ul>
+    </section>
+
+    <section class="sidebar">
+      <div id="map" class="map"></div>
+      <div id="panel" class="panel hidden"></div>
+
+      <form id="order-form" class="order-form">
+        <label>Müştəri <input name="customer" required></label>
+        <label>Telefon <input name="phone" inputmode="tel" required></label>
+        <label>Haradan <input name="pickup_address" required></label>
+        <input name="pickup_point" type="hidden">
+        <label>Hara <input name="dropoff_address" required></label>
+        <input name="dropoff_point" type="hidden">
+        <label>Çəki, kq <input name="weight" inputmode="decimal"></label>
+        <label>Mal üçün, ₼ <input name="cod" inputmode="decimal"></label>
+        <label><input name="express" type="checkbox"> Təcili</label>
+        <label>Qeyd <input name="note"></label>
+        <p class="estimate">Qiymət: <b id="estimate">—</b></p>
+        <button type="submit" class="primary">Qəbul et</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

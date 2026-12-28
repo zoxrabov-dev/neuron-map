@@ -1,0 +1,15 @@
+{
+  "admin": ["*"],
+  "reception": [
+    "appointment.view",
+    "appointment.book",
+    "appointment.move",
+    "appointment.cancel",
+    "appointment.arrive",
+    "patient.*",
+    "payment.create",
+    "waitlist.join"
+  ],
+  "doctor": ["appointment.view", "appointment.complete"],
+  "cashier": ["appointment.view", "payment.*", "report.view"]
+}

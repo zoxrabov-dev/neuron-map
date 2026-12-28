@@ -1,0 +1,6 @@
+{
+  "day": "2026-03-05", "total": 3, "by_status": { "new": 1, "on_way": 1, "delivered": 1 },
+  "revenue": 250, "average_minutes": 40, "late": 1,
+  "by_courier": [{ "id": 1, "name": "Elvin", "delivered": 1, "earned": 250 }],
+  "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+}

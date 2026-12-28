@@ -1,0 +1,13 @@
+{
+  "name": "avtoservis",
+  "version": "2.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Avtoservisin qəbul, anbar və faktura proqramı",
+  "scripts": {
+    "start": "node src/http/server.js",
+    "emr": "node src/emr.mjs",
+    "test": "node --test --test-isolation=none \"test/*.test.mjs\""
+  },
+  "engines": { "node": ">=24" }
+}

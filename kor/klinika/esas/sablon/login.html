@@ -1,0 +1,7 @@
+<form class="card login" method="post" action="/login">
+  <h1>Giriş</h1>
+  {{#if error}}<p class="message message-error">{{error}}</p>{{/if}}
+  <label>Giriş adı <input name="login" value="{{login}}" autofocus></label>
+  <label>Parol <input name="password" type="password"></label>
+  <button>Daxil ol</button>
+</form>

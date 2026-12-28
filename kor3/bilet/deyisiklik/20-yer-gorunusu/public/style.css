@@ -1,0 +1,15 @@
+body { font-family: "Segoe UI", sans-serif; margin: 2rem; color: #1d2433; }
+
+.hall { display: grid; gap: .4rem; }
+.hall__row { display: flex; gap: .25rem; align-items: center; }
+.hall__name { width: 2rem; font-weight: 600; }
+
+.seat { width: 2rem; height: 2rem; border: 0; border-radius: .4rem; cursor: pointer; }
+.seat.is-free { background: #d6f5dd; }
+.seat.is-held { background: #ffe9b0; cursor: wait; }
+.seat.is-sold { background: #c9ced8; cursor: not-allowed; }
+.seat.is-blocked { background: #f3f4f7; visibility: hidden; }
+
+.ticket { max-width: 28rem; border: 1px solid #ccd2de; border-radius: 1rem; padding: 1.5rem; }
+.ticket--vip { border-color: #c79a2b; }
+.ticket__code { display: block; margin-top: 1rem; font-size: 1.1rem; letter-spacing: .05em; }

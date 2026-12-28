@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Sex paneli</title>
+<link rel="stylesheet" href="/uslub.css">
+</head>
+<body>
+<header class="bas">
+  <h1>Sex paneli</h1>
+  <a href="/hesabat/son">son gündəlik hesabat</a>
+</header>
+
+<div id="xeberler"></div>
+
+<h2>Sifarişlər</h2>
+<table id="sifarisler">
+  <thead><tr><th>Kod</th><th>Müştəri</th><th>Məhsul</th><th>Say</th><th>Son tarix</th><th>Vəziyyət</th></tr></thead>
+  <tbody></tbody>
+</table>
+
+<h2>Az qalan xammal</h2>
+<table id="az">
+  <thead><tr><th>Xammal</th><th>Qalıq</th><th>Minimum</th></tr></thead>
+  <tbody></tbody>
+</table>
+
+<h2>Növbələr üzrə plan</h2>
+<table id="plan">
+  <thead><tr><th>Gün</th><th>Növbə</th><th>Sifariş</th><th>Dəqiqə</th></tr></thead>
+  <tbody></tbody>
+</table>
+
+<script>
+const API = '/api/';
+
+async function al(ad) {
+  const cavab = await fetch(API + ad);
+  if (!cavab.ok) throw new Error(ad + ': ' + cavab.status);
+  return cavab.json();
+}
+
+function setir(xanalar) {
+  const tr = document.createElement('tr');
+  for (const x of xanalar) {
+    const td = document.createElement('td');
+    if (x instanceof Node) td.append(x); else td.textContent = x;
+    tr.append(td);
+  }
+  return tr;
+}
+
+function doldur(id, setirler) {
+  document.querySelector('#' + id + ' tbody').replaceChildren(...setirler.map(setir));
+}
+
+function nisan(s) {
+  const span = document.createElement('span');
+  span.className = 'nisan veziyyet-' + s.veziyyet;
+  span.textContent = s.veziyyet_adi;
+  return span;
+}
+
+async function yenile() {
+  const sifarisler = await al('sifarisler');
+  doldur('sifarisler', sifarisler.map(s =>
+    [s.kod, s.musteri, s.mehsul, s.say, s.son_tarix, nisan(s)]));
+  document.querySelectorAll('#sifarisler tbody tr').forEach((tr, i) =>
+    tr.classList.toggle('tecili', sifarisler[i].tecili));
+
+  const az = await al('az-qalan');
+  doldur('az', az.map(x => [x.ad, x.qaliq, x.minimum]));
+
+  const plan = await al('plan');
+  doldur('plan', plan.map(p => [p.gun, p.novbe, p.sifaris_kod, p.deqiqe]));
+
+  const xeberler = await al('xeberler');
+  document.querySelector('#xeberler').replaceChildren(...xeberler.map(metn => {
+    const div = document.createElement('div');
+    div.className = 'xeber';
+    div.textContent = metn;
+    return div;
+  }));
+}
+
+yenile();
+setInterval(yenile, 30000);
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "yanvar": "January", "fevral": "February", "mart": "March", "aprel": "April",
+  "may": "May", "iyun": "June", "iyul": "July", "avqust": "August",
+  "sentyabr": "September", "oktyabr": "October", "noyabr": "November", "dekabr": "December",
+
+  "Xoş gəldiniz, {ad}! Qrupunuz: {qrup}.": "Welcome, {ad}! Your group: {qrup}.",
+  "İlk ödəniş {tarix} tarixinə qədər: {mebleg}.": "First payment due {tarix}: {mebleg}.",
+  "Ödənişiniz qəbul olundu: {mebleg}. Qəbz: {qebz}.": "Payment received: {mebleg}. Receipt: {qebz}.",
+  "Ardıcıl {say} dərs buraxmısınız, bizimlə əlaqə saxlayın.": [
+    "You have missed {say} lesson in a row, please contact us.",
+    "You have missed {say} lessons in a row, please contact us."
+  ],
+  "{gun} dərsi olmayacaq, əvəzi {evez}.": "The lesson on {gun} is cancelled, make-up lesson on {evez}.",
+  "Hörmətli {ad}, borcunuz {mebleg}. Hər gecikən həftə üçün {faiz}% cərimə hesablanır.": "Dear {ad}, you owe {mebleg}. A {faiz}% fee is added for every week overdue.",
+  "Sabah saat {saat} dərsiniz var: {fenn}.": "You have a lesson tomorrow at {saat}: {fenn}.",
+
+  "Borclular": "Debtors", "Borc": "Debt", "Cəmi": "Total",
+  "Hörmətli valideyn!": "Dear parent!", "Davamiyyət": "Attendance", "Orta bal": "Average score",
+  "Keçdi": "Passed", "Kəsildi": "Failed", "Borc yoxdur": "No debt"
+}

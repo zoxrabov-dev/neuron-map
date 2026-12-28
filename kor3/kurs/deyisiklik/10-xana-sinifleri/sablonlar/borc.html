@@ -1,0 +1,6 @@
+<table>
+<tr><th>№</th><th>{% t "Tələbə" %}</th><th>{% t "Qrup" %}</th><th>{% t "Telefon" %}</th><th>{% t "Gecikmə, gün" %}</th><th>{% t "Borc" %}</th><th>{% t "Cərimə" %}</th></tr>
+{% for b in siyahi %}<tr><td>{{ nomre }}</td><td>{{ b.ad }}</td><td>{{ b.qrup }}</td><td>{{ b.telefon }}</td><td>{{ b.gecikme }}</td><td class="xana-reqem xana-vacib">{{ b.borc|pul }}</td><td class="xana-reqem">{{ b.cerime|pul }}</td></tr>
+{% bos %}<tr><td colspan="7">{% t "Borclu yoxdur" %}</td></tr>
+{% endfor %}</table>
+<p class="cem">{% t "Cəmi" %}: {{ cemi|pul }}</p>

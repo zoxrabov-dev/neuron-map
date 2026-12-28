@@ -1,0 +1,42 @@
+{
+  "gate": {
+    "ok": "Welcome! Row {row}, seat {seat}",
+    "already_used": "This ticket has already been used ({time})",
+    "refunded": "This ticket was refunded",
+    "wrong_event": "This ticket is for another event",
+    "too_early": "Doors are not open yet",
+    "unknown": "Ticket not recognised"
+  },
+  "error": {
+    "not_found": "Not found",
+    "bad_request": "Bad request",
+    "forbidden": "Not allowed",
+    "cart_expired": "The cart has expired",
+    "cart_empty": "The cart is empty",
+    "sold_out": "All tickets are sold",
+    "seat_taken": "These seats are taken: {seats}",
+    "too_many_seats": "A cart can hold at most {max} seats",
+    "no_adjacent": "There are no {count} free seats together",
+    "bad_promo": "Unknown promo code",
+    "payment_declined": "The card was declined",
+    "payment_unavailable": "The bank is not responding, try again shortly",
+    "already_refunded": "This order has already been refunded",
+    "refund_closed": "The refund period is over",
+    "ticket_used": "A used ticket cannot be refunded"
+  },
+  "ticket": {
+    "title": "Ticket",
+    "row": "Row",
+    "seat": "Seat",
+    "price": "Price",
+    "holder": "Name",
+    "gates": "Doors open"
+  },
+  "mail": {
+    "tickets_subject": "Your tickets are ready: {event}",
+    "refund_subject": "Refund issued: {amount}",
+    "greeting": "Hello, {name}!",
+    "count": "Tickets: {count}"
+  },
+  "zone": { "vip": "VIP", "parter": "Stalls", "balkon": "Balcony" }
+}

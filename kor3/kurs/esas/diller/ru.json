@@ -1,0 +1,31 @@
+{
+  "yanvar": "января", "fevral": "февраля", "mart": "марта", "aprel": "апреля",
+  "may": "мая", "iyun": "июня", "iyul": "июля", "avqust": "августа",
+  "sentyabr": "сентября", "oktyabr": "октября", "noyabr": "ноября", "dekabr": "декабря",
+
+  "Xoş gəldiniz, {ad}! Qrupunuz: {qrup}.": "Добро пожаловать, {ad}! Ваша группа: {qrup}.",
+  "İlk ödəniş {tarix} tarixinə qədər: {mebleg}.": "Первая оплата до {tarix}: {mebleg}.",
+  "Ödənişiniz qəbul olundu: {mebleg}. Qəbz: {qebz}.": "Ваш платёж принят: {mebleg}. Квитанция: {qebz}.",
+  "Ardıcıl {say} dərs buraxmısınız, bizimlə əlaqə saxlayın.": [
+    "Вы пропустили {say} урок подряд, свяжитесь с нами.",
+    "Вы пропустили {say} урока подряд, свяжитесь с нами.",
+    "Вы пропустили {say} уроков подряд, свяжитесь с нами."
+  ],
+  "{gun} dərsi olmayacaq, əvəzi {evez}.": "Урок {gun} отменён, замена {evez}.",
+  "Təbrik edirik! Sertifikatınız hazırdır: {nomre}.": "Поздравляем! Ваш сертификат готов: {nomre}.",
+  "Hörmətli {ad}, borcunuz {mebleg}. Hər gecikən həftə üçün {faiz}% cərimə hesablanır.": "{ad}, ваш долг {mebleg}. За каждую неделю просрочки начисляется {faiz}% пени.",
+  "Sabah saat {saat} dərsiniz var: {fenn}.": "Завтра в {saat} у вас урок: {fenn}.",
+
+  "Borclular": "Должники", "Kassa": "Касса", "Dərs cədvəli": "Расписание", "Maaş vərəqi": "Зарплатная ведомость",
+  "Tələbə": "Студент", "Qrup": "Группа", "Telefon": "Телефон", "Gecikmə, gün": "Просрочка, дней",
+  "Borc": "Долг", "Cərimə": "Пеня", "Cəmi": "Итого", "Borclu yoxdur": "Должников нет",
+  "Qəbz": "Квитанция", "Üsul": "Способ", "Məbləğ": "Сумма", "Ödəniş olmayıb": "Платежей не было",
+  "negd": "наличные", "kart": "карта", "kocurme": "перевод",
+  "otaq": "кабинет", "dərs yoxdur": "уроков нет",
+
+  "Hörmətli valideyn!": "Уважаемый родитель!", "Davamiyyət": "Посещаемость", "Orta bal": "Средний балл",
+  "Keçdi": "Сдал", "Kəsildi": "Не сдал", "İmtahan verməyib": "Экзамен не сдавал", "Borc yoxdur": "Долга нет",
+
+  "boş ola bilməz": "не может быть пустым", "ad və soyad yazılmalıdır": "нужны имя и фамилия",
+  "telefon nömrəsi düz deyil": "неверный номер телефона", "tarix düz deyil": "неверная дата"
+}

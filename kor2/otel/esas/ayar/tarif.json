@@ -1,0 +1,26 @@
+{
+  "novler": {
+    "standart": { "ad": { "az": "Standart otaq", "en": "Standard room" }, "tutum": 2, "qiymet": 9000 },
+    "deluks": { "ad": { "az": "Delüks otaq", "en": "Deluxe room" }, "tutum": 3, "qiymet": 14000 },
+    "aile": { "ad": { "az": "Ailə otağı", "en": "Family room" }, "tutum": 5, "qiymet": 19000 }
+  },
+  "movsumler": [
+    { "ad": "novruz", "bas": "03-18", "son": "03-26", "emsal": 1.5 },
+    { "ad": "yay", "bas": "06-15", "son": "08-31", "emsal": 1.2 },
+    { "ad": "yeni-il", "bas": "12-28", "son": "01-04", "emsal": 1.6 }
+  ],
+  "heftesonu": 1.15,
+  "uzunMuddet": [
+    { "gece": 7, "endirim": 10 },
+    { "gece": 14, "endirim": 15 },
+    { "gece": 28, "endirim": 25 }
+  ],
+  "otaqlar": [
+    { "nomre": "101", "nov": "standart", "mertebe": 1 },
+    { "nomre": "102", "nov": "standart", "mertebe": 1 },
+    { "nomre": "103", "nov": "standart", "mertebe": 1 },
+    { "nomre": "201", "nov": "deluks", "mertebe": 2 },
+    { "nomre": "202", "nov": "deluks", "mertebe": 2 },
+    { "nomre": "301", "nov": "aile", "mertebe": 3 }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "notify": {
+    "appointment.booked": "Hörmətli {patient}, {date} saat {time} üçün {doctor} qəbuluna yazıldınız. Otaq: {room}.",
+    "appointment.moved": "Hörmətli {patient}, qəbulunuz {date} saat {time} vaxtına keçirildi. Otaq: {room}.",
+    "appointment.cancelled": "Hörmətli {patient}, {date} saat {time} qəbulunuz ləğv olundu. Qaytarılan məbləğ: {refund}.",
+    "payment.received": "Hörmətli {patient}, {amount} ödənişiniz qəbul edildi. Qəbz: {receipt}.",
+    "reminder.due": "Xatırlatma: {date} saat {time} {doctor} sizi gözləyir. Otaq: {room}.",
+    "waitlist.offer": "Hörmətli {patient}, {date} saat {time} üçün {doctor} yanında yer boşaldı."
+  },
+  "status": {
+    "booked": "Yazılıb",
+    "arrived": "Gəlib",
+    "done": "Bitib",
+    "cancelled": "Ləğv olunub",
+    "no_show": "Gəlməyib"
+  },
+  "method": { "cash": "Nağd", "card": "Kart", "transfer": "Köçürmə" },
+  "report": {
+    "income": "Gəlir",
+    "load": "Həkim yükü",
+    "patients": "Xəstələr",
+    "noShow": "Gəlməyənlər"
+  },
+  "error": {
+    "login_failed": "Giriş adı və ya parol səhvdir",
+    "login_locked": "Çox səhv cəhd oldu, bir az sonra yoxlayın",
+    "auth_required": "Əvvəl daxil olun",
+    "forbidden": "Bu iş üçün icazəniz yoxdur",
+    "not_found": "Tapılmadı",
+    "method_not_allowed": "Bu ünvan üçün belə sorğu yoxdur",
+    "bad_request": "Sorğu düzgün deyil",
+    "unknown_command": "Belə əmr yoxdur",
+    "unknown_report": "Belə hesabat yoxdur",
+    "unknown_job": "Belə iş yoxdur",
+    "invalid_field": "Məlumat düzgün doldurulmayıb",
+    "slot_taken": "Bu vaxt artıq tutulub",
+    "too_many_active": "Bu xəstənin açıq növbəsi həddən çoxdur",
+    "too_far": "Bu qədər uzaq tarixə növbə yazılmır",
+    "wrong_status": "Növbənin indiki halında bu mümkün deyil",
+    "overpaid": "Məbləğ qalan borcdan çoxdur",
+    "bad_import": "Fayl tanınmadı",
+    "internal": "Gözlənilməz xəta"
+  }
+}

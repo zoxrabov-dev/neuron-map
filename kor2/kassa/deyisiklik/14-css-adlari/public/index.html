@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <title>Kassa</title>
+  <link rel="stylesheet" href="css/kassa.css">
+</head>
+<body>
+  <header class="top">
+    <strong>Bərəkət Market</strong>
+    <span id="shift-badge" class="badge">Növbə bağlıdır</span>
+    <span id="cashier" class="who"></span>
+    <button data-action="shift">Növbə (F8)</button>
+    <button data-action="reports">Hesabat</button>
+    <button data-action="logout">Çıxış</button>
+  </header>
+
+  <main class="desk">
+    <section class="goods">
+      <table class="lines">
+        <thead>
+          <tr><th>Mal</th><th>Say</th><th>Qiymət</th><th>Endirim</th><th>Məbləğ</th></tr>
+        </thead>
+        <tbody id="cart-lines"></tbody>
+      </table>
+      <p id="cart-empty" class="empty">Səbət boşdur, malı skanerə göstərin</p>
+    </section>
+    <aside class="side">
+      <p class="sum">Endirim <span id="discount">0.00</span></p>
+      <p class="sum big">Yekun <span id="total">0.00</span></p>
+      <button class="main" data-action="pay">Ödəniş (F9)</button>
+      <button data-action="qty">Say</button>
+      <button data-action="price">Qiymət</button>
+      <button data-action="remove">Sil (Del)</button>
+      <button data-action="coupon">Kupon</button>
+      <button data-action="park">Kənara qoy (F4)</button>
+      <button data-action="parked">Kənardakılar</button>
+      <button data-action="find">Mal axtar (F2)</button>
+      <button data-action="last">Son çeklər</button>
+    </aside>
+  </main>
+
+  <div id="login" class="modal">
+    <div class="box">
+      <h2>Giriş</h2>
+      <select id="login-name"></select>
+      <input id="login-pin" type="password" placeholder="PIN">
+      <button class="main" data-action="login">Daxil ol</button>
+    </div>
+  </div>
+
+  <div id="pay" class="modal is-hidden">
+    <div class="box">
+      <h2>Ödəniş: <span id="pay-due"></span></h2>
+      <label>Nağd <input id="pay-cash" class="money"></label>
+      <label>Kart <input id="pay-card" class="money"></label>
+      <label>Hədiyyə kartı <input id="pay-gift" class="money"></label>
+      <button data-action="pay-by-card">Hamısı kartla</button>
+      <p class="sum">Qalıq <span id="pay-change">0.00</span></p>
+      <button id="pay-ok" class="main" data-action="pay-confirm">Təsdiq</button>
+      <button data-action="close">Bağla</button>
+    </div>
+  </div>
+
+  <div id="receipt" class="modal is-hidden">
+    <div class="box">
+      <pre id="receipt-text"></pre>
+      <button class="main" data-action="close">Bağla</button>
+    </div>
+  </div>
+
+  <div id="return" class="modal is-hidden">
+    <div class="box">
+      <h2>Qaytarma: çek <span id="return-no"></span></h2>
+      <div id="return-lines"></div>
+      <label>Səbəb <input id="return-reason"></label>
+      <button class="main" data-action="return-confirm">Qaytar</button>
+      <button data-action="close">Bağla</button>
+    </div>
+  </div>
+
+  <div id="list" class="modal is-hidden">
+    <div class="box">
+      <h2 id="list-title"></h2>
+      <ul id="list-items"></ul>
+      <button data-action="close">Bağla</button>
+    </div>
+  </div>
+
+  <div id="shift" class="modal is-hidden">
+    <div class="box">
+      <div id="shift-start">
+        <h2>Növbəni aç</h2>
+        <label>Kassadakı pul <input id="shift-float" class="money"></label>
+        <button class="main" data-action="shift-open">Aç</button>
+      </div>
+      <div id="shift-end" class="is-hidden">
+        <h2>Növbəni bağla</h2>
+        <label>Sayılan pul <input id="shift-counted" class="money"></label>
+        <button class="main" data-action="shift-close">Bağla və Z-hesabat çıxar</button>
+      </div>
+      <pre id="z-text"></pre>
+      <button data-action="close">Bağla</button>
+    </div>
+  </div>
+
+  <div id="reports" class="modal is-hidden">
+    <div class="box wide">
+      <h2>Hesabat</h2>
+      <select id="report-name">
+        <option value="daily">Günlük satış</option>
+        <option value="cashier">Kassirlər üzrə</option>
+        <option value="product">Mallar üzrə</option>
+        <option value="vat">ƏDV</option>
+        <option value="stock">Anbar qalığı</option>
+      </select>
+      <input id="report-from" type="date">
+      <input id="report-to" type="date">
+      <button class="main" data-action="report-show">Göstər</button>
+      <button data-action="report-csv">Excel üçün</button>
+      <table class="report"><tbody id="report-rows"></tbody></table>
+      <button data-action="close">Bağla</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast is-hidden"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/payment.js"></script>
+  <script src="js/office.js"></script>
+</body>
+</html>

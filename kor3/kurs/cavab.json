@@ -1,0 +1,437 @@
+[
+  {
+    "id": "01",
+    "is": "Böyük məbləğlər oxunaqlı olsun deyə pul yazılışında minliklər boşluqla ayrılır (1 250,00 ₼).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Pulun yazılış formatı: ödəniş CSV-si pul_yaz ilə yazılır, idxal isə məbləği öz ifadəsi ilə ilk rəqəm qrupundan oxuyur — 1 250,00 ₼ 1 manat olur.",
+    "yer": [
+      "kurs/ortaq/pul.py#pul_yaz"
+    ],
+    "pozulan_yer": [
+      "kurs/cixis/kocurme.py#_mebleg",
+      "kurs/cixis/kocurme.py#_MEBLEG"
+    ],
+    "dusen": [
+      "testler/test_kocurme.py › Kocurme › test_filialin_odenisleri_ofise_kecir"
+    ]
+  },
+  {
+    "id": "02",
+    "is": "Həftəlik cədvəl hər gün üçün ayrıca yox, bir sorğu ilə yığılır (sürət).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "",
+    "yer": [
+      "kurs/tedris/cedvel.py#hefte"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "03",
+    "is": "Ayarda cerime_faiz açarı heftelik_cerime adlanır (faizin həftəlik olduğu adından bilinsin).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Ayar açarının adı: borc SMS-i odenis.cerime_faiz açarını özü oxuyur, açar tapılmayanda standart 0 gəlir və mətndə «0% cərimə» yazılır.",
+    "yer": [
+      "kurs.ini",
+      "kurs/maliyye/borc.py#cerime"
+    ],
+    "pozulan_yer": [
+      "kurs/bildiris.py#borc_sms"
+    ],
+    "dusen": [
+      "testler/test_bildiris.py › Sms › test_borcda_cerime_faizi_deyilir"
+    ]
+  },
+  {
+    "id": "04",
+    "is": "Dərs vaxtlarının kəsişmə şərti «biri o birinin içindən başlayır» kimi, daha oxunaqlı yazılır.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Aralığın sonu da daxil sayılır: biri bitən kimi başlayan dalbadal dərslər toqquşma olur və cedvel.qur onları qəbul etmir.",
+    "yer": [
+      "kurs/tedris/cedvel.py#Aralik.kesisir"
+    ],
+    "pozulan_yer": [
+      "kurs/tedris/cedvel.py#qur"
+    ],
+    "dusen": [
+      "testler/test_cedvel.py › Toqqusma › test_dalbadal_dersler_toqqusmur"
+    ]
+  },
+  {
+    "id": "05",
+    "is": "Hesabat fayllarının adı tarixlə başlayır ki, qovluqda günə görə düzülsünlər.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Fayl adının quruluşu: gecə arxivləmə işi köhnə hesabatı «növ-tarix.html» ifadəsi ilə tanıyır, yeni adlar uyğun gəlmir və heç nə arxivə köçmür.",
+    "yer": [
+      "kurs/cixis/__init__.py#fayl_adi",
+      "kurs/cixis/__init__.py#son_hesabat"
+    ],
+    "pozulan_yer": [
+      "kurs/isler.py#_HESABAT",
+      "kurs/isler.py#sened_arxiv"
+    ],
+    "dusen": [
+      "testler/test_isler.py › GundelikIsler › test_kohne_hesabat_arxive_kocur"
+    ]
+  },
+  {
+    "id": "06",
+    "is": "Bir dinləyənin xətası (məsələn, SMS) əsas işi dayandırmasın deyə yay() xətanı jurnala yazıb davam edir.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Hadisə dinləyəninin atdığı xəta: bağlı ayın qoruması odenis.qebul hadisəsində DovrBagli atıb əməliyyatı geri qaytarırdı, indi xəta udulur və ödəniş bağlı aya yazılır.",
+    "yer": [
+      "kurs/siqnal.py#yay"
+    ],
+    "pozulan_yer": [
+      "kurs/maliyye/__init__.py#dovru_qoru"
+    ],
+    "dusen": [
+      "testler/test_odenis.py › Qebul › test_bagli_aya_yazilmir"
+    ]
+  },
+  {
+    "id": "07",
+    "is": "Tələbə axtarışına istəyə bağlı qrup süzgəci əlavə olunur (funksiyada və əmrdə).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "",
+    "yer": [
+      "kurs/tedris/qrup.py#axtar",
+      "kurs/komandalar.py#telebe_axtar"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "08",
+    "is": "Borclular bir sorğu ilə tapılır və siyahıya yığılmadan bir-bir verilir (böyük bazada sürət və yaddaş).",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Nəticə artıq siyahı yox, bir dəfəlik axındır: borc səhifəsi onu əvvəl cəmləyir, sonra şablona verir (cədvəl boş qalır), borclar əmri isə boşluğunu yoxlayır.",
+    "yer": [
+      "kurs/maliyye/borc.py#borclular"
+    ],
+    "pozulan_yer": [
+      "kurs/cixis/sehifeler.py#borc_sehifesi",
+      "kurs/komandalar.py#borclar"
+    ],
+    "dusen": [
+      "testler/test_emr.py › Emrler › test_borclar_bos_ve_dolu",
+      "testler/test_emr.py › Emrler › test_tetbiq_xetani_metnle_qaytarir",
+      "testler/test_hesabat.py › Sehifeler › test_borc_sehifesi"
+    ]
+  },
+  {
+    "id": "09",
+    "is": "Ödəniş SMS-inin mətni daha səmimi yazılır, sonuna təşəkkür əlavə olunur.",
+    "nov": "yaxin",
+    "gizli": true,
+    "bag": "Tərcümə açarı mətnin özüdür: yeni cümlə diller/ru.json və en.json-da yoxdur, rusca tələbəyə SMS Azərbaycanca gedir.",
+    "yer": [
+      "kurs/bildiris.py#odenis_sms"
+    ],
+    "pozulan_yer": [
+      "diller/ru.json",
+      "diller/en.json"
+    ],
+    "dusen": [
+      "testler/test_bildiris.py › Sms › test_odenis_rusca"
+    ]
+  },
+  {
+    "id": "10",
+    "is": "CSS-də cədvəl xanalarının sinifləri vahid xana- önü alır, cədvəlli şablonlar yenilənir.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "CSS sinfinin adı: valideyn məktubu «vacib» sinfini işlədir, üslub yerləşdirən həmin adı stil.css-də tapmır və borc sətri qırmızı olmur.",
+    "yer": [
+      "sablonlar/stil.css",
+      "sablonlar/borc.html",
+      "sablonlar/kassa.html",
+      "sablonlar/maas.html",
+      "sablonlar/jurnal.html"
+    ],
+    "pozulan_yer": [
+      "sablonlar/mektub.html"
+    ],
+    "dusen": [
+      "testler/test_hesabat.py › Mektub › test_borc_qirmizi_yazilir"
+    ]
+  },
+  {
+    "id": "11",
+    "is": "Tarix «05/09/2026», «5-9-2026» kimi də oxunur (Excel faylları üçün), xəta mətni aydınlaşır.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "",
+    "yer": [
+      "kurs/ortaq/tarix.py#oxu"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "12",
+    "is": "Yüklənən hissələrin siyahısı əlifba sırası ilə düzülür (təkrar və unudulan sətir tez görünsün).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Yükləmə sırası dinləyənlərin sırasıdır: bildiris indi odenis-dən əvvəl qeyd olunur, xoş gəldin SMS-i ödəniş planı yaranmamış hazırlanır və ilk ödəniş yazılmır.",
+    "yer": [
+      "kurs/__init__.py#HISSELER"
+    ],
+    "pozulan_yer": [
+      "kurs/bildiris.py#xos_geldin"
+    ],
+    "dusen": [
+      "testler/test_bildiris.py › Sms › test_xos_geldinde_ilk_odenis_yazilir"
+    ]
+  },
+  {
+    "id": "13",
+    "is": "İştirak faizi bütün qeydləri oxumadan, SQL-in özündə hesablanır (sürət).",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Üzrlü buraxılan dərslər məxrəcdən çıxarılmır, faiz olduğundan az çıxır; sertifikat şərti, çap vərəqi və valideyn məktubu həmin faizi götürür.",
+    "yer": [
+      "kurs/tedris/davamiyyet.py#faiz"
+    ],
+    "pozulan_yer": [
+      "kurs/tedris/sertifikat.py#maneeler",
+      "kurs/tedris/davamiyyet.py#vereq",
+      "kurs/cixis/sehifeler.py#mektub"
+    ],
+    "dusen": [
+      "testler/test_davamiyyet.py › Faiz › test_uzrlu_hesaba_girmir"
+    ]
+  },
+  {
+    "id": "14",
+    "is": "Ödəniş hadisələrində mebleg sahəsi qepik adlanır (vahidi adından bilinsin), SMS dinləyəni yenilənir.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Hadisə sahəsinin adı: jurnal onu olduğu kimi JSON-a yazır, günün yekunu isə json_extract ilə «$.mebleg» axtarır və kassa cəmi 0 çıxır.",
+    "yer": [
+      "kurs/maliyye/odenis.py#qebul_et",
+      "kurs/maliyye/odenis.py#geri_qaytar",
+      "kurs/bildiris.py#odenis_sms"
+    ],
+    "pozulan_yer": [
+      "kurs/jurnal.py#gunun_yekunu"
+    ],
+    "dusen": [
+      "testler/test_isler.py › GundelikIsler › test_gunun_yekunu"
+    ]
+  },
+  {
+    "id": "15",
+    "is": "«telebe.kocdu» hadisəsi «telebe.qrup» adlanır (telebe.hal kimi: nə dəyişibsə, o), yayan və dinləyən birlikdə dəyişir.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "",
+    "yer": [
+      "kurs/tedris/qrup.py#telebe_kocur",
+      "kurs/maliyye/odenis.py#plan_yenile"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "16",
+    "is": "bildiris.gonder funksiya yox, hazır mətn alır; dil tələbə oxunanda seçilir, lambda-lar yığışdırılır.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Ortaq hal: dil_sec bütün proqramın dilini dəyişir və SMS-dən sonra geri qayıtmır, səhifələr, sertifikat və bəzi xəta mətnləri mərkəzin yox, sonuncu SMS alan tələbənin dilində yazılır.",
+    "yer": [
+      "kurs/bildiris.py#_telebe",
+      "kurs/bildiris.py#gonder",
+      "kurs/bildiris.py#xos_geldin",
+      "kurs/bildiris.py#odenis_sms",
+      "kurs/bildiris.py#qayib_sms",
+      "kurs/bildiris.py#legv_sms",
+      "kurs/bildiris.py#sertifikat_sms",
+      "kurs/bildiris.py#borc_sms",
+      "kurs/bildiris.py#ders_sms"
+    ],
+    "pozulan_yer": [
+      "kurs/cixis/sehifeler.py#_sehife",
+      "kurs/cixis/sehifeler.py#borc_sehifesi",
+      "kurs/cixis/sehifeler.py#kassa_sehifesi",
+      "kurs/cixis/sehifeler.py#cedvel_sehifesi",
+      "kurs/cixis/sehifeler.py#jurnal_sehifesi",
+      "kurs/cixis/sehifeler.py#maas_sehifesi",
+      "kurs/tedris/sertifikat.py#ver"
+    ],
+    "dusen": [
+      "testler/test_imtahan_sertifikat.py › SertifikatTest › test_sened_merkezin_dilinde_yazilir",
+      "testler/test_isler.py › GundelikIsler › test_axsam_sehifeleri_merkezin_dilinde"
+    ]
+  },
+  {
+    "id": "17",
+    "is": "Oxunmuş şablon yaddaşda saxlanır, fayl dəyişəndə təzələnir (sürət).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "",
+    "yer": [
+      "kurs/cixis/sablon.py#yukle"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "18",
+    "is": "Bazada iştirak halları bir hərflə saxlanır (cədvəl böyüyür, yer az tutsun).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Bazadakı sütunun dəyəri: çox buraxanların siyahısı və müəllim mükafatı SQL-də 'yox', 'var', 'gec' sözlərini hərfi yazır, sabitləri işlətmir.",
+    "yer": [
+      "kurs/tedris/__init__.py#VAR",
+      "kurs/tedris/__init__.py#YOX",
+      "kurs/tedris/__init__.py#GEC",
+      "kurs/tedris/__init__.py#UZRLU"
+    ],
+    "pozulan_yer": [
+      "kurs/isler.py#davamiyyet_yoxla",
+      "kurs/maliyye/maas.py#_mukafat"
+    ],
+    "dusen": [
+      "testler/test_isler.py › GundelikIsler › test_cox_ders_buraxanlar",
+      "testler/test_maas.py › Maas › test_davamiyyet_yuksekdirse_mukafat"
+    ]
+  },
+  {
+    "id": "19",
+    "is": "ay_elave date.replace ilə qısaldılır, monthrange idxalı çıxır.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Növbəti ayda belə gün olmayanda (31 yanvar + 1 ay) ayın son günü əvəzinə ValueError atılır.",
+    "yer": [
+      "kurs/ortaq/tarix.py#ay_elave"
+    ],
+    "pozulan_yer": [],
+    "dusen": [
+      "testler/test_ortaq.py › TarixTest › test_ay_elave_ayin_sonunda"
+    ]
+  },
+  {
+    "id": "20",
+    "is": "Tədris xətaları üçün öz əsas sinfi TedrisXetasi yaranır, QrupDolu və Toqqusma ondan törəyir, komanda sətri onu tutur.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Xətanın növü: tələbə idxalı səhv sətri ValueError kimi tutub davam edirdi, QrupDolu artıq ValueError deyil — dolu qrupa düşən sətir bütün idxalı dayandırır.",
+    "yer": [
+      "kurs/tedris/__init__.py",
+      "kurs/tedris/qrup.py#QrupDolu",
+      "kurs/tedris/cedvel.py#Toqqusma",
+      "kurs/__main__.py#tetbiq.isle"
+    ],
+    "pozulan_yer": [
+      "kurs/cixis/kocurme.py#telebe_idxal"
+    ],
+    "dusen": [
+      "testler/test_kocurme.py › Kocurme › test_dolu_qrupdan_sonraki_setirler_de_yazilir"
+    ]
+  },
+  {
+    "id": "21",
+    "is": "Ayarda mukafat_hedd açarı davamiyyet_hedd adlanır (nəyin həddi olduğu bilinsin), yeganə oxuyanı da yenilənir.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "",
+    "yer": [
+      "kurs.ini",
+      "kurs/maliyye/maas.py#_mukafat"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "22",
+    "is": "borc_xatirlat funksiyası borc_smsleri adlanır (o biri işlər kimi isim olsun), əmrdəki çağırış yenilənir.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Funksiyanın adı işin adıdır: planlaşdırıcı saatı kurs.ini-də [isler] bölməsindən həmin adla tapır, orada köhnə ad qaldığı üçün iş heç vaxt başlamır.",
+    "yer": [
+      "kurs/isler.py#borc_xatirlat",
+      "kurs/komandalar.py#xatirlat"
+    ],
+    "pozulan_yer": [
+      "kurs.ini"
+    ],
+    "dusen": [
+      "testler/test_isler.py › GundelikIsler › test_axsam_sehifeleri_merkezin_dilinde",
+      "testler/test_isler.py › GundelikIsler › test_borc_xatirlatmasi_seher_gedir"
+    ]
+  },
+  {
+    "id": "23",
+    "is": "Ödənişin saatı da saxlanır və yeni «qebz» əmri qəbzi saatı ilə göstərir.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Bazadakı tarixin formatı: odenis.gun indi «2026-09-01 12:00» kimidir, kassa səhifəsi onu günə bərabərlik ilə axtarır, ödəniş ixracı isə tarix kimi oxuyur.",
+    "yer": [
+      "kurs/maliyye/odenis.py#qebul_et",
+      "kurs/komandalar.py"
+    ],
+    "pozulan_yer": [
+      "kurs/cixis/sehifeler.py#kassa_sehifesi",
+      "kurs/cixis/kocurme.py#odenis_ixrac"
+    ],
+    "dusen": [
+      "testler/test_hesabat.py › Sehifeler › test_kassada_gunun_odenisleri",
+      "testler/test_kocurme.py › Kocurme › test_filialin_odenisleri_ofise_kecir"
+    ]
+  },
+  {
+    "id": "24",
+    "is": "Şablonda {% elif %} budağı işləyir.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Şərtin oxunması budaqlar üçün yenidən yazılanda «not» önü itir: {% if not … %} həmişə yalan sayılır.",
+    "yer": [
+      "kurs/cixis/sablon.py#Sablon._oxu",
+      "kurs/cixis/sablon.py#Sablon._teq_for",
+      "kurs/cixis/sablon.py#Sablon._teq_if",
+      "kurs/cixis/sablon.py#Sablon.__init__"
+    ],
+    "pozulan_yer": [],
+    "dusen": [
+      "testler/test_sablon.py › Teqler › test_inkar"
+    ]
+  },
+  {
+    "id": "25",
+    "is": "Ödənişin plan üzrə paylanması qebul_et və geri_qaytar-dan ortaq köməkçiyə çıxarılır (təmizləmə).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "",
+    "yer": [
+      "kurs/maliyye/odenis.py#qebul_et",
+      "kurs/maliyye/odenis.py#geri_qaytar"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "26",
+    "is": "Qrupun siyahısı yazılma sırası ilə gəlir ki, yeni tələbə ortaya düşüb nömrələri dəyişməsin.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Sıra asılılığı: vərəq doldurulanda işarələr telebeler siyahısına sıra ilə düşür, çap olunan vərəq isə əlifba ilədir — işarələr başqa adamlara yazılır.",
+    "yer": [
+      "kurs/tedris/qrup.py#telebeler"
+    ],
+    "pozulan_yer": [
+      "kurs/tedris/davamiyyet.py#vereq_doldur"
+    ],
+    "dusen": [
+      "testler/test_davamiyyet.py › Vereq › test_isareler_cap_olunan_sira_ile_dusur"
+    ]
+  }
+]

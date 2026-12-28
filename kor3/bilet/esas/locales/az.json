@@ -1,0 +1,42 @@
+{
+  "gate": {
+    "ok": "Xoş gəldiniz! Sıra {row}, yer {seat}",
+    "already_used": "Bu bilet artıq istifadə olunub ({time})",
+    "refunded": "Bu biletin pulu qaytarılıb",
+    "wrong_event": "Bilet başqa tədbir üçündür",
+    "too_early": "Qapı hələ açılmayıb",
+    "unknown": "Bilet tanınmadı"
+  },
+  "error": {
+    "not_found": "Tapılmadı",
+    "bad_request": "Sorğu düzgün deyil",
+    "forbidden": "İcazə yoxdur",
+    "cart_expired": "Səbətin vaxtı bitib",
+    "cart_empty": "Səbət boşdur",
+    "sold_out": "Bütün biletlər satılıb",
+    "seat_taken": "Bu yerlər artıq tutulub: {seats}",
+    "too_many_seats": "Bir səbətdə ən çoxu {max} yer ola bilər",
+    "no_adjacent": "Yan-yana {count} boş yer yoxdur",
+    "bad_promo": "Promo kod tanınmadı",
+    "payment_declined": "Kart rədd edildi",
+    "payment_unavailable": "Bank cavab vermir, bir azdan yenidən yoxlayın",
+    "already_refunded": "Bu sifarişin pulu artıq qaytarılıb",
+    "refund_closed": "Qaytarma vaxtı keçib",
+    "ticket_used": "İstifadə olunmuş biletin pulu qaytarılmır"
+  },
+  "ticket": {
+    "title": "Bilet",
+    "row": "Sıra",
+    "seat": "Yer",
+    "price": "Qiymət",
+    "holder": "Sahibi",
+    "gates": "Qapı açılır"
+  },
+  "mail": {
+    "tickets_subject": "Biletləriniz hazırdır: {event}",
+    "refund_subject": "Pul qaytarıldı: {amount}",
+    "greeting": "Salam, {name}!",
+    "count": "Bilet sayı: {count}"
+  },
+  "zone": { "vip": "VIP", "parter": "Parter", "balkon": "Balkon" }
+}

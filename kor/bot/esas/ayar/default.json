@@ -1,0 +1,14 @@
+{
+  "lang": "az",
+  "currency": "AZN",
+  "tzOffset": 240,
+  "access": { "admins": ["admin"] },
+  "limits": { "perMinute": 20 },
+  "gate": { "waitSeconds": 120, "trusted": [] },
+  "ai": { "dailyTokens": 20000, "maxSteps": 5 },
+  "budget": { "monthly": 0 },
+  "digest": { "enabled": true, "hour": 21 },
+  "reminders": { "snoozeMinutes": 10 },
+  "backup": { "keep": 7 },
+  "web": { "base": "http://localhost:8080" }
+}

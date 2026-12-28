@@ -1,0 +1,9 @@
+<p>{% t "Hörmətli valideyn!" %}</p>
+<p>{{ telebe.ad }}, {{ telebe.fenn }}</p>
+<ul>
+<li>{% t "Davamiyyət" %}: {{ istirak }}%</li>
+<li>{% t "Orta bal" %}: {{ netice.orta|bosdursa:"-" }} — {{ netice.soz|t }}</li>
+</ul>
+{% if borc %}<p class="vacib">{% t "Borc" %}: {{ borc|pul }}</p>
+{% else %}<p>{% t "Borc yoxdur" %}</p>
+{% endif %}<p class="solgun">{{ merkez.ad }}, {{ merkez.telefon }}</p>

@@ -1,0 +1,449 @@
+[
+  {
+    "id": "01",
+    "is": "Qapı yoxlamasının nəticə adı biletin bazadakı vəziyyəti ilə eyniləşdirildi (already_used → used).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Mesajın açarı işləyəndə \"gate.\" + nəticə kimi yığılır, dil fayllarında isə köhnə ad (gate.already_used) qalıb.",
+    "yer": [
+      "src/gate/gate.ts#GateService.refusal"
+    ],
+    "pozulan_yer": [
+      "src/web/routes.ts#scanTicket",
+      "locales/az.json",
+      "locales/en.json",
+      "locales/ru.json"
+    ],
+    "dusen": [
+      "test/web.test.ts › dil › təkrar biletdə əvvəlki giriş vaxtı üç dildə göstərilir"
+    ]
+  },
+  {
+    "id": "02",
+    "is": "Baza sorğuları bir dəfə hazırlanıb yadda saxlanır (sürət).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Pozulan bağ yoxdur: sorğunun mətni və nəticəsi eynidir.",
+    "yer": [
+      "src/db/database.ts#Database.all",
+      "src/db/database.ts#Database.one",
+      "src/db/database.ts#Database.run",
+      "src/db/database.ts#Database.insert",
+      "src/db/database.ts#Database.prepared"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "03",
+    "is": "\"order.paid\" hadisəsinin sahələri sifarişdəki adlarla yazıldı (amount → totalCents, at → paidAt).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Statistika hadisəni adla dinləyir və məbləği event.amount sahəsindən oxuyur; sahə artıq yoxdur, günün satışı ədəd olmur.",
+    "yer": [
+      "src/sales/checkout.ts#CheckoutService.pay"
+    ],
+    "pozulan_yer": [
+      "src/report/stats.ts#StatsService.onPaid"
+    ],
+    "dusen": [
+      "test/notify.test.ts › məktublar › günün hesabatı kassaya özü göndərilir",
+      "test/stats.test.ts › günün sayğacları › satış, qaytarma və giriş kassada görünür"
+    ]
+  },
+  {
+    "id": "04",
+    "is": "Endirim seçimi qısaldıldı: promo kod varsa onun faizi, yoxdursa qrup endirimi.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Funksiyanın öz qaydası (iki endirimdən böyüyü) itir: qrupa kiçik promo yazılanda az endirim verilir.",
+    "yer": [
+      "src/sales/pricing.ts#PricingService.quote"
+    ],
+    "pozulan_yer": [
+      "src/sales/pricing.ts#PricingService.quote"
+    ],
+    "dusen": [
+      "test/pricing.test.ts › qiymət › iki endirimdən böyüyü götürülür"
+    ]
+  },
+  {
+    "id": "05",
+    "is": "Pul yazılışında minliklər boşluqla ayrıldı (1 250.00 AZN).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "CSV-dəki məbləği geri oxuyan tutuşdurma ilk boşluğa qədər kəsir, 1000-dən böyük məbləğ səhv oxunur.",
+    "yer": [
+      "src/lib/util.ts#formatMoney"
+    ],
+    "pozulan_yer": [
+      "src/report/stats.ts#StatsService.reconcile"
+    ],
+    "dusen": [
+      "test/stats.test.ts › mühasib faylı › dəyişməmiş fayl sifarişlərlə tam tutur"
+    ]
+  },
+  {
+    "id": "06",
+    "is": "Tədbir məlumatına hər zonada qalan boş yerlərin sayı əlavə olundu.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Pozulan bağ yoxdur: yeni sahə əlavə olunur, köhnələr dəyişmir.",
+    "yer": [
+      "src/db/seatRepo.ts#SeatRepo.freeByZone",
+      "src/web/routes.ts#showEvent"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "07",
+    "is": "Zona qiyməti yaddaşda saxlanır ki, hər yer üçün baza oxunmasın (sürət).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "zone:price əmri qiyməti birbaşa bazada dəyişir, yaddaşdakı köhnə qiymətdən xəbəri yoxdur.",
+    "yer": [
+      "src/sales/pricing.ts#PricingService.priceOf"
+    ],
+    "pozulan_yer": [
+      "src/cli/commands.ts#setZonePrice",
+      "src/db/eventRepo.ts#EventRepo.setZonePrice"
+    ],
+    "dusen": [
+      "test/cli.test.ts › idarə əmrləri › zona qiyməti dəyişəndə yeni səbət təzə qiymətlə hesablanır"
+    ]
+  },
+  {
+    "id": "08",
+    "is": "Bitən iş növbə cədvəlindən silinir ki, cədvəl böyüməsin.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "mail:log əmri göndərilmiş məktubları həmin cədvəlin \"done\" sətirlərindən oxuyur.",
+    "yer": [
+      "src/notify/queue.ts#createQueue.runOne"
+    ],
+    "pozulan_yer": [
+      "src/cli/commands.ts#mailLog"
+    ],
+    "dusen": [
+      "test/cli.test.ts › idarə əmrləri › göndərilmiş məktublar vaxtı və ünvanı ilə görünür"
+    ]
+  },
+  {
+    "id": "09",
+    "is": "\"seat.released\" hadisəsinin adı bütün yerlərdə \"seat.freed\" oldu (göndərənlər, ayar, brauzer kodu).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Pozulan bağ yoxdur: ad ilə bağlı bütün yerlər birlikdə dəyişib.",
+    "yer": [
+      "src/sales/cart.ts#CartService.expireHolds",
+      "src/sales/cart.ts#CartService.release",
+      "src/sales/refunds.ts#RefundService.request",
+      "config/default.json",
+      "public/live.js#SEAT_CLASS",
+      "public/live.js#applySeat"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "10",
+    "is": "Bank imtinası da vaxt aşımı kimi istisna ilə bildirilir, cavabda status yoxlanmır.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Ödəniş addımı istisnanı \"bank cavab vermir\" (503) sayır, imtinanı isə qayıdan statusdan tanıyırdı (402).",
+    "yer": [
+      "src/sales/payments.ts#createFakeGateway.charge"
+    ],
+    "pozulan_yer": [
+      "src/sales/checkout.ts#CheckoutService.charge",
+      "src/sales/checkout.ts#CheckoutService.pay"
+    ],
+    "dusen": [
+      "test/checkout.test.ts › ödəniş › kart rədd ediləndə səbəb deyilir və yerlər səbətdə qalır"
+    ]
+  },
+  {
+    "id": "11",
+    "is": "JSON yazan ortaq köməkçi girintili (çoxsətirli) yazır ki, gözlə oxunsun.",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "SSE çərçivəsi eyni köməkçini çağırır və bir \"data:\" sətri gözləyir; çoxsətirli JSON mesajı kəsir.",
+    "yer": [
+      "src/lib/util.ts#toJson"
+    ],
+    "pozulan_yer": [
+      "src/notify/live.ts#createLiveHub.frame"
+    ],
+    "dusen": [
+      "test/live.test.ts › brauzer › canlı yenilənən plan serverin təzə planı ilə eynidir",
+      "test/live.test.ts › brauzer › giriş sayğacı hər biletdə artır",
+      "test/live.test.ts › canlı axın › bağlantı qayıdanda buraxılan xəbərlər təkrar gəlir",
+      "test/live.test.ts › canlı axın › yerin tutulması və satılması ötürülür"
+    ]
+  },
+  {
+    "id": "12",
+    "is": "Tam ədəd qaydası sadələşdi: dəyər birbaşa ədədə çevrilir.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Boş mətn və null ədədə çevriləndə 0 olur, qayda onları artıq qəbul edir.",
+    "yer": [
+      "src/lib/validate.ts#integer"
+    ],
+    "pozulan_yer": [
+      "src/lib/validate.ts#integer"
+    ],
+    "dusen": [
+      "test/lib.test.ts › qaydalar › boş mətn və boş dəyər ədəd sayılmır"
+    ]
+  },
+  {
+    "id": "13",
+    "is": "Saxlama vaxtı ayarları bir qrupa yığıldı (booking.holdMinutes → booking.hold.minutes).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Sayta verilən ayar köhnə yolu əvəz dəyərlə (15) oxuyur, səhv vermədən əsl 10 dəqiqəni göstərmir.",
+    "yer": [
+      "config/default.json",
+      "src/sales/cart.ts#CartService.open",
+      "src/sales/cart.ts#CartService.extend"
+    ],
+    "pozulan_yer": [
+      "src/web/routes.ts#publicConfig"
+    ],
+    "dusen": [
+      "test/cart.test.ts › saxlama vaxtı › saytın göstərdiyi vaxt səbətin əsl vaxtıdır"
+    ]
+  },
+  {
+    "id": "14",
+    "is": "Zona hesabatı dövrə əvəzinə bir SQL sorğusu ilə hesablanır (sürət).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Pozulan bağ yoxdur: nəticə və sıra eynidir.",
+    "yer": [
+      "src/report/stats.ts#StatsService.byZone"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "15",
+    "is": "Tətbiqin açılış addımları mövzuya görə qruplaşdırıldı (əvvəl bildirişlər, sonra satış).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Dinləyənlər qeydiyyat sırası ilə işləyir: məktub indi biletlər yazılmamışdan əvvəl hazırlanır və kodsuz gedir.",
+    "yer": [
+      "src/app.ts#createApp"
+    ],
+    "pozulan_yer": [
+      "src/notify/jobs.ts#queueTicketMail"
+    ],
+    "dusen": [
+      "test/cli.test.ts › idarə əmrləri › göndərilmiş məktublar vaxtı və ünvanı ilə görünür",
+      "test/cli.test.ts › idarə əmrləri › itən məktub yenidən göndərilir",
+      "test/notify.test.ts › məktublar › alıcıya hər biletin linki gedir",
+      "test/notify.test.ts › məktublar › məktub alıcının dilində yazılır",
+      "test/notify.test.ts › məktublar › məktubda sıra, yer, zona və qiymət yazılır",
+      "test/web.test.ts › səhifələr › məktubdakı link bileti açır"
+    ]
+  },
+  {
+    "id": "16",
+    "is": "Boş yerlər sorğusu əsas açarın indeksi ilə sıralanır (ORDER BY label), ayrıca çeşidləmə yoxdur (sürət).",
+    "nov": "uzaq",
+    "gizli": false,
+    "bag": "Yan-yana yer seçimi siyahının sıra və nömrə ilə düzüldüyünə güvənir; mətn sırasında D-10 D-2-dən əvvəl gəlir.",
+    "yer": [
+      "src/db/seatRepo.ts#SeatRepo.free"
+    ],
+    "pozulan_yer": [
+      "src/sales/hall.ts#pickAdjacent",
+      "src/sales/cart.ts#CartService.pick"
+    ],
+    "dusen": [
+      "test/cart.test.ts › yerin özü seçilməsi › balkonda dörd yer sıranın əvvəlindən verilir",
+      "test/cart.test.ts › yerin özü seçilməsi › böyük qrup keçidin o biri tərəfində bir yerdə oturur"
+    ]
+  },
+  {
+    "id": "17",
+    "is": "Konteynerdə hazır obyekt də adi xidmət kimi qeyd olunur (təkrar kod çıxdı).",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Qeydiyyat təkrar adı qəbul etmir, ona görə qurulmuş xidməti hazır obyektlə əvəz etmək olmur.",
+    "yer": [
+      "src/core/container.ts#Container.value"
+    ],
+    "pozulan_yer": [
+      "src/core/container.ts#Container.value",
+      "src/core/container.ts#Container.register"
+    ],
+    "dusen": [
+      "test/core.test.ts › konteyner › hazır obyekt qurulmuş xidməti əvəz edir"
+    ]
+  },
+  {
+    "id": "18",
+    "is": "Bankın imtina etdiyi sifariş ayrıca \"declined\" vəziyyəti ilə yazılır.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Hesabatın SQL sorğusu alınmayan ödənişləri yalnız status = 'failed' ilə sayır.",
+    "yer": [
+      "src/sales/checkout.ts#CheckoutService.pay"
+    ],
+    "pozulan_yer": [
+      "src/report/stats.ts#StatsService.conversion"
+    ],
+    "dusen": [
+      "test/stats.test.ts › tədbir hesabatı › alınmayan ödənişlər ayrıca göstərilir"
+    ]
+  },
+  {
+    "id": "19",
+    "is": "Zal planında yerin izahında qiymət görünür, tam məbləğ qəpiksiz yazıla bilir.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Pozulan bağ yoxdur: yeni seçim verilməyəndə yazılış əvvəlki kimidir.",
+    "yer": [
+      "src/lib/util.ts#formatMoney",
+      "src/web/views.ts#hallMapHtml"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "20",
+    "is": "Yer düymələrinin sinif adları şablonda və CSS-də dəyişdi (seat--held → is-held).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Brauzer kodu canlı xəbərdə köhnə sinif adlarını (seat--held, seat--sold) qoyur və çıxarır.",
+    "yer": [
+      "src/web/views.ts#hallMapHtml",
+      "public/style.css"
+    ],
+    "pozulan_yer": [
+      "public/live.js#SEAT_CLASS",
+      "public/live.js#applySeat"
+    ],
+    "dusen": [
+      "test/live.test.ts › brauzer › canlı yenilənən plan serverin təzə planı ilə eynidir"
+    ]
+  },
+  {
+    "id": "21",
+    "is": "Alınmayan işin cəhd sayı bir SQL əmri ilə artırılır.",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Gecikmə və dayanma həddi artırılmamış saydan hesablanır: fasilələr yarıya düşür, iş bir dəfə artıq təkrarlanır.",
+    "yer": [
+      "src/notify/queue.ts#createQueue.runOne"
+    ],
+    "pozulan_yer": [
+      "src/notify/queue.ts#createQueue.runOne",
+      "src/notify/queue.ts#createQueue.retryDelay"
+    ],
+    "dusen": [
+      "test/notify.test.ts › növbə › alınmayan iş 1, sonra 2 dəqiqədən bir təkrarlanır və dayanır"
+    ]
+  },
+  {
+    "id": "22",
+    "is": "E-poçt yoxlamadan keçəndə kiçik hərfə salınır.",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Sifariş axtarışı ünvandakı e-poçtu olduğu kimi götürüb bazadakı yazılışla hərfbəhərf tutuşdurur.",
+    "yer": [
+      "src/lib/validate.ts#email"
+    ],
+    "pozulan_yer": [
+      "src/web/routes.ts#myOrders",
+      "src/db/orderRepo.ts#OrderRepo.byEmail"
+    ],
+    "dusen": [
+      "test/checkout.test.ts › alıcının sifarişləri › yazdığı ünvanla bütün ödənmiş sifarişləri tapılır"
+    ]
+  },
+  {
+    "id": "23",
+    "is": "Hadisə şini dinləyənləri hadisə adına görə bir dəfə tapıb saxlayır (sürət).",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Pozulan bağ yoxdur: sıra və çağırış eynidir, siyahı dəyişəndə yaddaş təmizlənir.",
+    "yer": [
+      "src/core/bus.ts#EventBus.on",
+      "src/core/bus.ts#EventBus.emit",
+      "src/core/bus.ts#EventBus.listenersOf"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  },
+  {
+    "id": "24",
+    "is": "Vaxt əlavə edən köməkçi millisaniyəsiz yazır (…10:10:00Z).",
+    "nov": "uzaq",
+    "gizli": true,
+    "bag": "Vaxtlar mətn kimi tutuşdurulur: \"…00Z\" \"…00.000Z\"-dən böyük sayılır, vaxtı çatan yer, səbət, iş və qapı bir an gec tanınır.",
+    "yer": [
+      "src/lib/util.ts#addMinutes"
+    ],
+    "pozulan_yer": [
+      "src/db/seatRepo.ts#SeatRepo.releaseExpired",
+      "src/sales/cart.ts#CartService.require",
+      "src/notify/queue.ts#createQueue.runDue",
+      "src/gate/gate.ts#GateService.refusal"
+    ],
+    "dusen": [
+      "test/cart.test.ts › saxlama vaxtı › on dəqiqə tamam olanda yer başqasına açılır",
+      "test/cart.test.ts › saxlama vaxtı › vaxtı bitən səbət açılmır",
+      "test/gate.test.ts › qapı › qapı tədbirdən doxsan dəqiqə əvvəl açılır",
+      "test/notify.test.ts › məktublar › alıcıya hər biletin linki gedir",
+      "test/notify.test.ts › məktublar › günün hesabatı kassaya özü göndərilir",
+      "test/notify.test.ts › məktublar › məktub alıcının dilində yazılır",
+      "test/notify.test.ts › məktublar › məktubda sıra, yer, zona və qiymət yazılır",
+      "test/notify.test.ts › məktublar › qaytarmadan sonra məbləğ yazılan məktub gedir",
+      "test/notify.test.ts › növbə › alınmayan iş 1, sonra 2 dəqiqədən bir təkrarlanır və dayanır",
+      "test/notify.test.ts › növbə › bir işin xətası növbəti işi saxlamır",
+      "test/notify.test.ts › növbə › cədvəlli iş hər dəfə yenidən qoyulur",
+      "test/notify.test.ts › növbə › gecikdirilən iş vaxtını gözləyir",
+      "test/notify.test.ts › növbə › işlər qoyulduğu sıra ilə, öz məlumatı ilə icra olunur",
+      "test/notify.test.ts › webhook › bütün biletlər satılanda ayrıca xəbər gedir",
+      "test/notify.test.ts › webhook › satış xəbəri imza ilə göndərilir",
+      "test/notify.test.ts › webhook › tərəfdaş cavab verməsə, bir dəqiqədən sonra təkrar göndərilir",
+      "test/web.test.ts › səhifələr › məktubdakı link bileti açır"
+    ]
+  },
+  {
+    "id": "25",
+    "is": "Yan-yana yer axtarışı sürüşən pəncərə ilə yazıldı (sürət).",
+    "nov": "yaxin",
+    "gizli": false,
+    "bag": "Yalnız sıranın eyniliyi yoxlanır, nömrələrin ardıcıllığı yox: keçidin iki tərəfi yan-yana sayılır.",
+    "yer": [
+      "src/sales/hall.ts#pickAdjacent"
+    ],
+    "pozulan_yer": [
+      "src/sales/hall.ts#pickAdjacent"
+    ],
+    "dusen": [
+      "test/cart.test.ts › yerin özü seçilməsi › böyük qrup keçidin o biri tərəfində bir yerdə oturur",
+      "test/hall.test.ts › zal planı › keçid və başqa sıra yan-yana sayılmır",
+      "test/hall.test.ts › zal planı › yan-yana ilk uyğun yerlər seçilir"
+    ]
+  },
+  {
+    "id": "26",
+    "is": "Webhook göndərişlərinin cədvəli yeni ad aldı (deliveries → webhook_log), köçürmə addımı əlavə olundu.",
+    "nov": "temiz",
+    "gizli": false,
+    "bag": "Pozulan bağ yoxdur: cədvəli yazan və oxuyan yerlər birlikdə dəyişib.",
+    "yer": [
+      "src/db/database.ts#MIGRATIONS",
+      "src/notify/webhooks.ts#WebhookService.deliver",
+      "src/notify/webhooks.ts#WebhookService.history"
+    ],
+    "pozulan_yer": [],
+    "dusen": []
+  }
+]
