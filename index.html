@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neuron Map: see what a code change can break</title>
+<meta name="description" content="A free, open-source Claude Code skill that shows what a code change can break before it is written.">
+<link rel="canonical" href="https://zoxrabov-dev.github.io/neuron-map/"><link rel="alternate" hreflang="en" href="https://zoxrabov-dev.github.io/neuron-map/?dil=en"><link rel="alternate" hreflang="ru" href="https://zoxrabov-dev.github.io/neuron-map/?dil=ru"><link rel="alternate" hreflang="az" href="https://zoxrabov-dev.github.io/neuron-map/?dil=az"><link rel="alternate" hreflang="x-default" href="https://zoxrabov-dev.github.io/neuron-map/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://zoxrabov-dev.github.io/neuron-map/"><meta property="og:title" content="Neuron Map: see what a code change can break"><meta property="og:description" content="Point at the code you want to change and see what else it can break, before it is written. Free Claude Code skill and CLI."><meta property="og:image" content="https://zoxrabov-dev.github.io/neuron-map/sekil/paylas.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0f1720;--pan:#17222d;--ink:#f2f6fa;--mut:#b4c3d1;--line:#33475c;--red:#ff6469;--blue:#8cc4f5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+main,header{max-width:1120px;margin:auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px}
+header b{font-size:20px}a{color:var(--blue)}
+.dil button{background:none;border:0;color:var(--mut);font:inherit;font-size:16px;padding:8px 10px;cursor:pointer}
+.dil button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.08;letter-spacing:-.02em;margin:56px 0 18px;max-width:17ch;text-wrap:balance}
+h2{font-size:clamp(27px,3.6vw,38px);line-height:1.2;margin:88px 0 12px;text-wrap:balance}
+p{max-width:66ch;margin:0 0 16px;color:var(--mut)}.lead{font-size:21px}
+.go+span,.go+span+span{display:inline-block;margin-top:10px}
+.go{display:inline-block;background:var(--ink);color:#0f1720;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:8px;margin:10px 18px 0 0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.lab{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;margin-top:24px}
+.sec{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sec button{background:var(--pan);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 15px;font:inherit;font-size:16px;cursor:pointer}
+.sec button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font:15px "Cascadia Mono",Consolas,Menlo,monospace}
+circle,line{transition:fill .35s,stroke .35s,r .35s,opacity .35s}
+.lab h3{margin:0 0 6px;font-size:18px}.lab ul{margin:0 0 20px;padding-left:20px;color:var(--mut)}
+.lab li.g{color:var(--red);font-weight:600}
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:24px}
+.gates h3{margin:0 0 6px;font-size:21px}.gates code{color:var(--red)}
+code,pre{font-family:"Cascadia Mono",Consolas,Menlo,monospace}
+pre{background:var(--pan);border-radius:10px;padding:18px 20px;overflow-x:auto;font-size:15px;color:var(--ink);margin:14px 0 18px}
+table{border-collapse:collapse;width:100%;max-width:760px;margin:18px 0}
+td{border-bottom:1px solid var(--line);padding:12px 0;color:var(--mut)}td:last-child{text-align:right;color:var(--ink);font-weight:600;white-space:nowrap;padding-left:20px;font-variant-numeric:tabular-nums}
+img{width:100%;border-radius:12px;margin-top:20px}
+main>ul{max-width:70ch;color:var(--mut);padding-left:22px}main>ul li{margin-bottom:8px}
+footer{max-width:1120px;margin:88px auto 0;padding:24px;border-top:1px solid var(--line);color:var(--mut);font-size:16px}
+html:not([lang=en]) [data-l=en],html:not([lang=az]) [data-l=az],html:not([lang=ru]) [data-l=ru]{display:none!important}
+@media(max-width:820px){.lab,.gates{grid-template-columns:minmax(0,1fr)}h1{margin-top:36px}h2{margin-top:64px}svg text{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><b><span data-l="en">Neuron Map</span><span data-l="az">Neyron Xəritə</span><span data-l="ru">Нейронная карта</span></b><div class="dil"><button data-dil="en" lang="en">English</button><button data-dil="ru" lang="ru">Русский</button><button data-dil="az" lang="az">Azərbaycanca</button></div></header>
+<main>
+<div data-l="en"><h1>See what a change can break before you write it</h1><p class="lead">Neuron Map shows how the parts of a program depend on each other. Point at the place you want to change, and it shows where the change can reach.</p></div>
+<div data-l="az"><h1>Dəyişiklik nəyi poza bilər? Yazmazdan əvvəl görün</h1><p class="lead">Neyron Xəritə proqramın hissələrinin bir-birindən necə asılı olduğunu çıxarır. Dəyişmək istədiyiniz yeri göstərirsiniz, o da təsirin hara çatdığını deyir.</p></div>
+<div data-l="ru"><h1>Узнайте, что сломает изменение, до того как писать код</h1><p class="lead">Нейронная карта показывает, как части программы зависят друг от друга. Укажите место, которое хотите изменить, и она скажет, куда дойдёт изменение.</p></div>
+<a class="go" href="https://github.com/zoxrabov-dev/neuron-map"><span data-l="en">Get it on GitHub</span><span data-l="az">GitHub-dan götürün</span><span data-l="ru">Открыть на GitHub</span></a><span data-l="en">Free and open source</span><span data-l="az">Pulsuz və açıq kodlu</span><span data-l="ru">Бесплатно, код открыт</span>
+
+<h2><span data-l="en">Change something and watch</span><span data-l="az">Bir yeri dəyişin və baxın</span><span data-l="ru">Измените что-нибудь и посмотрите</span></h2>
+<p data-l="en">This is the small sample app that comes with the project: a day planner. The answers are the tool's own output for these four changes.</p>
+<p data-l="az">Bu, paketdəki kiçik misal proqramdır: gün planı. Cavablar torun bu dörd dəyişiklik üçün verdiyi öz nəticəsidir.</p><p data-l="ru">Это маленькая программа из комплекта: план на день. Ответы — настоящий вывод инструмента для этих четырёх изменений.</p>
+<div class="sec" id="sec"></div>
+<div class="lab"><svg id="net" viewBox="0 0 700 500" role="img" aria-label="Network of the sample app's files"></svg><div id="cavab" aria-live="polite"></div></div>
+
+<h2><span data-l="en">Ask, diff, check</span><span data-l="az">Soruş, bax, yoxla</span><span data-l="ru">Спросить, посмотреть, проверить</span></h2>
+<div class="gates" data-l="en"><div><h3>Before writing: <code>ask</code></h3><p>What can this change reach, and which tests pass through it? This is a forecast.</p></div><div><h3>After writing: <code>diff</code></h3><p>Which links broke? A name changed in one file and forgotten in another shows up here.</p></div><div><h3>At the end: <code>check</code></h3><p>Runs the affected tests. This is the proof, and the forecast never replaces it.</p></div></div>
+<div class="gates" data-l="az"><div><h3>Yazmazdan əvvəl: <code>sual</code></h3><p>Dəyişiklik hara çatır, hansı sınaqlar oradan keçir? Bu, proqnozdur.</p></div><div><h3>Yazandan sonra: <code>bax</code></h3><p>Hansı əlaqə qırıldı? Bir faylda dəyişən, o birində unudulan ad burada görünür.</p></div><div><h3>Sonda: <code>yoxla</code></h3><p>Dəyən sınaqları işlədir. Sübut budur, proqnoz onu əvəz etmir.</p></div></div>
+<div class="gates" data-l="ru"><div><h3>До написания: <code>ask</code></h3><p>Куда дойдёт изменение и какие тесты через него проходят? Это прогноз.</p></div><div><h3>После написания: <code>diff</code></h3><p>Какие связи порвались? Имя, изменённое в одном файле и забытое в другом, видно здесь.</p></div><div><h3>В конце: <code>check</code></h3><p>Запускает задетые тесты. Это доказательство, прогноз его не заменяет.</p></div></div>
+<p data-l="en"><b>New in 1.5.2: fewer false alarms.</b> “Certainly broken” is now said far less often about working code, and real breaks are still caught. If the hook runs out of time, it says the write was not checked instead of staying silent. Every check runs on Windows, macOS and Linux.</p><p data-l="az"><b>1.5.2-də yeni: yalan xəbər azaldı.</b> İşlək koda «dəqiq qırıq» indi xeyli az deyilir, əsl qırıq isə yenə tutulur. Qarmağın vaxtı çatmayanda susmur, yazının yoxlanmadığını deyir. Bütün yoxlamalar Windows, macOS və Linux-da işlədilir.</p><p data-l="ru"><b>Новое в 1.5.2: меньше ложных тревог.</b> О рабочем коде «точно сломано» теперь говорится гораздо реже, а настоящие поломки по-прежнему ловятся. Если hook не успел, он не молчит, а говорит, что запись не проверена. Все проверки запускаются на Windows, macOS и Linux.</p>
+<p data-l="en"><b>New in 1.5: two branches together.</b> Two AI agents can each finish a correct change and git can join them without a conflict, yet the result breaks. <code>merge first second</code> checks the joined version in a temporary folder before you join them.</p><p data-l="az"><b>1.5-də yeni: iki iş birlikdə.</b> İki AI agentinin hər biri öz işini düz görə bilər, git onları toqquşmasız birləşdirər, amma nəticə pozular. <code>birles bir iki</code> birləşmiş halı əvvəlcədən müvəqqəti qovluqda yoxlayır.</p><p data-l="ru"><b>Новое в 1.5: две ветки вместе.</b> Два AI-агента могут сделать каждый верную правку, git соединит их без конфликта, а результат сломается. <code>merge first second</code> заранее проверяет общую версию во временной папке.</p>
+<img data-l="en" src="sekil/demo-en.svg" alt="Terminal: an event is renamed in one file, the tool names the two forgotten places, and two tests fail"><img data-l="az" src="sekil/demo-az.svg" alt="Terminal: hadisənin adı bir faylda dəyişir, tor unudulan iki yeri deyir, iki sınaq pozulur"><img data-l="ru" src="sekil/demo-ru.svg" alt="Терминал: имя события меняют в одном файле, инструмент называет два забытых места, два теста падают">
+
+<h2><span data-l="en">How often is it right?</span><span data-l="az">Nə qədər düz deyir?</span><span data-l="ru">Насколько это точно?</span></h2>
+<p data-l="en">Last blind exam: 3 small projects, 78 changes, forecast made before the code was written.</p><p data-l="az">Sonuncu kor imtahan: 3 kiçik layihə, 78 dəyişiklik, cavab kod yazılmazdan əvvəl verilib.</p><p data-l="ru">Последний слепой экзамен: 3 маленьких проекта, 78 изменений, прогноз сделан до написания кода.</p>
+<table data-l="en"><tr><td>Failing tests that were on the list</td><td>113 of 113</td></tr><tr><td>Broken places that were on the list</td><td>74 of 84</td></tr><tr><td>Harmless changes wrongly called broken</td><td>1 of 21</td></tr><tr><td>Large real project, 59 past changes: places that really changed together, found in the first 100</td><td>111 of 207</td></tr><tr><td>Names renamed on purpose there and reported as certainly broken</td><td>51 of 51</td></tr><tr><td>False “certainly broken” reports on 33 working releases of it (1.5.0: 142)</td><td>12</td></tr></table>
+<table data-l="az"><tr><td>Düşən sınaqlardan siyahıda olan</td><td>113-dən 113</td></tr><tr><td>Pozulan yerlərdən siyahıda olan</td><td>84-dən 74</td></tr><tr><td>Səhvən «qırılıb» deyilən zərərsiz dəyişiklik</td><td>21-dən 1</td></tr><tr><td>Böyük əsl layihə, 59 keçmiş dəyişiklik: həqiqətən birlikdə dəyişən yerlərdən ilk 100-də olan</td><td>207-dən 111</td></tr><tr><td>Orada bilərəkdən dəyişdirilən adlardan «dəqiq qırıq» deyilən</td><td>51-dən 51</td></tr><tr><td>Onun 33 işlək buraxılışında yalan «dəqiq qırıq» xəbəri (1.5.0: 142)</td><td>12</td></tr></table>
+<table data-l="ru"><tr><td>Упавшие тесты, которые были в списке</td><td>113 из 113</td></tr><tr><td>Сломанные места, которые были в списке</td><td>74 из 84</td></tr><tr><td>Безвредные изменения, ошибочно названные поломкой</td><td>1 из 21</td></tr><tr><td>Большой настоящий проект, 59 прошлых изменений: места, которые действительно менялись вместе, в первой сотне</td><td>111 из 207</td></tr><tr><td>Нарочно переименованные там имена, названные точно сломанными</td><td>51 из 51</td></tr><tr><td>Ложных «точно сломано» на 33 его рабочих выпусках (1.5.0: 142)</td><td>12</td></tr></table>
+<p data-l="en">The list is long, 88 places on average. In a large project treat it as a hint and trust the tests. AI assistants wrote the exam projects. They are open, so you can <a href="https://github.com/zoxrabov-dev/neuron-map/tree/exam">run the exam yourself</a>.</p><p data-l="az">Siyahı uzundur: orta hesabla 88 yer. Böyük layihədə onu ipucu sayın, sınaqlara inanın. İmtahan layihələrini AI köməkçiləri yazıb. Onlar açıqdır, <a href="https://github.com/zoxrabov-dev/neuron-map/tree/exam">imtahanı özünüz təkrar edə bilərsiniz</a>.</p><p data-l="ru">Список длинный, в среднем 88 мест. В большом проекте считайте его подсказкой и доверяйте тестам. Проекты экзамена написали AI-помощники. Они открыты, <a href="https://github.com/zoxrabov-dev/neuron-map/tree/exam">экзамен можно повторить самому</a>.</p>
+
+<h2><span data-l="en">Add it to Claude Code</span><span data-l="az">Claude Code-a qoşun</span><span data-l="ru">Подключите к Claude Code</span></h2>
+<pre>git clone https://github.com/zoxrabov-dev/neuron-map "$HOME/.claude/skills/neuron-map"</pre>
+<p data-l="en">Then open your project and say: “connect this project to neuron map”. You need Node 22 or newer. It works without internet or an API key, and it does not edit your code. It speaks English, Russian and Azerbaijani.</p><p data-l="az">Sonra layihənizi açıb «bu layihəni neyron xəritəyə qoş» deyin. Node 22 və ya daha yenisi lazımdır. İnternet və açar istəmir, kodunuzu dəyişmir. Azərbaycanca, ingiliscə və rusca danışır.</p><p data-l="ru">Затем откройте свой проект и скажите: «подключи этот проект к нейронной карте». Нужен Node 22 или новее. Работает без интернета и ключей, ваш код не меняет. Говорит по-русски, по-английски и по-азербайджански.</p>
+
+<h2><span data-l="en">Know its limits</span><span data-l="az">Nəyi bacarmır</span><span data-l="ru">Чего он не умеет</span></h2>
+<ul data-l="en"><li>It does not find logic errors. Your tests do that.</li><li>It is not a trained neural network. The name describes the picture: functions are cells, links are nerves.</li><li>Its hook has not been tested in a live Claude Code session yet.</li></ul>
+<ul data-l="az"><li>Məntiq səhvini tapmır: onu sınaqlar tutur.</li><li>Öyrədilmiş neyron şəbəkə deyil. Ad quruluşu göstərir: funksiya hüceyrədir, əlaqə sinirdir.</li><li>Qarmağı canlı Claude Code sessiyasında hələ yoxlanmayıb.</li></ul>
+<ul data-l="ru"><li>Не находит логические ошибки: их ловят тесты.</li><li>Это не обученная нейросеть. Название описывает устройство: функции — клетки, связи — нервы.</li><li>Его hook ещё не проверен в живой сессии Claude Code.</li></ul>
+</main>
+<footer><span data-l="en">MIT license. <a href="https://github.com/zoxrabov-dev/neuron-map/issues">Report a problem</a></span><span data-l="az">MIT lisenziyası. <a href="NEURON-MAP.html">Ətraflı izah</a> · <a href="https://github.com/zoxrabov-dev/neuron-map/issues">Problem bildirin</a></span><span data-l="ru">Лицензия MIT. <a href="https://github.com/zoxrabov-dev/neuron-map/issues">Сообщить о проблеме</a></span></footer>
+<script>
+const V={"src/siyahi.js#createSiyahi":{"bas":["siyahi.js"],"f":{"vereq.js":[0.1651,"güclü"],"proqram.js":[0.149,"güclü"],"bildiris.js":[0.1002,"güclü"],"hesabat.js":[0.0412,"orta"],"vereq.html":[0.036,"orta"],"ekran.js":[0.0228,"orta"],"vaxt.js":[0.02,"orta"],"index.html":[0.0168,"orta"],"stil.css":[0.0058,"zəif"],"siyahi.js":[0.0019,"zəif"]},"isler":[{"is":"sinaq/proqram.test.js#test vərəqdə ad, cəm və iş sayı var","guc":"güclü","p":0.281},{"is":"sinaq/proqram.test.js#test plan hazır olanda adama yazılır","guc":"güclü","p":0.273},{"is":"sinaq/proqram.test.js#test siyahının cəmi düz hesablanır","guc":"güclü","p":0.259},{"is":"sinaq/proqram.test.js#test 2 saatdan uzun plana fasilə əlavə olunur","guc":"güclü","p":0.215}]},"plan.hazir":{"bas":["bildiris.js","proqram.js","siyahi.js"],"f":{"vereq.js":[0.2057,"güclü"],"proqram.js":[0.1616,"güclü"],"bildiris.js":[0.0754,"güclü"],"vereq.html":[0.046,"orta"],"siyahi.js":[0.0399,"orta"],"hesabat.js":[0.0214,"orta"],"vaxt.js":[0.019,"orta"],"index.html":[0.0124,"orta"],"hadise.js":[0.0124,"orta"],"ekran.js":[0.0047,"zəif"],"stil.css":[0.0037,"zəif"]},"isler":[{"is":"sinaq/proqram.test.js#test vərəqdə ad, cəm və iş sayı var","guc":"güclü","p":0.357},{"is":"sinaq/proqram.test.js#test plan hazır olanda adama yazılır","guc":"güclü","p":0.347}]},"src/hesabat.js#hesabatYaz":{"bas":["hesabat.js"],"f":{"hesabat.js":[0.2891,"güclü"],"proqram.js":[0.1703,"güclü"],"vereq.html":[0.0555,"orta"],"index.html":[0.0081,"orta"],"ekran.js":[0.0064,"zəif"],"vereq.js":[0.0063,"zəif"],"bildiris.js":[0.0037,"zəif"],"siyahi.js":[0.0036,"zəif"],"stil.css":[0.0031,"zəif"]},"isler":[{"is":"sinaq/hesabat.test.js#test yazılan hesabat geri oxunur","guc":"güclü","p":0.497}]},"ekran/stil.css":{"bas":["stil.css"],"f":{"ekran.js":[0.3745,"güclü"],"index.html":[0.1044,"güclü"],"siyahi.js":[0.0162,"orta"],"vereq.html":[0.0077,"zəif"],"vereq.js":[0.006,"zəif"],"hesabat.js":[0.0016,"zəif"],"proqram.js":[0.0015,"zəif"],"bildiris.js":[0.0013,"zəif"]},"isler":[{"is":"sinaq/ekran.test.js#test siyahı dəyişəndə ekrandakı cəm təzələnir","guc":"güclü","p":0.266}]}};
+const N={'vaxt.js':[95,250],'siyahi.js':[235,160],'hadise.js':[330,60],'bildiris.js':[425,160],'proqram.js':[345,265],'vereq.js':[215,370],'vereq.html':[90,455],'hesabat.js':[430,390],'ekran.js':[565,250],'index.html':[600,390],'stil.css':[600,110]};
+const E=[['siyahi.js','vaxt.js'],['bildiris.js','vaxt.js'],['vereq.js','vaxt.js'],['ekran.js','vaxt.js'],['proqram.js','hadise.js'],['proqram.js','siyahi.js'],['proqram.js','bildiris.js'],['proqram.js','vereq.js'],['proqram.js','hesabat.js'],['vereq.js','vereq.html'],['siyahi.js','bildiris.js',1],['siyahi.js','ekran.js',1],['siyahi.js','vereq.js',1],['siyahi.js','hadise.js'],['bildiris.js','hadise.js'],['ekran.js','index.html'],['ekran.js','stil.css',1],['index.html','stil.css']];
+const Q=[['src/siyahi.js#createSiyahi',{en:'The list and its total',az:'Siyahı və cəmi',ru:'Список и его сумма'}],['plan.hazir',{en:'The “plan ready” event name',az:'«plan.hazir» hadisəsinin adı',ru:'Имя события «plan.hazir»'}],['src/hesabat.js#hesabatYaz',{en:'How the report is written',az:'Hesabatın yazılması',ru:'Запись отчёта'}],['ekran/stil.css',{en:'The page style',az:'Ekranın üslubu',ru:'Стиль страницы'}]];
+const S={'vərəqdə ad':'The sheet shows name, total and count','plan hazır':'A message is sent when the plan is ready','siyahının cəmi':'The list total is correct','2 saatdan':'A break is added to plans over 2 hours','yazılan hesabat':'A written report reads back','siyahı dəyişəndə':'The total on screen refreshes'};
+const SR={'vərəqdə ad':'В листе есть имя, сумма и число','plan hazır':'Когда план готов, уходит сообщение','siyahının cəmi':'Сумма списка верна','2 saatdan':'В план длиннее 2 часов добавлен перерыв','yazılan hesabat':'Записанный отчёт читается обратно','siyahı dəyişəndə':'Сумма на экране обновляется'};
+const M={ru:{d:'Вы меняете',g:'Сначала посмотрите сюда',o:'Может дойти и сюда',i:'Какие тесты запустить',n:'Пунктир — скрытые связи: файлы соединяет только общее имя.'},en:{d:'You change',g:'Look here first',o:'Can also be reached',i:'Tests to run',n:'Dashed lines are hidden links: only a shared name connects the files.'},az:{d:'Dəyişən',g:'Əvvəl bura baxın',o:'Bura da çata bilər',i:'İşlədiləcək sınaqlar',n:'Qırıq xətlər gizli əlaqədir: faylları yalnız ortaq ad bağlayır.'}};
+let dil='en',sec=0;const $=s=>document.querySelector(s);
+$('#net').innerHTML=E.map(([a,b,h])=>`<line data-a="${a}" data-b="${b}" x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}" stroke-width="2"${h?' stroke-dasharray="6 6"':''}/>`).join('')+Object.entries(N).map(([k,[x,y]])=>`<circle data-k="${k}" cx="${x}" cy="${y}" r="10"/><text x="${x}" y="${y+34}" text-anchor="middle" stroke="#0f1720" stroke-width="5" paint-order="stroke">${k}</text>`).join('');
+function ciz(){
+ const v=V[Q[sec][0]],m=M[dil],hal=k=>v.bas.includes(k)?3:!v.f[k]?0:v.f[k][1]=='güclü'?2:v.f[k][1]=='orta'?1:0;
+ document.querySelectorAll('#net circle').forEach(c=>{const h=hal(c.dataset.k);c.setAttribute('r',[8,11,15,19][h]);c.style.fill=['#4c647b','#c98286','#ff8f92','#ff4d53'][h]});
+ document.querySelectorAll('#net line').forEach(l=>{const a=hal(l.dataset.a),b=hal(l.dataset.b),h=a&&b&&Math.max(a,b)>1;l.style.stroke=h?'#ff6469':'#3d546a';l.style.opacity=h?.9:.7});
+ const sira=t=>Object.entries(v.f).filter(([k,x])=>x[1]==t&&!v.bas.includes(k)).sort((a,b)=>b[1][0]-a[1][0]).map(x=>x[0]);
+ const ul=(b,a,c)=>a.length?`<h3>${b}</h3><ul>${a.map(x=>`<li${c?' class="g"':''}>${x}</li>`).join('')}</ul>`:'';
+ const is=v.isler.map(x=>{const t=x.is.split('#test ')[1];if(dil=='az')return t;const k=Object.keys(S).find(k=>t.startsWith(k));return(dil=='ru'?SR:S)[k]});
+ $('#cavab').innerHTML=ul(m.d,v.bas)+ul(m.g,sira('güclü'),1)+ul(m.o,sira('orta'))+ul(m.i,is)+`<p style="font-size:16px">${m.n}</p>`;
+ $('#sec').innerHTML=Q.map((q,i)=>`<button data-i="${i}" aria-pressed="${i==sec}">${q[1][dil]}</button>`).join('');
+}
+function qoy(d){dil=d;document.documentElement.lang=d;document.title=d=='ru'?'Нейронная карта: что сломает изменение в коде?':d=='az'?'Neyron Xəritə: dəyişiklik nəyi poza bilər?':'Neuron Map: see what a code change can break';document.querySelectorAll('[data-dil]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dil==d));ciz()}
+$('#sec').onclick=e=>{const b=e.target.closest('button');if(!b)return;sec=+b.dataset.i;ciz();$(`#sec [data-i="${sec}"]`).focus()};
+$('.dil').onclick=e=>{const d=e.target.dataset.dil;if(d){qoy(d);try{history.replaceState(null,'','?dil='+d)}catch{}}};
+const s=new URLSearchParams(location.search).get('dil');qoy(['en','ru','az'].find(d=>d==(s||navigator.language.slice(0,2)))||'en');
+</script>
+</body>
+</html>

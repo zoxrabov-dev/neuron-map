@@ -1,0 +1,17 @@
+services:
+  web:
+    build:
+      context: ./web
+      dockerfile: docker/web.Dockerfile
+    ports: ["8080:80"]
+    environment:
+      - API_URL=http://api:3000
+      - "DB_HOST=${DB_HOST:-db}"
+    depends_on: [api]
+  api:
+    image: "demo/api:1.2"
+    command: >
+      node server.js
+      --port 3000
+volumes:
+  data: {}

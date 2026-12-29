@@ -1,0 +1,14 @@
+{
+  "name": "neuron-map",
+  "version": "1.5.2",
+  "private": true,
+  "description": "See what a code change can break before you write it: impact map, hidden links, affected tests. Claude Code skill and CLI.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/zoxrabov-dev/neuron-map.git" },
+  "homepage": "https://zoxrabov-dev.github.io/neuron-map/",
+  "keywords": ["claude-code", "claude-skill", "impact-analysis", "code-graph", "dependency-graph", "test-selection", "refactoring", "static-analysis"],
+  "bin": { "neuron-map": "tor.mjs", "tor": "tor.mjs" },
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node sinaq/hamisi.mjs", "test:math": "node sinaq/riyaziyyat.mjs" }
+}

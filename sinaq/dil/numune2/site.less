@@ -1,0 +1,11 @@
+@import "base.less";
+@brand: #c00;
+.rounded(@r: 4px) { border-radius: @r; }
+.nav {
+  .rounded(6px);
+  color: @brand;
+  > li { float: left; &.active { color: darken(@brand, 10%); } }
+  &-item:hover::after { content: "}"; }
+}
+#main .panel:not(.hidden), a[href^="http"] { background-image: url(img/x.svg); }
+@supports (display: grid) { .grid { display: grid; } }

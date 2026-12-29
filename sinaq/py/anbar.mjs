@@ -1,0 +1,5 @@
+// Anbar nümunəsi: hər hüceyrəni kim çağırır (şəbəkə ilə birlikdə).  node anbar.mjs <qovluq>
+import fs from 'node:fs'; import path from 'node:path'; import { oxuPy } from '../../lib/oxu-py.mjs'; import { qur } from '../../lib/sebeke.mjs';
+const kok = process.argv[2], F = fs.readdirSync(path.join(kok, 'anbar')).filter(f => f.endsWith('.py')).map(f => 'anbar/' + f), O = oxuPy(F.map(f => ({ yol: f, metn: fs.readFileSync(path.join(kok, f), 'utf8') })));
+const s = qur(new Map(O.map((o, i) => [F[i], o]))); for (const k of ['anbar/stock.py#receive', 'anbar/db.py#transaction', 'anbar/invoices.py#issue', 'anbar/rates.py#RateProvider', 'anbar/db.py#ValidationError']) console.log(k, '→', [...(s.G.get(k) ?? [])].filter(([b, e]) => e.n.some(x => /cagirir|oxuyur|varis/.test(x[0]))).map(([b, e]) => b.replace('anbar/', '') + ' ' + e.w.toFixed(2)).join(', '));
+const c = new Map(); for (const [f, o] of O.entries()) for (const r of o.r) if (r[1] === 'c') { c.set('c', (c.get('c') ?? 0) + 1); } console.log('çağırış', c.get('c'), 'dəqiq bağlanan', s.deqiq.filter(d => d[1] === 'c').length);

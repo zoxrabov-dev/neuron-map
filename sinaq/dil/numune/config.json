@@ -1,0 +1,12 @@
+{
+  "name": "shop",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "vite build",
+    "test": "node --test tests/"
+  },
+  "server": { "port": 8080, "host": "localhost", "cors": { "origin": "https://shop.test" } },
+  "api_key": "sk-test-1234567890abcdefXYZ",
+  "blob": "aB3dE5fG7hJ9kL1mN3pQ5rS7tU9v",
+  "users": [ { "email": "a@b.c", "role": "admin" }, { "email": "d@e.f", "role": "guest" } ]
+}

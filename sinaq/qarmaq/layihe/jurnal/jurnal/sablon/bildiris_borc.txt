@@ -1,0 +1,7 @@
+Ödəniş xatırlatması: $sagird
+Hörmətli $valideyn,
+
+$sagird ($sinif) üzrə ödənilməmiş məbləğ: $mebleg.
+Ödənişi məktəbin kassasında edə bilərsiniz.
+
+$mekteb, $telefon

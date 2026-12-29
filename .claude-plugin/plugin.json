@@ -1,0 +1,18 @@
+{
+  "name": "neuron-map",
+  "version": "1.5.2",
+  "description": "See what a code change can break before you write it: impact map, hidden links, affected tests. English, Russian, Azerbaijani.",
+  "author": {
+    "name": "zoxrabov-dev",
+    "url": "https://github.com/zoxrabov-dev"
+  },
+  "homepage": "https://zoxrabov-dev.github.io/neuron-map/",
+  "repository": "https://github.com/zoxrabov-dev/neuron-map",
+  "license": "MIT",
+  "keywords": [
+    "impact-analysis",
+    "code-graph",
+    "refactoring",
+    "testing"
+  ]
+}

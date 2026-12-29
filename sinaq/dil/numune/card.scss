@@ -1,0 +1,20 @@
+// Kart
+@use 'variables' as v;
+@import './mixins';
+
+$radius: 4px;
+$base-gap: $radius * 2;
+
+@mixin shadow($depth, $color: black) {
+  box-shadow: 0 $depth 2px $color;
+}
+
+.card {
+  border-radius: $radius;
+  @include shadow(2px, v.$ink);
+  &__title { font-weight: bold; }
+  &:hover { color: red; }
+  .icon { width: calc(#{$base-gap} + 1px); }
+  &.is-open { @extend .visible; }
+  @media (min-width: 10px) { &--wide { width: 100%; } }
+}

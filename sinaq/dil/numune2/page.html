@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="az">
+<body>
+<nav class="menu"><a href="index.html" class="menu__item active">Baş</a> <a href="#faq">FAQ</a></nav>
+<section id=faq data-tab-index="2">
+  <h2 class='title'>Suallar > cavablar</h2>
+  <select name="city" onchange="App.setCity(this.value)"><option value="baku">Bakı</option></select>
+  <my-player src="media/a.mp4" autoplay></my-player>
+</section>
+<template id="row-tpl"><li class="row"></li></template>
+<script type="application/json" id="boot">{"a": "class"}</script>
+<script type="module">
+import { start } from './js/app.js';
+start(document.querySelector('#faq'), { retries: 2 });
+window.addEventListener('load', () => track('page_view'));
+</script>
+</body>
+</html>

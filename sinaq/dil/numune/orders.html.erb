@@ -1,0 +1,6 @@
+<h1 id="head"><%= @title %></h1>
+<% @orders.each do |order| %>
+  <div class="card"><%= order.customer.name %> <%= number_to_currency(order.total) %></div>
+  <%= link_to 'Bax', order_path(order), class: 'btn' %>
+<% end %>
+<%= render 'orders/footer' %>

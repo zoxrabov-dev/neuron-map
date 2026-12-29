@@ -1,0 +1,26 @@
+# Yoxlama
+name: CI
+on:
+  push:
+    branches: [main, "release/*"]
+env:
+  NODE_ENV: test
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Quraşdır
+        run: npm ci
+      - name: Test
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          npm run lint
+          node scripts/check.mjs --all
+          python3 tools/seed.py
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - run: ./deploy.sh prod

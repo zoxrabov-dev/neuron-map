@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/style/panel.css">
+</head>
+<body>
+  <h1>{{title}}</h1>
+  <section class="card">
+    <b class="big">{{notes.count}}</b>
+    <ul>{{{notes.items}}}</ul>
+  </section>
+  <section class="card">
+    <time>{{next.when}}</time>
+    <p>{{next.text}}</p>
+  </section>
+  <section class="{{spent.class}}">
+    <b class="big">{{spent.sum}}</b>
+  </section>
+</body>
+</html>

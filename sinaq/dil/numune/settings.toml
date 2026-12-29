@@ -1,0 +1,17 @@
+# Parametrlər
+title = "Nümunə"
+
+[server]
+host = "0.0.0.0"
+port = 8080
+secret_key = "cox-gizli-deyer"
+
+[server.tls]
+cert = "certs/server.crt"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+paths = [
+  "src/a.rs",
+  "src/b.rs",
+]

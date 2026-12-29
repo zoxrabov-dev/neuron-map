@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neyron Xəritə — proqramın öz əlaqə beyni</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --kagiz: #ffffff; --lovhe: #f3f6f9; --murekkeb: #10131a; --solgun: #55606e; --xett: #d3dae2;
+  --goy: #0b4f8a; --siqnal: #c1121f; --siqnal-fon: #fdeeef; --goy-fon: #eaf2f9;
+  --serif: "New York", ui-serif, "Noto Serif", Cambria, Georgia, serif;
+  --metn: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --kod: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --kagiz: #0f1217; --lovhe: #171c23; --murekkeb: #e8ecf1; --solgun: #a3aebc; --xett: #2c3541;
+    --goy: #84bbef; --siqnal: #ff6469; --siqnal-fon: #34191d; --goy-fon: #15232f;
+  }
+}
+:root[data-theme="dark"] {
+  --kagiz: #0f1217; --lovhe: #171c23; --murekkeb: #e8ecf1; --solgun: #a3aebc; --xett: #2c3541;
+  --goy: #84bbef; --siqnal: #ff6469; --siqnal-fon: #34191d; --goy-fon: #15232f;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--kagiz); color: var(--murekkeb); font: 17px/1.6 var(--metn); }
+main, header.bas, footer { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.18; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 11vw, 4.6rem); letter-spacing: -0.025em; }
+h2 { font-size: clamp(1.65rem, 6vw, 2.3rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0; max-width: 64ch; }
+p + p { margin-top: 0.9em; }
+a { color: var(--goy); text-underline-offset: 3px; }
+code { font: 0.9em var(--kod); overflow-wrap: anywhere; }
+b, strong { font-weight: 650; }
+section { padding: 64px 0 0; }
+section > h2 + p { margin-top: 14px; }
+.solgun { color: var(--solgun); }
+:focus-visible { outline: 2px solid var(--goy); outline-offset: 3px; }
+
+/* başlıq */
+header.bas { padding-top: 40px; }
+.giris { font-size: 1.16rem; margin-top: 16px; }
+.uc { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--murekkeb); }
+.uc li { padding: 14px 0; border-bottom: 1px solid var(--xett); display: grid; grid-template-columns: 7.2rem 1fr; gap: 14px; align-items: baseline; }
+.uc b { font: 600 1.75rem/1 var(--serif); font-variant-numeric: lining-nums; white-space: nowrap; }
+.qeyd { font-size: 0.94rem; color: var(--solgun); margin-top: 14px; }
+
+/* böyük çertyoj və yeddi qat */
+.lovhe { margin: 0; }
+.cizgi { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; overflow: visible; }
+.cizgi text { font-family: var(--serif); font-size: 18px; fill: var(--murekkeb); }
+.cizgi .alt { font-family: var(--metn); font-size: 13px; fill: var(--solgun); }
+.cizgi .no { font-size: 13px; fill: var(--solgun); font-family: var(--metn); }
+.cizgi .oxc { stroke: var(--xett); stroke-width: 1; }
+.bud path { fill: none; stroke: var(--murekkeb); stroke-linecap: round; stroke-linejoin: round; }
+.govde { fill: var(--murekkeb); } .nuve { fill: var(--kagiz); } .nuvecik { fill: var(--siqnal); }
+.h { fill: var(--kagiz); stroke: var(--murekkeb); stroke-width: 1.1; } .yh { fill: var(--siqnal); stroke: var(--kagiz); stroke-width: 1; }
+.qov { fill: var(--kagiz); stroke: var(--murekkeb); stroke-width: 1.1; stroke-linejoin: round; } .yanan { fill: var(--siqnal); stroke: var(--kagiz); stroke-width: 1; }
+.giz { fill: none; stroke: var(--goy); stroke-width: 1.3; stroke-dasharray: 3 3; } .gn { fill: var(--goy); }
+.hal, .qapi { fill: none; stroke: var(--goy); stroke-width: 1.5; stroke-linecap: round; }
+.siq { fill: none; stroke: var(--siqnal); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.serh { font-size: 0.94rem; color: var(--solgun); margin: 12px auto 0; max-width: 46ch; }
+.qatlar { list-style: none; margin: 34px 0 0; padding: 0; }
+.qatlar > li { border-top: 1px solid var(--xett); padding: 20px 0 22px; }
+.qatlar h3 { display: flex; gap: 10px; align-items: baseline; font-size: 1.35rem; }
+.qatlar h3 span { font: 500 0.95rem var(--metn); color: var(--solgun); }
+.qatlar dl, .uclu dl { margin: 10px 0 0; display: grid; gap: 8px; }
+.qatlar dt { font-size: 0.88rem; color: var(--solgun); }
+.qatlar dd { margin: 0; }
+
+/* canlı nümunə */
+.canli { margin-top: 26px; display: grid; gap: 22px; }
+.sec { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; min-width: 0; }
+.sec legend { padding: 0; margin-bottom: 8px; font-weight: 650; }
+.sec label { display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 12px; border: 1px solid var(--xett); border-radius: 6px; cursor: pointer; line-height: 1.35; }
+.sec input { appearance: none; width: 14px; height: 14px; border: 1.5px solid var(--solgun); border-radius: 50%; flex: none; margin: 0; }
+.sec label:has(input:checked) { border-color: var(--siqnal); background: var(--siqnal-fon); }
+.sec input:checked { border-color: var(--siqnal); background: radial-gradient(var(--siqnal) 0 45%, transparent 50%); }
+.sec label:has(input:focus-visible) { outline: 2px solid var(--goy); outline-offset: 2px; }
+.sebeke { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.sebeke .xt { stroke: var(--xett); stroke-width: 1.2; fill: none; } .sebeke .xt.g { stroke: var(--goy); stroke-dasharray: 3 4; opacity: 0.75; }
+.sebeke .xt.yan { stroke: var(--siqnal); stroke-width: 2.4; stroke-dasharray: none; opacity: 1; }
+.sebeke circle { fill: var(--kagiz); stroke: var(--murekkeb); stroke-width: 1.5; transition: fill 0.25s, stroke 0.25s; }
+.sebeke text { font: 14px var(--metn); fill: var(--murekkeb); paint-order: stroke; stroke: var(--kagiz); stroke-width: 4px; stroke-linejoin: round; }
+.sebeke .y3 circle { fill: var(--siqnal); stroke: var(--siqnal); } .sebeke .y2 circle { fill: color-mix(in srgb, var(--siqnal) 45%, var(--kagiz)); stroke: var(--siqnal); } .sebeke .y1 circle { fill: var(--siqnal-fon); stroke: var(--siqnal); }
+.sebeke .bas circle { fill: var(--murekkeb); stroke: var(--siqnal); stroke-width: 3.5; } .sebeke .bas text { font-weight: 700; }
+.acar { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.9rem; color: var(--solgun); margin: 8px 0 0; padding: 0; list-style: none; justify-content: center; }
+.acar i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--siqnal); margin-right: 6px; vertical-align: -1px; }
+.acar .a0 { background: var(--murekkeb); } .acar .a3 { background: var(--siqnal); } .acar .a2 { background: color-mix(in srgb, var(--siqnal) 45%, var(--kagiz)); } .acar .a1 { background: var(--siqnal-fon); }
+.cavab h3 { margin-top: 0; } .cavab h3 + * { margin-top: 8px; } .cavab h3:not(:first-child) { margin-top: 22px; }
+.cavab ul { margin: 8px 0 0; padding: 0; list-style: none; } .cavab > div + div { margin-top: 26px; }
+.cavab li { padding: 9px 0; border-top: 1px solid var(--xett); }
+.cavab li b { display: inline-block; margin-right: 6px; } .cavab li small { font-size: 0.86rem; color: var(--solgun); display: block; }
+.sinan { background: var(--siqnal-fon); border-radius: 6px; padding: 12px 14px; }
+
+/* addımlar, qapılar */
+.addim { margin: 24px 0 0; padding: 0; list-style: none; counter-reset: a; border-left: 2px solid var(--goy); }
+.addim li { padding: 0 0 20px 22px; position: relative; } .addim li:last-child { padding-bottom: 0; }
+.addim li::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--kagiz); border: 2px solid var(--goy); }
+.addim b { display: block; }
+.agac { margin: 28px 0 0; background: var(--lovhe); border-radius: 8px; padding: 18px 18px 10px; }
+.agac ul { list-style: none; margin: 10px 0 0; padding: 0; } .agac li { padding: 8px 0; border-top: 1px solid var(--xett); display: grid; gap: 2px; } .agac li code { font-weight: 600; color: var(--goy); } .emrler { padding-top: 6px; } .emrler ul { margin-top: 0; } .emrler li:first-child { border-top: 0; }
+.qapilar { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.qapilar li { border-top: 4px solid var(--goy); background: var(--lovhe); padding: 16px 18px 18px; border-radius: 0 0 8px 8px; } .qapilar li:last-child { border-color: var(--siqnal); }
+.qapilar p { margin-top: 8px; } .qapilar .ne { font-size: 0.92rem; color: var(--solgun); }
+.siyahi { margin: 20px 0 0; padding: 0; list-style: none; } .siyahi li { padding: 13px 0; border-top: 1px solid var(--xett); max-width: 76ch; } .siyahi b { display: block; }
+.qayda { margin: 20px 0 0; padding-left: 1.5em; } .qayda li { padding: 7px 0 7px 6px; max-width: 70ch; } .qayda li::marker { font-family: var(--serif); font-weight: 600; color: var(--goy); }
+
+/* dəqiqlik */
+.olcu { margin: 26px 0 0; display: grid; gap: 30px; }
+.olcu figcaption { font-weight: 650; margin-bottom: 10px; } .olcu figure { margin: 0; }
+.cub { display: grid; grid-template-columns: 6.3rem 1fr; align-items: center; gap: 10px; font-size: 0.95rem; } .cub + .cub { margin-top: 6px; }
+.cub .yol { position: relative; height: 22px; margin-right: 58px; background: linear-gradient(var(--xett), var(--xett)) 90% 0 / 1px 100% no-repeat; }
+.cub .yol i { position: absolute; inset: 2px auto 2px 0; background: var(--goy); opacity: 0.42; border-radius: 0 4px 4px 0; } .cub.son .yol i { opacity: 1; } .cub.iri { margin-top: 12px; } .cub.iri .yol i { opacity: 1; background: repeating-linear-gradient(135deg, var(--goy) 0 3px, transparent 3px 6px); }
+.cub .yol span { position: absolute; left: calc(var(--e) + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; } .cub.son .yol span { font-weight: 700; }
+.hedef { font-size: 0.88rem; color: var(--solgun); margin-top: 8px; }
+.surus { overflow-x: auto; margin-top: 12px; } table { border-collapse: collapse; width: 100%; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 9px 10px 9px 0; border-top: 1px solid var(--xett); vertical-align: top; } thead th { font-weight: 500; color: var(--solgun); font-size: 0.88rem; border-top: 0; } td { white-space: nowrap; }
+pre { font: 0.9rem/1.55 var(--kod); background: var(--lovhe); border-radius: 8px; padding: 16px 18px; margin: 18px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+details { border-top: 1px solid var(--xett); padding: 4px 0; } details + details { margin-top: 0; } details:last-of-type { border-bottom: 1px solid var(--xett); } summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-weight: 650; } details > :not(summary) { margin-bottom: 16px; }
+.menbe { font-size: 0.94rem; padding-left: 1.2em; } .menbe li { padding: 4px 0; overflow-wrap: anywhere; }
+footer { padding-top: 60px; padding-bottom: 60px; color: var(--solgun); font-size: 0.94rem; }
+
+@media (min-width: 860px) {
+  body { font-size: 18px; } section { padding-top: 96px; } header.bas { padding-top: 72px; }
+  .uc { grid-template-columns: repeat(3, 1fr); column-gap: 34px; } .uc li { grid-template-columns: 1fr; gap: 8px; align-content: start; border-bottom: 0; padding-top: 18px; } .uc b { font-size: 2.5rem; }
+  .ikili { display: grid; grid-template-columns: 420px 1fr; gap: 64px; align-items: start; } .ikili .lovhe { position: sticky; top: 24px; } .cizgi { max-height: calc(100vh - 110px); } .qatlar { margin-top: 0; }
+  .qatlar dl { grid-template-columns: 7.5rem 1fr; gap: 6px 16px; } .qatlar dt { padding-top: 3px; }
+  .canli { grid-template-columns: 300px 1fr; column-gap: 48px; } .canli .cavab { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; } .cavab h3:not(:first-child), .cavab > div + div { margin-top: 0; }
+  .qapilar { grid-template-columns: repeat(3, 1fr); gap: 20px; } .agac li { grid-template-columns: 17rem 1fr; gap: 16px; } .emrler li { grid-template-columns: 24rem 1fr; } .olcu { grid-template-columns: repeat(3, 1fr); gap: 44px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cizgi.isle .siq { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--qalx, 1)); transition: stroke-dashoffset 0.9s cubic-bezier(0.3, 0, 0.2, 1); }
+  .cizgi .qt { transition: opacity 0.3s; }
+}
+.cizgi.isle .qt { opacity: 0.45; } .cizgi.isle .qt.bu { opacity: 1; }
+@media print { section { padding-top: 32px; break-inside: avoid-page; } .ikili .lovhe { position: static; } }
+</style>
+</head>
+<body>
+<header class="bas">
+  <h1>Neyron Xəritə</h1>
+  <p class="giris">Proqramın öz əlaqə beyni. Kod yazılmazdan əvvəl ondan soruşulur: «bu dəyişsə, nə pozula bilər?» O, papkaları özü gəzib qurduğu şəbəkədən cavab verir.</p>
+  <ul class="uc" aria-label="Kor imtahanın nəticəsi">
+    <li><b>100 %</b><span>pozuntunu tutan sınaqlardan torun siyahısında olanlar (113 / 113); siyahıya bütün sınaqların 44 %-i düşmüşdü</span></li>
+    <li><b>88 %</b><span>pozulan yerlərdən torun siyahısında olanlar (74 / 84); hər dəyişikliyə orta hesabla 88 yerlik siyahı çıxırdı, yəni layihənin təxminən beşdə biri</span></li>
+    <li><b>1</b><span>səhv xəbər: 21 zərərsiz dəyişiklikdən birində «qırıldı» dedi</span></li>
+  </ul>
+  <p class="qeyd">Kor imtahan: 3 kiçik layihə, 78 dəyişiklik. Layihələri toru görməyən AI köməkçiləri imtahan üçün yazıb və gizli bağları qəsdən qoyub, əsl layihədə rəqəmlər başqa ola bilər. Tor hər dəyişikliyə əvvəlcədən cavab verib, düzünü bilmədən. Siyahı zərərsiz dəyişiklikdə də çıxır: o, «bura baxın» deməkdir, «qırıldı» demək deyil. 1000-dən çox faylı olan layihədə yeri tapmaq xeyli zəifdir, rəqəmi «Nə qədər dəqiqdir» bölməsindədir.</p>
+</header>
+
+<main>
+<section id="qisa">
+  <h2>Qısa cavab</h2>
+  <ul class="siyahi">
+    <li><b>Bu nədir?</b>Ayrıca kiçik proqramdır (paketin adı <code>neuron-map</code>, aşağıda qısaca «tor»): bir qovluqdur, kodu da onun içindədir. Heç bir layihəyə bağlı deyil. Hansına qoşsanız, onun öz fayllarını oxuyub öyrənir və kodunu dəyişmir.</li>
+    <li><b>Sizə nə verir?</b>AI kod yazmazdan əvvəl ondan soruşur: «bunu dəyişsəm, nə pozula bilər?» Yazandan sonra tor qırılan bağların bir hissəsini dərhal deyir. Sonda yalnız lazım olan sınaqları işlədir ki, vaxt boşa getməsin.</li>
+    <li><b>Harada işə yarayır?</b>Öz sınaqları olan kiçik layihədə: sayt, bot, hesabat proqramı. Yoxladıqlarım 50–60 fayl idi; orta ölçülü layihədə hələ ölçülməyib.</li>
+    <li><b>Harada zəifdir?</b>Böyük layihədə (1000-dən çox fayl): birlikdə dəyişməli olan yerlərin təxminən yarısını 100 yerlik siyahıda göstərib. AI modelinin cavabını və internetdən gələn səhvi isə heç görmür.</li>
+  </ul>
+</section>
+
+<section id="niye">
+  <h2>Nə üçündür</h2>
+  <p>Bu səhifədə «yer» kodun bir hissəsidir, məsələn cəmi hesablayan hissə. «Sınaq» isə proqramın öz yoxlamasıdır: bir işi özü edib nəticəsinə baxır. Sınaq uğursuz olubsa, deməli, pozuntu tapıb.</p>
+  <p>Proqramda bir yer dəyişəndə çox vaxt tamam başqa yer sınır. Çünki onları bağlayan şey koddan birbaşa görünmür: eyni hadisənin adı (məsələn, «siyahı dəyişdi»), eyni ayar, eyni cədvəl, birinin yazıb o birinin oxuduğu fayl.</p>
+  <p>Adi axtarış yalnız sizin yazdığınız sözü tapır, nəyi axtarmağı isə özünüz bilməlisiniz. Tor bağları özü göstərir və iş başlamazdan əvvəl deyir: bura dəyişsə, ora da baxılmalıdır.</p>
+</section>
+
+<section id="qatlar">
+  <h2>Kökdən beyinə yeddi qat</h2>
+  <p>Hər qat özündən aşağıdakının üstündə qurulur. Köklər papkalardır, ən üstdə qərar verən beyin durur.</p>
+  <div class="ikili" style="margin-top:28px">
+    <figure class="lovhe">
+      <svg class="cizgi" viewBox="0 0 360 620" role="img" aria-label="Neyron çertyoju: aşağıda papkalar kök kimi yayılır, yuxarıda bir beyin hüceyrəsində birləşir. Qırmızı xətt bir papkadan beyinə qalxan siqnaldır.">
+        <g class="bud"><path stroke-width="0.6" d="M188.5 592L172.6 595.3M208.2 525C205.5 525.2 195.7 523.4 192 526.1C188.3 528.9 187.6 538.1 186 541.3C184.3 544.5 182.7 544.7 182.1 545.3M209.5 514.6C211.4 515.3 218.6 517.4 220.6 519C222.7 520.6 221.6 523.5 221.8 524.4M210.1 509L194.5 508.6M234.8 497.2C235.1 499.9 236.5 507.6 237 513C237.5 518.4 237.7 524.1 237.7 529.6C237.6 535.1 236.7 540.5 236.8 546C236.9 551.5 237.7 557.1 238.3 562.7C238.9 568.2 240.7 574.2 240.2 579.3C239.8 584.5 236.3 591.2 235.5 593.6M213.2 470.5L197.3 469.5M214.2 437.9C216.2 439 223.5 440.7 226.3 444.5C229.1 448.2 230.2 457.8 231 460.5M164.3 578.9L157.8 593.5M162.8 573.7L173.1 570.4M177.7 482.1L186.7 488.4M213.7 393.9L222.9 398.5M213.7 393.9L202.4 394.4M215.1 372.3L201.6 377.6M262.8 569.5C262.6 572.2 260.9 581.3 261.5 585.6C262.1 590 265.6 593.9 266.4 595.5M148.3 505.5C148.4 508.3 149.3 516.6 149.2 522.1C149.1 527.6 148.1 532.9 147.7 538.5C147.2 544.1 147.3 550.1 146.4 555.6C145.4 561.2 143.1 566.5 142.1 571.9C141 577.2 140.5 584.3 140.2 587.9C139.8 591.4 139.9 592.3 139.9 593.2M148.8 499.7L158.9 503.1M175.2 405.8L183.7 410.9M220.8 312.7C223 313.9 231.7 317.7 234 319.8C236.4 321.9 234.9 324.2 235.1 325.1M222 307.1C219.5 307.7 211 308 206.9 311.1C202.9 314.3 200.9 321.1 198 325.8C195.1 330.5 191.8 335.7 189.5 339.5C187.3 343.4 185.5 347.3 184.6 348.8M275.6 475.3C275.5 477.9 275.2 485.9 275.2 491.3C275.3 496.7 275.2 502.4 275.7 507.9C276.3 513.4 277.3 518.9 278.4 524.3C279.4 529.7 280.6 534.9 281.9 540.2C283.1 545.6 284.4 551.1 285.7 556.5C287 562 288.4 567.7 289.6 573.1C290.8 578.5 291.1 585.2 292.9 589C294.7 592.7 299 594.5 300.2 595.6M271.6 426.2L282.5 427.6M270.7 415.6L261.1 419.9M265.3 394.8L275.7 390.8M252.8 334.5L262.5 330.5M226 269.4L213.2 276.4M235.6 232.2L246 235.1M330.5 585.2C329.8 587.3 327.8 595.2 326.1 597.4C324.4 599.7 321.3 598.5 320.4 598.7M330.5 585.2C332.5 586.2 340.1 589 342.5 590.7C344.9 592.4 344.5 594.6 344.8 595.4M321 530.9C323.5 531.8 332.6 532.5 336.1 535.9C339.7 539.2 341.3 548.7 342.3 551.2M316.2 503.7C318.4 504.4 325.8 506.6 329.6 508.2C333.5 509.7 337.7 512.1 339.3 512.9M314.8 498.5C312.9 500.4 305.6 505.5 303.3 510.2C301 514.9 301.1 521.2 301 526.6C300.9 532 302.5 537.3 302.8 542.7C303.2 548.1 302.6 555.5 303.1 558.9C303.5 562.3 305.3 562.5 305.7 563.3M311.7 477.3L326.3 481.3M308.4 455.6L325.3 454.5M307.9 450.4C305.9 452.1 298.8 456.1 296.3 460.2C293.7 464.3 293.9 469.8 292.8 475C291.6 480.2 290.1 488.5 289.5 491.2M306.5 434L295.9 436.4M306.7 428.2C309 429.3 317.1 431.3 320.9 434.8C324.6 438.2 327.9 446.5 329.3 448.8M302.3 406.5L317.1 406.1M290.9 369.7C293.5 370 302.5 369.3 306.5 371.5C310.5 373.8 313.6 381.3 315 383.3M288.6 359.4L278.9 364.2M284.5 343.1L301.9 340.9M280.1 310.8L291.1 305.9M270.9 267.9L261 271.9M241.7 188.4C239.2 189.1 230.1 189.4 226.7 192.7C223.3 196 223.3 203 221.4 208.2C219.5 213.5 217.3 218.8 215.4 224C213.5 229.2 211.5 234.2 210 239.3C208.5 244.4 207.7 249.4 206.4 254.6C205.1 259.8 203.9 265.1 202.4 270.3C200.9 275.5 198.7 280.6 197.5 286C196.2 291.3 196.7 297.3 195.1 302.3C193.5 307.3 189.9 311 187.9 315.9C185.8 320.8 183.5 328.9 182.6 331.5M242 177.2C244.1 178.4 251.6 181.6 254.3 184.5C257 187.5 257.6 193.2 258.2 194.9M241.8 160.8L232.9 166.2"/><path stroke-width="0.8" d="M198.3 578.6L195.3 583.3M195.3 583.3L188.5 592M203.8 563.2C205.9 564.8 213.5 568.6 216.1 572.8C218.7 576.9 218.8 585.5 219.4 588M212.6 475.9C215.2 477 224.3 478.7 228 482.2C231.7 485.8 233.6 494.7 234.8 497.2M165.2 541.9C164.7 544.6 162.9 552.5 162.5 557.8C162.1 563 162.8 571.1 162.8 573.7M162.8 573.7L164.3 578.9M251 477.3C251.8 480 254.1 488.2 255.5 493.5C256.8 498.9 258 504.2 259.3 509.5C260.7 514.8 262.8 520 263.5 525.4C264.1 530.8 263.4 536.4 263.5 541.8C263.6 547.3 263.9 554.4 264 558.1C264 561.7 263.9 562.8 263.9 563.7M263.9 563.7L262.8 569.5M152.4 478.6C152 481.3 150.2 491 149.6 494.6C149 498.1 149 498.8 148.8 499.7M148.8 499.7L148.3 505.5M274.5 453.4L274.6 470.1M274.6 470.1L275.6 475.3M323 542.1C323.5 544.8 325 553 325.9 558.5C326.8 563.9 327.8 571.1 328.4 574.7C329 578.2 329.4 579.1 329.6 579.9M329.6 579.9L330.5 585.2"/><path stroke-width="1.3" d="M203.8 563.2L198.3 578.6M177.1 487.9L172.8 503.7M172.8 503.7L170.9 520.1M170.9 520.1C170.1 522.9 167.2 532.9 166.3 536.5C165.3 540.1 165.3 541 165.2 541.9M244.1 434.4C244.3 437.2 244.9 447.3 245.3 450.9C245.7 454.6 246.3 455.3 246.5 456.2M246.5 456.2L246.4 461.4M246.4 461.4L251 477.3M164.8 436.5L160.1 452.4M160.1 452.4L157.3 463.3M157.3 463.3L152.4 478.6M270.7 415.6L271.6 426.2M271.6 426.2C271.9 429 272.6 439.1 273.1 442.7C273.5 446.4 274 447.1 274.2 448M274.2 448L274.5 453.4M314.8 498.5L316.2 503.7M316.2 503.7C316.7 506.4 318.6 515.5 319.4 520.1C320.2 524.6 320.7 529.1 321 530.9M321 530.9L323 542.1"/><path stroke-width="1.7" d="M210.1 509L209.5 514.6M209.5 514.6L208.2 525M208.2 525L206.3 535.7M206.3 535.7C206.1 538.5 205.8 548 205.4 552.6C205 557.2 204.1 561.4 203.8 563.2M213.4 405.5C211.1 406.5 202.9 408.1 199.7 411.7C196.4 415.3 195.7 422 193.7 427.1C191.8 432.2 190.5 437.4 188.1 442.1C185.7 446.7 181.1 450.3 179.5 455.1C177.8 460 178.4 466.7 178.2 471.2C177.9 475.7 177.8 480.3 177.7 482.1M177.7 482.1L177.1 487.9M218.3 340C220.5 341.5 228 345.2 231.6 349.1C235.2 352.9 238.1 357.8 239.9 362.9C241.7 367.9 241.7 374 242.4 379.4C243.2 384.8 243.6 390 244.4 395.5C245.1 400.9 246.8 406.5 246.9 412C247 417.5 245.4 425.8 245 428.6M245 428.6L244.1 434.4M220.6 317.9C218.3 319.1 210.3 321.1 206.8 324.8C203.3 328.6 202.2 335.3 199.7 340.2C197.1 345.1 193.8 349.3 191.4 354.1C189 358.9 186.5 365.6 185.2 369C183.9 372.4 183.8 373.7 183.5 374.6M183.5 374.6L180 390M180 390L175.2 405.8M175.2 405.8C174.4 408.4 171.6 417.9 170.4 421.4C169.2 424.8 168.4 425.5 168 426.3M168 426.3L164.8 436.5M252.8 334.5L254 340M254 340L256.1 351.4M256.1 351.4C256.5 354.1 257.4 362 258.2 367.6C259.1 373.1 259.9 379.9 261.1 384.4C262.3 389 264.6 393.1 265.3 394.8M265.3 394.8L268.1 399.8M268.1 399.8L270.7 415.6M306.5 434L307.9 450.4M307.9 450.4L308.4 455.6M308.4 455.6C308.8 458.3 310.3 468.3 310.8 471.9C311.4 475.6 311.6 476.4 311.7 477.3M311.7 477.3L313.1 482.4M313.1 482.4L314.8 498.5"/><path stroke-width="2.1" d="M215.1 448.8C215 451.5 214.4 461.7 214.1 465.3C213.8 468.9 213.4 469.7 213.2 470.5M213.2 470.5L212.6 475.9M212.6 475.9L210.9 492.3M210.9 492.3L211.4 497.9M211.4 497.9L210.1 509M226 269.4C228.2 270.6 235.7 273.1 239.2 276.7C242.6 280.4 245.1 288 246.7 291.3C248.2 294.5 248.1 295.4 248.3 296.3M248.3 296.3C248.6 299 249.7 309.2 250.2 312.8C250.7 316.5 251 317.3 251.1 318.2M251.1 318.2L252.8 334.5M284.5 343.1L288.6 359.4M288.6 359.4L290.9 369.7M290.9 369.7C291.7 372.3 294.2 381 295.5 385.4C296.8 389.8 298.2 394.2 298.8 396M298.8 396L302.3 406.5M302.3 406.5C303.1 409.2 306.8 419.1 307.6 422.7C308.3 426.4 306.8 427.3 306.7 428.2M306.7 428.2L306.5 434"/><path stroke-width="2.5" d="M213.4 405.5C213.3 408.3 212.5 416.8 212.7 422.2C212.8 427.6 213.9 435.3 214.2 437.9M214.2 437.9L215.1 448.8M241.5 193.7C243.6 195.3 251.6 200 254.3 203.5C257 207 257 212.8 257.6 214.7M257.6 214.7C258.2 217.4 260 225.5 261.2 230.8C262.4 236.2 263.8 242.4 264.9 246.8C266.1 251.2 267.6 255.6 268.2 257.4M268.2 257.4L270.9 267.9M270.9 267.9C271.5 270.6 273.4 280.3 274.2 283.9C275.1 287.4 275.5 288.5 275.8 289.4M275.8 289.4L278.9 305.7M278.9 305.7L280.1 310.8M280.1 310.8C280.5 313.5 281.7 321.3 282.4 326.7C283.1 332.1 284.2 340.4 284.5 343.1"/><path stroke-width="2.9" d="M218.3 340L218.6 345.7M218.6 345.7C218.4 348.4 217.8 357.6 217.2 362.1C216.6 366.5 215.4 370.6 215.1 372.3M215.1 372.3C214.9 375 214.4 385 214.2 388.6C214 392.2 213.8 393 213.7 393.9M213.7 393.9L213.4 405.5"/><path stroke-width="3.3" d="M220.6 317.9L220.4 323.6M220.4 323.6L218.3 340"/><path stroke-width="3.8" d="M226 269.4C225.6 272.1 224.5 280.4 224 285.8C223.5 291.2 223.3 298.1 222.9 301.6C222.6 305.2 222.2 306.2 222 307.1M222 307.1L220.8 312.7M220.8 312.7L220.6 317.9"/><path stroke-width="4.2" d="M241.5 193.7C241.2 196.4 240.6 204.7 239.8 210.2C239 215.7 237.3 224.1 236.8 226.9M236.8 226.9L235.6 232.2M235.6 232.2C234.7 234.7 231.6 242.9 230.2 247.4C228.8 251.8 227.7 256.8 227.3 258.7M227.3 258.7L226 269.4"/><path stroke-width="5" d="M240 84C240 86.8 240.4 95.4 240.3 101C240.2 106.5 239.4 112 239.5 117.5C239.7 123 240.9 131.3 241.2 134M241.2 134C241.3 136.7 241.8 145.8 241.9 150.3C242 154.7 241.8 159 241.8 160.8M241.8 160.8L242 177.2M242 177.2L241.7 188.4M241.7 188.4L241.5 193.7"/><path stroke-width="1.3" d="M229.66666666666666 76C219.3 58 196.6 48 178 32"/><path stroke-width="0.7" d="M201.6 50.5q5.8 -7 4.8 -14.1"/><path stroke-width="1.7" d="M234.33333333333334 76C228.7 58 216.2 30 206 14"/><path stroke-width="0.9" d="M218.9 40q6.3 -9.9 7.6 -19.8"/><path stroke-width="2" d="M239 76C238 58 235.8 22 234 6"/><path stroke-width="1.1" d="M236.3 35.4q6.9 -11.2 10.4 -22.4"/><path stroke-width="1.7" d="M244.16666666666666 76C248.3 58 257.5 28 265 12"/><path stroke-width="0.9" d="M255.5 38.9q7.5 -10.2 13.5 -20.5"/><path stroke-width="1.3" d="M249.66666666666666 76C259.3 58 280.6 46 298 30"/><path stroke-width="0.7" d="M276 49.3q8.2 -7.4 16.8 -14.7"/><path stroke-width="0.9" d="M227 76C214 58 185.4 76 162 60"/><path stroke-width="0.5" d="M191.6 66.7q5.4 -2.6 3.2 -5.1"/><path stroke-width="0.9" d="M252.66666666666666 76C265.3 58 293.2 74 316 58"/><path stroke-width="0.5" d="M287.1 65.6q8.5 -2.9 18.6 -5.8"/></g><path class="hal" d="M216.5 254a24 7 0 0 0 48 0" opacity="1"/><path class="hal arxa" d="M216.5 254a24 7 0 0 1 48 0" opacity="0.5"/><path class="hal" d="M207.5 254a33 10.5 0 0 0 66 0" opacity="0.75"/><path class="hal arxa" d="M207.5 254a33 10.5 0 0 1 66 0" opacity="0.38"/><path class="hal" d="M198.5 254a42 14 0 0 0 84 0" opacity="0.5"/><path class="hal arxa" d="M198.5 254a42 14 0 0 1 84 0" opacity="0.26"/><path class="qapi" d="M215.4 162v14M267.4 162v14M215.4 166h15M267.4 166h-15M215.4 172h15M267.4 172h-15"/><path class="giz" d="M268.1 399.8Q240.8 386.6 213.4 405.5"/><circle class="gn" cx="268.1" cy="399.8" r="2"/><circle class="gn" cx="213.4" cy="405.5" r="2"/><path class="giz" d="M298.8 396Q285.2 395.1 271.6 426.2"/><circle class="gn" cx="298.8" cy="396" r="2"/><circle class="gn" cx="271.6" cy="426.2" r="2"/><path class="giz" d="M214.2 437.9Q197.1 398 180 390"/><circle class="gn" cx="214.2" cy="437.9" r="2"/><circle class="gn" cx="180" cy="390" r="2"/><path class="giz" d="M244.1 434.4Q204.5 419.5 164.8 436.5"/><circle class="gn" cx="244.1" cy="434.4" r="2"/><circle class="gn" cx="164.8" cy="436.5" r="2"/><circle class="h" cx="213.2" cy="470.5" r="3.4"/><circle class="h" cx="274.6" cy="470.1" r="3"/><circle class="h" cx="157.3" cy="463.3" r="3"/><circle class="yh" cx="311.7" cy="477.3" r="3.2"/><circle class="h" cx="210.9" cy="492.3" r="3.3"/><circle class="h" cx="251" cy="477.3" r="3"/><circle class="h" cx="177.7" cy="482.1" r="3.2"/><circle class="h" cx="152.4" cy="478.6" r="3"/><circle class="h" cx="210.1" cy="509" r="3.3"/><circle class="yh" cx="314.8" cy="498.5" r="3.1"/><circle class="h" cx="234.8" cy="497.2" r="2.9"/><circle class="h" cx="172.8" cy="503.7" r="3.1"/><circle class="h" cx="208.2" cy="525" r="3.2"/><circle class="h" cx="148.8" cy="499.7" r="3"/><circle class="h" cx="170.9" cy="520.1" r="3"/><circle class="yh" cx="321" cy="530.9" r="3"/><path class="qov" d="M131.1 591v-3.5h5l1.6 1.8h7.4v9.2h-14z"/><path class="qov" d="M154.6 600v-3.5h5l1.6 1.8h7.4v9.2h-14z"/><path class="qov" d="M179.3 591v-3.5h5l1.6 1.8h7.4v9.2h-14z"/><path class="qov" d="M206.9 600v-3.5h5l1.6 1.8h7.4v9.2h-14z"/><path class="qov" d="M233.7 591v-3.5h5l1.6 1.8h7.4v9.2h-14z"/><path class="qov" d="M261.5 600v-3.5h5l1.6 1.8h7.4v9.2h-14z"/><path class="qov" d="M282 591v-3.5h5l1.6 1.8h7.4v9.2h-14z"/><path class="yanan" d="M310.9 600v-3.5h5l1.6 1.8h7.4v9.2h-14z"/><path class="qov" d="M338.6 591v-3.5h5l1.6 1.8h7.4v9.2h-14z"/><path class="siq" pathLength="1" d="M317.9 599C320.3 597.6 330.7 595.7 332.2 590.8C333.6 585.8 328.1 576.4 326.7 569.2C325.3 562 325 554.7 323.9 547.5C322.7 540.2 321.2 532.9 319.9 525.6C318.6 518.3 317.3 510.9 316.2 503.7C315 496.5 314.3 489.5 313.1 482.4C311.9 475.4 310.1 468.4 309 461.3C307.9 454.2 307 447.2 306.6 439.9C306.1 432.5 307.7 424.4 306.4 417.1C305.1 409.8 300.9 403.1 298.8 396C296.6 388.9 295.2 381.6 293.3 374.7C291.3 367.7 289 361.3 287.3 354.2C285.6 347.1 284.1 339.2 282.9 332C281.7 324.8 281.3 317.9 280.1 310.8C279 303.7 277.3 296.5 275.8 289.4C274.2 282.2 272.7 275 270.9 267.9C269.1 260.8 266.8 253.8 264.9 246.8C263.1 239.8 261.7 232.9 259.9 225.7C258.1 218.5 257.3 209.7 254.3 203.5C251.3 197.3 243.8 194.6 241.7 188.4C239.6 182.3 241.9 173.8 241.9 166.6C241.8 159.3 241.7 152.3 241.5 145.1C241.3 137.9 240.8 130.6 240.6 123.2C240.4 115.9 240.4 107.5 240.3 101C240.2 94.4 240 86.8 240 84"/><path class="govde" d="M221 81C220 65 232 59 241 60C253 60 261 70 259 83C257 97 247 101 243 118L237 118C233 100 222 96 221 81Z"/><circle class="nuve" cx="240" cy="79" r="7.5"/><circle class="nuvecik" cx="240" cy="79" r="2.6"/>
+        <g class="qt bu" data-q="1"><path class="oxc" d="M0 602H132"/><text x="0" y="582">Quruluş</text><text class="alt" x="0" y="597">1. papkalar, fayllar</text></g><g class="qt" data-q="2"><path class="oxc" d="M0 508H138"/><text x="0" y="488">Hüceyrələr</text><text class="alt" x="0" y="503">2. kodun hissələri</text></g><g class="qt" data-q="3"><path class="oxc" d="M0 420H152"/><text x="0" y="400">Sinirlər</text><text class="alt" x="0" y="415">3. açıq və gizli bağ</text></g><g class="qt" data-q="4"><path class="oxc" d="M0 344H170"/><text x="0" y="324">Yollar</text><text class="alt" x="0" y="339">4. hər sınağın yolu</text></g><g class="qt" data-q="5"><path class="oxc" d="M0 262H194"/><text x="0" y="242">Yaddaş</text><text class="alt" x="0" y="257">5. keçmiş pozulmalar</text></g><g class="qt" data-q="6"><path class="oxc" d="M0 178H208"/><text x="0" y="158">Qaydalar</text><text class="alt" x="0" y="173">6. toxunulmaz yerlər</text></g><g class="qt" data-q="7"><path class="oxc" d="M0 86H214"/><text x="0" y="66">Beyin</text><text class="alt" x="0" y="81">7. qərar</text></g>
+      </svg>
+      <figcaption class="serh">Qırmızı xətt — bir dəyişikliyin siqnalı: papkadan başlayır, hüceyrədən və sinirdən keçib beyinə çatır.</figcaption>
+    </figure>
+    <ol class="qatlar">
+      <li data-q="1"><h3>Quruluş <span>1-ci qat, kök</span></h3><dl><dt>Nəyə baxır</dt><dd>Bütün papkalara. Başqalarının hazır kitabxanalarına və avtomatik yaranan fayllara baxılmır, açar və parol faylları açılmır.</dd><dt>Nə tapır</dt><dd>Hansı fayl hansı dildədir, proqram haradan başlayır, sınaqlar haradadır, kim kimin üstündə durur.</dd><dt>Hara yazır</dt><dd><code>.tor/XERITE.md</code></dd></dl></li>
+      <li data-q="2"><h3>Hüceyrələr <span>2-ci qat</span></h3><dl><dt>Nəyə baxır</dt><dd>Hər faylın içinə, onun öz dilində.</dd><dt>Nə tapır</dt><dd>Kodun adı olan hər hissəsi bir hüceyrədir: funksiya, ayar, cədvəl, ünvan, ekran düyməsi, üslub.</dd><dt>Hara yazır</dt><dd><code>.tor/2-huceyre/</code></dd></dl></li>
+      <li data-q="3"><h3>Sinirlər <span>3-cü qat</span></h3><dl><dt>Nəyə baxır</dt><dd>Hüceyrələrin bir-birini necə tanıdığına.</dd><dt>Nə tapır</dt><dd>Açıq bağ: biri o birini çağırır və ya oxuyur. Gizli bağ: eyni ad, eyni ayar, eyni cədvəl, biri yazır, o biri oxuyur. Hər sinirin gücü var.</dd><dt>Hara yazır</dt><dd><code>.tor/3-sinir/</code></dd></dl></li>
+      <li data-q="4"><h3>Yollar <span>4-cü qat</span></h3><dl><dt>Nəyə baxır</dt><dd>Sınaqların işləyəndə haradan keçdiyinə.</dd><dt>Nə tapır</dt><dd>Hər sınağın başdan-sona yolu. Sınaq dəyişən yerdən keçmirsə, çox vaxt pozulmur və siyahıdan çıxır.</dd><dt>Hara yazır</dt><dd><code>.tor/4-yol/</code></dd></dl></li>
+      <li data-q="5"><h3>Yaddaş <span>5-ci qat</span></h3><dl><dt>Nəyə baxır</dt><dd>Kodun əvvəlki dəyişikliklərinə (git) və yoxlamaların nəticəsinə.</dd><dt>Nə tapır</dt><dd>Həmişə birlikdə dəyişən yerlər və bir dəfə sınmış bağlar. Onların siniri güclənir.</dd><dt>Hara yazır</dt><dd><code>.tor/5-yaddas/</code></dd></dl></li>
+      <li data-q="6"><h3>Qaydalar <span>6-cı qat</span></h3><dl><dt>Nəyə baxır</dt><dd>Sahibin sözünə və layihənin öz nizamına.</dd><dt>Nə tapır</dt><dd>Qorunan yerlər, həmişə birlikdə gəzən fayllar, bir-birini çağırmamalı olan papkalar.</dd><dt>Hara yazır</dt><dd><code>.tor/6-qayda/</code></dd></dl></li>
+      <li data-q="7"><h3>Beyin <span>7-ci qat, ən üst</span></h3><dl><dt>Nəyə baxır</dt><dd>Aşağıdakı altı qatın hamısına birdən.</dd><dt>Nə tapır</dt><dd>Hər yer üçün pozulma ehtimalı. Siyahı ən təhlükəlidən başlayır. İstəsəniz, özünü imtahan edib dəqiqliyini də yazır.</dd><dt>Hara yazır</dt><dd><code>.tor/7-beyin/</code></dd></dl></li>
+    </ol>
+  </div>
+</section>
+
+<section id="numune">
+  <h2>Misal: kiçik bir proqram</h2>
+  <p>Bu, yalnız misaldır: işi göstərmək üçün uydurulmuş «gün planı» proqramı, 12 fayl və 6 sınaq. Öz layihənizdə bunların yerində sizin fayllarınız olur. Nəyi dəyişdiyinizi seçin. Yanan yerlər torun öz cavabıdır. Sonra həmin yeri həqiqətən dəyişdik və nəyin sındığını altda yazdıq.</p>
+  <div class="canli">
+    <fieldset class="sec"><legend>Nəyi dəyişirsiniz?</legend><label><input type="radio" name="hal" value="vaxt">Vaxtın yazılışını: «saat» əvəzinə «st»</label><label><input type="radio" name="hal" value="xeber" checked>Hadisənin adını: «siyahi.deyisdi» → «siyahi.yenilendi»</label><label><input type="radio" name="hal" value="hesabat">Hesabatın ayırıcısını: «;» əvəzinə «,»</label><label><input type="radio" name="hal" value="ayar">Ayarın adını: «fasileFaizi» → «faiz»</label><label><input type="radio" name="hal" value="sablon">Vərəq şablonunda xananın adını: «cem» → «umumi»</label><label><input type="radio" name="hal" value="uslub">Yuxarıdakı cəmin üslub adını: «siyahi-cem» → «cem-yeri»</label></fieldset>
+    <figure class="lovhe">
+      <svg class="sebeke" viewBox="0 0 360 372" role="img" aria-label="Misal proqramın faylları və aralarındakı əlaqələr"><path class="xt g" data-x="ayar-siyahi" d="M176 338Q193.2 253.2 236 178"/><path class="xt g" data-x="ayar-proqram" d="M176 338Q156.7 185.2 186 34"/><path class="xt g yan" data-x="ekran-sehife" d="M58 84Q60.0 141.1 44 196"/><path class="xt" data-x="ekran-vaxt" d="M58 84Q124.2 151.4 166 236"/><path class="xt yan" data-x="ekran-siyahi" d="M58 84Q154.5 116.8 236 178"/><path class="xt g yan" data-x="ekran-uslub" d="M58 84Q88.3 189.9 84 300"/><path class="xt" data-x="bildiris-vaxt" d="M304 88Q246.8 173.0 166 236"/><path class="xt" data-x="siyahi-vaxt" d="M236 178Q205.6 212.6 166 236"/><path class="xt" data-x="vaxt-vereq" d="M166 236Q237.7 222.5 310 232"/><path class="xt" data-x="ekran-hadise" d="M58 84Q113.3 102.8 160 138"/><path class="xt" data-x="bildiris-hadise" d="M304 88Q236.0 124.5 160 138"/><path class="xt" data-x="hadise-proqram" d="M160 138Q164.7 83.9 186 34"/><path class="xt" data-x="sablon-vaxt" d="M292 324Q222.0 290.1 166 236"/><path class="xt" data-x="hesabat-vaxt" d="M236 276Q197.8 261.6 166 236"/><path class="xt g" data-x="sehife-uslub" d="M44 196Q72.3 244.8 84 300"/><path class="xt g" data-x="sablon-uslub" d="M84 300Q189.9 295.4 292 324"/><path class="xt" data-x="hadise-siyahi" d="M160 138Q201.2 151.9 236 178"/><path class="xt" data-x="hesabat-proqram" d="M236 276Q191.6 159.0 186 34"/><path class="xt g" data-x="ekran-hesabat" d="M58 84Q162.4 165.8 236 276"/><path class="xt g" data-x="hesabat-sablon" d="M292 324Q260.2 304.5 236 276"/><path class="xt g" data-x="bildiris-hesabat" d="M304 88Q285.0 187.4 236 276"/><path class="xt g" data-x="hesabat-vereq" d="M236 276Q269.5 248.1 310 232"/><path class="xt" data-x="hesabat-siyahi" d="M236 276Q228.2 227.0 236 178"/><path class="xt" data-x="bildiris-proqram" d="M304 88Q240.7 70.4 186 34"/><path class="xt yan" data-x="proqram-siyahi" d="M186 34Q222.5 102.0 236 178"/><path class="xt" data-x="proqram-vereq" d="M186 34Q263.8 123.1 310 232"/><path class="xt" data-x="sablon-siyahi" d="M292 324Q252.3 255.5 236 178"/><path class="xt" data-x="bildiris-siyahi" d="M304 88Q277.2 138.4 236 178"/><path class="xt yan" data-x="siyahi-vereq" d="M236 178Q277.3 199.1 310 232"/><path class="xt g" data-x="ekran-vereq" d="M58 84Q195.8 137.8 310 232"/><path class="xt g" data-x="sablon-vereq" d="M292 324Q293.6 276.6 310 232"/><path class="xt g" data-x="bildiris-vereq" d="M304 88Q318.5 159.5 310 232"/><g data-d="proqram" class="y2"><circle cx="186" cy="34" r="9"/><text x="186" y="60" text-anchor="middle">Proqram</text></g><g data-d="ekran" class="y3"><circle cx="58" cy="84" r="9"/><text x="58" y="110" text-anchor="middle">Ekran kodu</text></g><g data-d="sehife" class="y3"><circle cx="44" cy="196" r="9"/><text x="44" y="222" text-anchor="middle">Səhifə</text></g><g data-d="uslub" class="y2"><circle cx="84" cy="300" r="9"/><text x="84" y="326" text-anchor="middle">Üslub</text></g><g data-d="hadise" class=""><circle cx="160" cy="138" r="9"/><text x="160" y="164" text-anchor="middle">Hadisələr</text></g><g data-d="bildiris" class="y2"><circle cx="304" cy="88" r="9"/><text x="304" y="114" text-anchor="middle">Bildiriş</text></g><g data-d="siyahi" class="bas"><circle cx="236" cy="178" r="9"/><text x="236" y="204" text-anchor="middle">Siyahı</text></g><g data-d="vaxt" class=""><circle cx="166" cy="236" r="9"/><text x="166" y="262" text-anchor="middle">Vaxt</text></g><g data-d="vereq" class="y2"><circle cx="310" cy="232" r="9"/><text x="310" y="258" text-anchor="middle">Vərəq</text></g><g data-d="sablon" class="y1"><circle cx="292" cy="324" r="9"/><text x="292" y="350" text-anchor="middle">Vərəq şablonu</text></g><g data-d="hesabat" class="y1"><circle cx="236" cy="276" r="9"/><text x="236" y="302" text-anchor="middle">Hesabat</text></g><g data-d="ayar" class=""><circle cx="176" cy="338" r="9"/><text x="176" y="364" text-anchor="middle">Ayar</text></g></svg>
+      <ul class="acar"><li><i class="a0"></i>dəyişən</li><li><i class="a3"></i>güclü</li><li><i class="a2"></i>orta</li><li><i class="a1"></i>zəif</li><li>kəsik-kəsik xətt — gizli əlaqə</li></ul>
+    </figure>
+    <div class="cavab" id="cavab" aria-live="polite"><div><h3>Tor yazıdan əvvəl dedi</h3><ul><li><b>Ekran kodu</b>güclü<small>eyni adı işlədir: «siyahi.deyisdi»</small></li><li><b>Səhifə</b>güclü<small>eyni adı işlədir: «siyahi-cem»</small></li><li><b>Üslub</b>orta<small>eyni adı işlədir: «siyahi-cem»</small></li><li><b>Proqram</b>orta<small>onu çağırır</small></li><li><b>Vərəq</b>orta<small>eyni məlumatı oxuyur: «setirler»</small></li></ul><p class="qeyd">və daha 1 yer, zəifləyə-zəifləyə</p></div><div><h3>Sonra həqiqətən dəyişdik</h3><p class="sinan">Heç bir sınaq bunu görmədi: ekranı yoxlayan sınaq köhnə adı özü yazır. Qırığı yalnız tor dedi.</p><p style="margin-top:12px">Yazılan kimi dedi: «siyahi.deyisdi» indi «siyahi.yenilendi» adlanır, amma köhnə adla qalan yer var. Harada: Ekran kodu (<code>ekran/ekran.js</code>, sətir 5).</p></div></div>
+  </div>
+</section>
+
+<section id="qosulma">
+  <h2>Layihəyə qoşulanda nə edir</h2>
+  <p>Bir komanda kifayətdir, onu da AI yazır. Layihənin kodu dəyişmir.</p>
+  <p>Sınaqlar yalnız inandığınız layihədə işlədilir. Onlar əsl bazaya, hesaba və ya sənədə toxunursa, layihə sınaqsız qoşulur: aşağıdakı 6-cı addım buraxılır.</p>
+  <ol class="addim">
+    <li><b>Papkaları gəzir.</b> Başqalarının hazır kitabxanalarına və avtomatik yaranan fayllara baxmır. Açar və parol fayllarını açmır.</li>
+    <li><b>Hər faylı öz dilində oxuyur.</b> JavaScript, TypeScript və Python dərindən oxunur. Qalan 23 dil və fayl növü (HTML, CSS, SQL, PowerShell, JSON, YAML və başqaları) adları, işləri və bağları ilə oxunur.</li>
+    <li><b>Hüceyrələri qurur.</b> Hər funksiya, ayar, cədvəl, ekran düyməsi, üslub bir hüceyrə olur.</li>
+    <li><b>Sinirləri çəkir.</b> Kim kimi çağırır, kim kimin yazdığını oxuyur, kim eyni adı gözləyir. Hər sinirin gücü var.</li>
+    <li><b>Keçmişi oxuyur.</b> Kodun əvvəlki dəyişikliklərinə baxıb həmişə birlikdə dəyişən faylları tapır.</li>
+    <li><b>Sınaqların yolunu yazır.</b> Hər sınağı layihənin öz qovluğunda bir dəfə işlədir və hansı hüceyrələrdən keçdiyini qeyd edir. Sınaqları özü altı növdə işlədə bilir: node:test, vitest, jest, mocha, unittest, pytest. Başqa növdə bunu deyir, sınağı AI layihənin öz komandası ilə işlədir.</li>
+    <li><b>Xəritəni yazır.</b> Hamısını bir vərəqə yığır: proqram haradan başlayır, nə nəyin üstündə durur.</li>
+  </ol>
+  <p style="margin-top:18px">Bundan əlavə, tor özünü imtahan edə bilir. Bu, ayrıca komandadır və razılığınızı istəyir: müvəqqəti nüsxədə kodu qəsdən pozur və əvvəlcədən tapıb-tapmadığını sayır. Sınaqları əsl bazaya, hesaba və ya sənədə toxunan layihədə işlədilmir.</p>
+  <p style="margin-top:22px">Böyük layihəni də götürür: 1243 fayllıq bir layihədə 52 min hüceyrə və 520 min sinir çıxdı.</p>
+  <div class="agac">
+    <h3>Nəyi hara yazır</h3>
+    <p>Qoşulanda layihənin öz papkasında <code>.tor</code> adlı yeni qovluq yaranır. Torun yazdığı hər şey oradadır, layihənin öz fayllarına heç nə yazılmır.</p>
+    <ul><li><code>.tor/XERITE.md</code><span>proqramın xəritəsi, oxumaq üçün</span></li><li><code>.tor/2-huceyre/</code><span>hər faylın hüceyrələri</span></li><li><code>.tor/3-sinir/</code><span>son düz hal: yenisi onunla tutuşdurulur</span></li><li><code>.tor/4-yol/</code><span>hər sınağın keçdiyi yol</span></li><li><code>.tor/5-yaddas/</code><span>keçmiş dəyişikliklər, pozulmalar, öyrənilən çəkilər</span></li><li><code>.tor/6-qayda/</code><span>qaydalar; əllə dəyişmək olar</span></li><li><code>.tor/7-beyin/</code><span>öz imtahanının nəticəsi (imtahan olubsa)</span></li><li><code>.tor/ayar.json</code><span>hansı papkaya baxılmasın</span></li></ul>
+  </div>
+</section>
+
+<section id="siqnal">
+  <h2>Siqnal necə yayılır</h2>
+  <p>Dəyişən hüceyrə yanır. Siqnal sinirlərlə qonşulara keçir və hər addımda zəifləyir. Nadir ad güclü sinir verir: «siyahi.deyisdi» iki yerdə yazılıbsa, onlar çox güman bağlıdır. Hər yerdə işlənən «ad» və ya «id» isə demək olar ki, siqnal keçirmir.</p>
+  <p>Sonda qərar neyronu hər yer üçün əlamətləri toplayır: siqnal nə qədər güclü çatdı, neçə yolla çatdı, bu yer sınağın yolundadırmı, adı oxşayırmı. Hər əlamətin öz çəkisi var; çəkilər öyrətmə layihələrində qəsdən edilən pozuntulardan öyrənilib. Nəticə bir ehtimaldır: güclü, orta və ya zəif. «Güclü» — əvvəl bura baxın deməkdir: imtahanda «güclü» yazılan 10 yerdən təxminən 1-i həqiqətən pozulmuşdu.</p>
+  <p>Bu, sadə hesablamadır, danışan AI deyil. Ona görə internet və abunə istəmir, cavabı da hər dəfə eynidir.</p>
+</section>
+
+<section id="qapilar">
+  <h2>Üç qapı</h2>
+  <p>Dəyişiklik hazır sayılana qədər üç dəfə yoxlanır. Birinci qapı proqnozdur, üçüncü qapı sübutdur.</p>
+  <ol class="qapilar">
+    <li><h3>Yazılmazdan əvvəl</h3><p>AI planını deyir, tor cavab verir: hansı yerlərə baxmaq lazımdır. Yeni kodu da fayla yazılmazdan əvvəl yoxlayır: qırıq və ya gizli bağ görəndə yazmanı bir dəfə dayandırır, AI təkrar etsə, buraxır. Bir neçə fayla toxunan zərərsiz işdə də dayandıra bilər, qırığın çoxunu isə görməyə bilər.</p><p class="ne">komanda: <code>sual</code>. Tor yazmanı dayandıra bilsin deyə «qarmaq» da qoşulmalıdır: bu, Claude Code-un ayarıdır, kod yazılanda toru özü işə salır.</p></li>
+    <li><h3>Yazılan kimi</h3><p>Qırılan əlaqəni deyir: silinən ad hələ çağırılır, parametr çatmır, ad bir tərəfdə dəyişib, o biri tərəfdə köhnə qalıb.</p><p class="ne">komanda: <code>bax</code></p></li>
+    <li><h3>Bitəndə</h3><p>İş gedərkən yalnız dəyən sınaqları, işin sonunda hamısını işlədir. Hökmü onlar verir, ötürülən sınaq keçmiş sayılmır. Pozulan nə varsa, yaddaşa yazılır və növbəti dəfə daha güclü yanır.</p><p class="ne">komanda: <code>yoxla</code></p></li>
+  </ol>
+</section>
+
+<section id="gizli">
+  <h2>Gizli əlaqələr</h2>
+  <p>Belə pozulmalar asan gözdən qaçır. Tor bu bağları adından tanıyır:</p>
+  <ul class="siyahi">
+    <li><b>Hadisə və onu gözləyən</b>«Siyahı dəyişdi» hadisəsinin adı bir yerdə dəyişir, ekran köhnə adı gözləyir və susur.</li>
+    <li><b>Yazan və oxuyan</b>Hesabatın ayırıcı işarəsi dəyişir, onu oxuyan yer sütunları qarışdırır.</li>
+    <li><b>Ayar və onu işlədən</b>Ayar faylında ad dəyişir, kod köhnə adı axtarır və boş dəyər alır.</li>
+    <li><b>Baza sütunu</b>Cədvəldə sütunun adı dəyişir, hesabatdakı sorğu köhnəni soruşur.</li>
+    <li><b>Ünvan</b>Serverdə ünvan dəyişir, düymə köhnə ünvana gedir.</li>
+    <li><b>Ekran, üslub və kod</b>Düymənin üslub adı dəyişir, onu tapan kod düyməni görmür.</li>
+    <li><b>Şablondakı xana</b>Məktubda «&#123;ad&#125;» xanası qalır, kod isə həmin məlumatı artıq başqa ad altında göndərir.</li>
+    <li><b>Ortaq saxlanan şey</b>Bir funksiya ortaq siyahını boşaldır, o biri ona hələ dolu kimi baxır.</li>
+    <li><b>Yüklənmə sırası</b>Faylların qoşulma sırası dəyişir, qaydalar başqa ardıcıllıqla işləyir.</li>
+  </ul>
+</section>
+
+<section id="qaydalar">
+  <h2>Qaydalar</h2>
+  <ol class="qayda">
+    <li>Tora sual verilməmiş kod yazılmır.</li>
+    <li>«Güclü» və «gizli» yazılan yerlər açılıb oxunur. Onlar da dəyişməlidirsə, hamısı bir işdə dəyişir.</li>
+    <li>Dəyişən yerdən heç bir sınaq keçmirsə, bu açıq deyilir: yoxlanmayıb.</li>
+    <li>Yeni bacarıq öz sınağı ilə gəlir. Sınağı olan bacarığı tor sonrakı hər dəyişiklikdə qoruyur.</li>
+    <li>Sonradan tapılan pozulma tora öyrədilir ki, ikinci dəfə olmasın.</li>
+    <li>Toxunulmaz yer yalnız sahibin sözü ilə qoyulur və götürülür. Bu, kilid deyil: qarmaq bir dəfə dayandırır, AI təkrar etsə, keçir.</li>
+    <li>Tor kodu özü dəyişmir. Qarmaq qoşulubsa, yazmanı bir dəfə dayandırır; qoşulmayıbsa, özü işə düşmür, yalnız AI soruşanda cavab verir. Açar və parol fayllarını açmır, kodun içində tanıdığı parolun yerinə öz fayllarında nişan qoyur.</li>
+  </ol>
+  <p style="margin-top:18px">Qarmaq hər yazını yoxlayır, amma AI-nin əvvəlcə tora sual verib-vermədiyini görmür: birinci qaydaya əməl etmək AI-dən asılıdır. Qarmaq özü qoşulmur, bir dəfə sizin icazənizlə qoşulur. Hələ canlı işdə sınanmayıb, yalnız hazır nümunələrlə. Adətən yarım saniyə çəkir; minlərlə faylı olan layihədə 8 saniyəyə qədər gözlədə bilər. Vaxta çatmasa, işi dayandırmır, amma «yoxlanmadı» deyir; üç dəfə çatmasa, 10 dəqiqə yoxlamır.</p>
+</section>
+
+<section id="harada">
+  <h2>Layihənizdə necə işlədilir</h2>
+  <h3 style="margin-top:22px">Saxlamaq</h3>
+  <p style="margin-top:8px">Torun bütün kodu bu səhifənin durduğu qovluqdadır: <code>neuron-map</code>. Qovluğu istədiyiniz yerə köçürün: diskə, başqa kompüterə, GitHub-a. İnternet və açar istəmir, kompüterdə yalnız Node olmalıdır (JavaScript işlədən pulsuz proqram). Layihənin öz içinə qoymaq məsləhət deyil: onun sınaq komandası torun yoxlamalarını da işlədə bilər.</p>
+  <h3 style="margin-top:34px">Qoşmaq</h3>
+  <p style="margin-top:8px">AI-yə qovluğun yerini göstərin və deyin: «bu layihəni tora qoş». Hər dəfə yer göstərməmək üçün AI qovluğu bir dəfə öz bacarıqlarına köçürə bilər, bunu da siz deyəndə edir. Qovluğu sonradan başqa yerə köçürsəniz, AI-yə yeni yerini deyin.</p>
+  <h3 style="margin-top:34px">Papkalarla nə edir</h3>
+  <p style="margin-top:8px">Papkaların adı necə olur-olsun, tor onları özü gəzir və hər faylı növünə görə işlədir:</p>
+  <div class="agac"><ul>
+    <li><code>kod</code><span>hər funksiya bir hüceyrə olur, çağırışlar isə sinir</span></li>
+    <li><code>ayar</code><span>hər açar bir hüceyrədir, onu oxuyan kodla bağlanır</span></li>
+    <li><code>ekran</code><span>düymələr və üslublar onları tapan kodla bağlanır</span></li>
+    <li><code>baza</code><span>cədvəl və sütunlar onları soruşan kodla bağlanır</span></li>
+    <li><code>sınaqlar</code><span>hər sınağın kodda keçdiyi yol yazılır</span></li>
+    <li><code>hazır kitabxanalar</code><span>baxılmır</span></li>
+    <li><code>açar və parol faylları</code><span>açılmır</span></li>
+  </ul></div>
+  <h3 style="margin-top:34px">Layihə böyüyəndə</h3>
+  <p style="margin-top:8px">Tor özünü layihənin dəyişiklik tarixçəsi (git) ilə yoxlayır: keçmişdə birlikdə dəyişən yerləri tapardımı? Köhnə yazılardan öyrənir, ən yenilərində özünə imtahan verir. Yaxşılaşmayıbsa, öyrəndiyini işlətmir. Layihə xeyli böyüyəndə bunu özü təkrarlayır və hansı qovluqda zəif olduğunu adı ilə deyir. Tarixçə yoxdursa və ya azdırsa, hazır biliyi ilə işləyir.</p>
+  <h3 style="margin-top:34px">Gündəlik iş</h3>
+  <p style="margin-top:8px">Siz işi adi sözlə deyirsiniz. Aşağıdakıları AI layihənin qovluğundan yazır. <code>tor</code> qısa yazılışdır, tam halı: <code>node "qovluğun yeri/tor.mjs"</code>. Dırnaqdakı sözlər misaldır.</p>
+  <div class="agac emrler"><ul>
+    <li><code>tor qos "qovluq" --tam</code><span>bir dəfə: xəritəni qurur; <code>--tam</code> yazılanda sınaqları da işlədib yolunu yazır</span></li>
+    <li><code>tor sual "hesabatın yazılması"</code><span>hər işdən əvvəl; sözü axtarır, mənanı yox, ona görə AI koddakı adı yazır</span></li>
+    <li><code>tor bax</code><span>yazılan kimi</span></li>
+    <li><code>tor yoxla</code><span>bitəndə</span></li>
+    <li><code>tor uygun</code><span>istəyəndə: tor özünü git keçmişi ilə yoxlayır; layihə böyüyəndə bunu özü edir</span></li>
+    <li><code>tor goster</code><span>istəyəndə: şəbəkənin şəkli; fayla toxunanda nəyə dəyəcəyi işıqlanır</span></li>
+    <li><code>tor birles bir iki</code><span>iki budağı kənarda birləşdirib yoxlayır</span></li>
+    <li><code>tor imtahan --razi</code><span>istəyəndə: tor özünü nüsxədə yoxlayır</span></li>
+  </ul></div>
+</section>
+
+<section id="deqiqlik">
+  <h2>Nə qədər dəqiqdir</h2>
+  <p>Kor imtahan odur ki, tor cavabı əvvəlcədən verir, düzünü isə bilmir. Belə üç imtahan olub. Layihələri və dəyişiklikləri toru görməyən AI köməkçiləri imtahan üçün yazıb və gizli bağları qəsdən qoyub, ona görə əsl layihədə rəqəmlər başqa ola bilər. Sonra hər dəyişiklik həqiqətən edildi və sınaqlar işlədi. İmtahanlar arasında tor düzəldilib, ona görə ən yenisi üçüncüdür.</p>
+  <div class="olcu"><figure><figcaption>Uğursuz sınaq siyahıda idi</figcaption><div class="cub"><span>1-ci imtahan</span><span class="yol"><i style="width:100%"></i><span style="--e:100%">100 %</span></span></div><div class="cub"><span>2-ci imtahan</span><span class="yol"><i style="width:100%"></i><span style="--e:100%">100 %</span></span></div><div class="cub son"><span>3-cü imtahan</span><span class="yol"><i style="width:100%"></i><span style="--e:100%">100 %</span></span></div></figure><figure><figcaption>Pozulan yer siyahıda idi</figcaption><div class="cub"><span>1-ci imtahan</span><span class="yol"><i style="width:76%"></i><span style="--e:76%">76 %</span></span></div><div class="cub"><span>2-ci imtahan</span><span class="yol"><i style="width:80%"></i><span style="--e:80%">80 %</span></span></div><div class="cub son"><span>3-cü imtahan</span><span class="yol"><i style="width:88%"></i><span style="--e:88%">88 %</span></span></div><div class="cub iri"><span>Böyük layihə</span><span class="yol"><i style="width:54%"></i><span style="--e:54%">54 %</span></span></div></figure><figure><figcaption>Siyahıda heç olmasa bir düz yer vardı</figcaption><div class="cub"><span>1-ci imtahan</span><span class="yol"><i style="width:100%"></i><span style="--e:100%">100 %</span></span></div><div class="cub"><span>2-ci imtahan</span><span class="yol"><i style="width:100%"></i><span style="--e:100%">100 %</span></span></div><div class="cub son"><span>3-cü imtahan</span><span class="yol"><i style="width:100%"></i><span style="--e:100%">100 %</span></span></div></figure></div>
+  <p class="hedef">Boz xətt hədəfdir: 90 %. Pozulan yeri tapmaqda tor hədəfə hələ çatmayıb: kiçik layihələrdə 88 %, böyük layihədə 54 % (1.5.2; bu, başqa ölçüdür, aşağıda).</p>
+  <h3 style="margin:36px 0 10px">Ən yeni ölçü: böyük əsl layihə, 1.5.2</h3>
+  <p>Böyük bir əsl layihənin keçmişindən tora göstərilməyən 59 dəyişiklik götürüldü. Hər dəyişiklikdə tora bir yer deyildi, birlikdə dəyişən qalan yerlər (cəmi 207) gizlədildi. Onlardan 111-i (54 %) torun ilk 100 yerində idi, 55-i (27 %) ilk 10-da. Bu, yarıdan bir az çoxdur: böyük layihədə siyahı ipucudur, sübut sınaqlardır.</p>
+  <p>Həmin layihənin 33 işlək buraxılışında tor «dəqiq qırıq» sözünü yalandan 12 dəfə dedi; 1.5.0-da bu, 142 idi. Bilərəkdən dəyişdirilən 51 addan 51-ni isə tutdu.</p>
+  <h3 style="margin:32px 0 10px">Əvvəlki ölçülər</h3>
+  <p>Kor imtahanlar kiçik layihələrdə idi. Böyük layihədə yeri tapmaq xeyli çətindir: 1243 fayllıq əsl bir layihənin keçmişindən toru öyrətməyə qatılmayan 16 düzəliş götürüldü, pozulan 51 yerdən 20-si 100 yerlik siyahıda idi. Tor həmin layihənin tarixçəsindən öyrənəndən sonra 21-i, 200 yerlik siyahıda isə 26-sı oldu. Artım kiçikdir və yalnız bir böyük layihədə ölçülüb. Orada sınaqların yolu yazılmamışdı, ona görə «hansı sınaq pozulur» siyahısı böyük layihədə ölçülməyib. Birinci və ikinci imtahanın layihələri toru öyrətməyə yalnız imtahandan sonra qatılıb, üçüncününkülər qatılmayıb.</p>
+  <h3 style="margin-top:34px">Kor imtahanlar: kod yazılmazdan əvvəl verilən cavab</h3>
+  <div class="surus"><table aria-label="Kor imtahanlar: kod yazılmazdan əvvəl verilən cavab"><thead><tr><th scope="col">İmtahan</th><th scope="col">Uğursuz sınaq</th><th scope="col">Pozulan yer</th><th scope="col">Siyahıda düz yer vardı</th><th scope="col">«Bax, bura qırıldı» dedi</th><th scope="col">Zərərsiz dəyişikliyə «qırıldı» dedi</th></tr></thead><tbody><tr><th scope="row">1-ci, 2 layihə</th><td>83 / 83</td><td>48 / 63</td><td>38 / 38</td><td>6 / 38</td><td>0 / 14</td></tr><tr><th scope="row">2-ci, 3 layihə</th><td>123 / 123</td><td>65 / 81</td><td>57 / 57</td><td>2 / 57</td><td>0 / 21</td></tr><tr><th scope="row">3-cü, 3 layihə</th><td>113 / 113</td><td>74 / 84</td><td>57 / 57</td><td>11 / 57</td><td>1 / 21</td></tr><tr><th scope="row">Böyük layihə, 16 düzəliş</th><td>ölçülməyib</td><td>23 / 51</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+  <p class="hedef">Bu rəqəmlər sınaqların yolu yazılandan sonradır. Yol yazılmayanda ikinci imtahanda uğursuz sınaqların 95 %-i siyahıda idi və siyahı az qala bütün sınaqları tuturdu. Birinci imtahanın ilk sayılmasında 58 / 83 çıxmışdı: sayan skript 25 sınağın adını tanımırdı; skript düzəldi, torun kodu dəyişmədi. Üçüncü imtahanda zərərsiz dəyişikliyə deyilən bir «qırıldı» sözünün səbəbi sonradan düzəldilib, cədvəldə imtahanın öz rəqəmi qalır.</p>
+</section>
+
+<section id="tutmur">
+  <h2>Nəyi tutmur</h2>
+  <ul class="siyahi">
+    <li><b>Sınağı olmayan işi sübut edə bilmir.</b>Xəbərdarlıq verir, amma «düzdür» deyə bilmir.</li>
+    <li><b>Məntiq səhvini görmür.</b>Bütün adlar və əlaqələr yerindədirsə, hesab isə səhvdirsə, onu yalnız sınaq tapır.</li>
+    <li><b>Kodda yazılmayan səbəbi bilmir.</b>AI modelinin cavabı, internet, başqa proqramın yenilənməsi, saat.</li>
+    <li><b>Böyük layihədə yeri çox vaxt tapmır.</b>Özü öyrənəndən sonra da belədir, sadəcə bir az yaxşıdır. Kiçik layihədə hüceyrə yüzlərlədir, böyükdə on minlərlə. Orada sınaqların yolu yazılmalıdır ki, tor hansı sınağın pozulacağını desin.</li>
+    <li><b>Kodun içində qurulan cədvəli və hesabatın sütun sırasını dəqiq demir.</b>Sütunun adı və ya sahələrin sırası dəyişəndə orada yalnız siyahı ilə xəbərdarlıq edir.</li>
+    <li><b>Qırığı hər dəfə barmaqla göstərmir.</b>78 dəyişiklikdən 57-si nəyisə pozurdu. Tor onların hamısında siyahı ilə xəbərdarlıq etdi, amma yalnız 11-ində «bax, bura qırıldı» deyə bildi. O 11 xəbərin hamısı düz yeri göstərdi.</li>
+    <li><b>Siyahısı uzundur.</b>Orta hesabla 88 yer (layihənin təxminən beşdə biri) və sınaqların 44 %-i. Ən güclüsü əvvəldə durur: pozulan yerlərin 63 %-i ilk 10-dadır.</li>
+    <li><b>Bəzi dillərdə az yoxlanıb.</b>JavaScript, TypeScript və Python bütöv layihələrdə yoxlanıb. Go, Java, PHP, Rust və başqaları yalnız kiçik nümunələrdə.</li>
+    <li><b>Kodda açıq yazılmış hər parolu tanımır.</b>Adi sözdən ibarət parolu yanında «parol» kimi işarə olanda çox vaxt tanıyır, amma hər dəfə yox. Ona görə <code>.tor</code> qovluğu başqasına verilmir.</li>
+    <li><b>Canlı işdə hələ sınanmayıb.</b>Bütün yoxlamalar Windows, Mac və Linux-da keçir, amma qarmaq canlı Claude Code sessiyasında hələ işlədilməyib.</li>
+  </ul>
+  <p style="margin-top:18px">Ona görə 100 % sözü verilmir. Heç bir alət onu vermir: proqnoz səhv edə bilər, son sözü üçüncü qapı deyir.</p>
+</section>
+
+<section id="basqalari">
+  <h2>Böyük şirkətlər necə edir</h2>
+  <ul class="siyahi">
+    <li><b>Microsoft</b>Hər sınağın kodun hansı yerlərindən keçdiyini yazır və yalnız dəyişikliyin toxunduğu sınaqları işlədir. Bizdə bu, 4-cü qatdır.</li>
+    <li><b>Google</b>Bütün kodun əlaqə xəritəsini saxlayır, dəyişikliyin çatdığı sınaqları işlədir. Bizdə 2-ci və 3-cü qat.</li>
+    <li><b>Meta</b>Hansı sınağın uğursuz olacağını öyrədilmiş modellə seçir. Öz yazısında ayrı-ayrı uğursuz sınaqların 95 %-dən çoxunu tutduğunu deyir. Bizdə 5-ci və 7-ci qat.</li>
+  </ul>
+  <p style="margin-top:18px">Fərq budur: onlarda bu, böyük komandanın daxili sistemidir və əsasən artıq yazılmış kodda sınaq seçir. Bu paket layihəyə bir komanda ilə qoşulur, gizli ad bağlarını da görür və sualı kod yazılmazdan əvvəl qəbul edir.</p>
+</section>
+
+<section id="paket">
+  <h2>Paketin içi</h2>
+  <p>Paket bir qovluqdur, torun bütün kodu onun içindədir. Kompüterdə yalnız Node olmalıdır (JavaScript işlədən pulsuz proqram), Python layihəsi üçün həm də Python.</p>
+  <p>İstəməsəniz, AI-yə «toru ayır» deyin: <code>.tor</code> qovluğu və qarmaq çıxarılır, kodunuz olduğu kimi qalır.</p>
+  <div class="agac"><h3><code>neuron-map/</code></h3><ul><li><code>NEURON-MAP.html</code><span>bu səhifə</span></li><li><code>README.md</code><span>qısa təlimat: saxlamaq, qoşmaq, işlətmək</span></li><li><code>SKILL.md</code><span>AI-nin toru necə işlətməsinin qaydası</span></li><li><code>tor.mjs</code><span>bütün komandalar buradan işləyir</span></li><li><code>lib/</code><span>torun özü: oxuyanlar, sinirlər, siqnal, beyin</span></li><li><code>qarmaq/</code><span>Claude Code yazanda torun özü işə düşməsi üçün</span></li><li><code>numune/</code><span>yuxarıdakı misal proqram</span></li><li><code>sinaq/</code><span>torun öz yoxlamaları</span></li><li><code>sened/</code><span>texniki quruluş, dəqiqlik, mənbələr</span></li></ul></div>
+  <div style="margin-top:26px"><details><summary>Hüceyrə nədir</summary><p>Fayl, funksiya, sinif, sabit, cədvəl, ekran elementi, üslub və ya ayar. Hər birinin ünvanı var, yuxarıdakı misalda: <code>src/vaxt.js#vaxt</code>. Tor kodun özünü köçürmür: hissənin adını, sətir nömrəsini, dəyişib-dəyişmədiyini bilmək üçün qısa nişanını, həm də kodda dırnaq içində yazılan mətnləri və şərhlərin əvvəlini saxlayır. Orada şəxsi söz varsa, <code>.tor</code>-a da düşür.</p></details><details><summary>Sinirin növləri</summary><p><b>Açıq:</b> çağırır, oxuyur, ondan yaranır, onu əvəz edir, faylı qoşur, içində durur.</p><p><b>Gizli:</b> eyni ad (hadisə, ayar, tərcümə, üslub), eyni sahə, baza cədvəli və sütunu, ünvan, fayl, ortaq saxlanan hal, cüt iş (biri yazır, o biri oxuyur), yüklənmə sırası, keçmişdə birlikdə dəyişmə, eyni sınağın yolu.</p><p>Gizli sinirin gücü adın nadirliyindən asılıdır: iki yerdə keçən ad güclü bağdır, iyirmi yerdə keçən ad zəif.</p></details><details><summary>Siqnalın düsturu</summary><p>Siqnal dəyişən hüceyrədən çıxır və hər addımda sinirlərin gücünə görə bölünür. Hər addımda dördə biri başlanğıca qayıdır, cəmi 8 addım. Ona görə uzağa getdikcə zəifləyir və hər yer birdən yanmır.</p><pre>S(t+1) = 0,25 × başlanğıc + 0,75 × Σ S(t) × sinirin gücü / max(1, çıxan güclərin cəmi)</pre><p>Yanında iki ölçü də var: ən güclü bir yol (izah onunla göstərilir) və ən güclü üç yolun cəmi.</p></details><details><summary>Qərar neyronu</summary><p>Hər yerin 12–15 əlaməti var: siqnalın gücü, sırası, yolların sayı, birbaşa bağ, adın oxşarlığı, yaxınlıq, sınağın yolu, keçmişdə nə qədər dəyişməsi. Neyron onları çəkilərlə toplayıb ehtimala çevirir:</p><pre>P = 1 / (1 + e^−(w₀ + w₁x₁ + w₂x₂ + …))</pre><p>Beş neyron var: ikisi sınaqlar, ikisi kod, biri ayar və şablon üçün. Çəkilər yeddi öyrətmə layihəsindən və bir böyük layihənin keçmişindən öyrənilib. Layihənin öz imtahanı yalnız sınaqlara aid ikisini dəqiqləşdirir.</p></details><details><summary>Siyahıdan nə vaxt çıxır</summary><p>Sınağın yolu yazılıbsa və dəyişən yerdən keçmirsə, həmin sınaq siyahıdan çıxır. Yolu bilinməyən yerdə (üslub, ayar, şablon) tor adlara baxır və ehtimalı az olan sınaqları yenə çıxarır: orada siyahı yalnız ehtimaldır.</p><p>Nadir hallarda çıxarılan sınaq da pozulur: birinci imtahanda yeni kod məlum olanda 83 uğursuz sınaqdan 1-i belə düşmüşdü.</p></details><details><summary>İmtahan necə aparılır</summary><p>Layihənin müvəqqəti nüsxəsi çıxarılır, orada yerlər bir-bir qəsdən pozulur: şərt tərsinə çevrilir, ad dəyişir, dəyər silinir. Sınaqlar işləyir, uğursuz olanlar torun əvvəlcədən dediyi siyahı ilə tutuşdurulur. Fayla yazan, silən, bazaya, şəbəkəyə və başqa proqrama çıxan yerlər pozulmur. Belə işi çox olan layihədə pozula bilən yer az qalır: iki nümunə layihədə yerlərin 98 %-i kənarda qaldı.</p></details><details><summary>Claude Code ilə necə işləyir</summary><p>Qarmaq qoşulandan sonra dörd vaxtda işləyir. AI fayl oxuyanda gizli bağları deyir. Yazmazdan əvvəl yeni kodu yoxlayır və qırıq və ya gizli bağ görsə, bir dəfə dayandırır. Yazandan sonra nəyin qırıldığını deyir. İş bitəndə qırıq qalıbsa, xəbər verir. Deməyə sözü yoxdursa, susur. Cavab vaxta çatmasa, işi dayandırmır, yazandan sonra «yoxlanmayıb» deyir. Başqasından gələn layihədə toru öz kompüterinizdə qoşmayana qədər susur.</p></details></div>
+</section>
+
+<section id="menbeler">
+  <h2>Mənbələr</h2>
+  <ul class="menbe"><li><a href="https://learn.microsoft.com/en-us/azure/devops/pipelines/test/test-impact-analysis">Microsoft: Test Impact Analysis</a></li><li><a href="https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/45861.pdf">Google: Taming Google-Scale Continuous Testing</a></li><li><a href="https://abseil.io/resources/swe-book/html/ch23.html">Google: Software Engineering at Google, fasiləsiz yoxlama</a></li><li><a href="https://ar5iv.labs.arxiv.org/html/1810.05286">Meta: Predictive Test Selection</a></li><li><a href="https://engineering.fb.com/2024/12/19/developer-tools/glean-open-source-code-indexing/">Meta: Glean, kodun əlaqə bazası</a></li><li><a href="https://users.ece.utexas.edu/~gligoric/papers/abstracts/GligoricETAL15Ekstazi.txt">Ekstazi: sınağı keçdiyi yola görə seçmək</a></li><li><a href="https://mir.cs.illinois.edu/~marinov/publications/LegunsenETAL16StaticRTS.pdf">Koddan oxunan xəritənin həddi (Legunsen, 2016)</a></li><li><a href="https://sel4.systems/Verification/assumptions.html">seL4: sübut olunmuş proqramın şərtləri</a></li></ul>
+</section>
+</main>
+<footer><p>Neyron Xəritə 1.5.2, 29 dekabr 2026. Rəqəmlər paketin öz imtahanlarındandır; necə ölçüldüyü <code>sened/DEQIQLIK.md</code> faylında yazılıb.</p></footer>
+<script>
+{
+  const M = {"hal":[{"id":"vaxt","ad":"Vaxtın yazılışını: «saat» əvəzinə «st»","bas":["vaxt"],"yanir":[{"d":"ekran","g":3},{"d":"vereq","g":3},{"d":"bildiris","g":3},{"d":"sablon","g":2},{"d":"proqram","g":2},{"d":"sehife","g":2},{"d":"siyahi","g":2},{"d":"uslub","g":2},{"d":"hesabat","g":1}],"xett":["ekran-vaxt","vaxt-vereq","bildiris-vaxt","sablon-vereq","proqram-vereq"],"html":"\u003cdiv>\u003ch3>Tor yazıdan əvvəl dedi\u003c/h3>\u003cul>\u003cli>\u003cb>Ekran kodu\u003c/b>güclü\u003csmall>onu çağırır\u003c/small>\u003c/li>\u003cli>\u003cb>Vərəq\u003c/b>güclü\u003csmall>onu çağırır\u003c/small>\u003c/li>\u003cli>\u003cb>Bildiriş\u003c/b>güclü\u003csmall>onu çağırır\u003c/small>\u003c/li>\u003cli>\u003cb>Vərəq şablonu\u003c/b>orta\u003csmall>eyni məlumatı oxuyur: «kim»\u003c/small>\u003c/li>\u003cli>\u003cb>Proqram\u003c/b>orta\u003csmall>onu çağırır\u003c/small>\u003c/li>\u003c/ul>\u003cp class=\"qeyd\">və daha 3 yer, zəifləyə-zəifləyə\u003c/p>\u003c/div>\u003cdiv>\u003ch3>Sonra həqiqətən dəyişdik\u003c/h3>\u003cp class=\"sinan\">Uğursuz olan sınaq: «siyahı dəyişəndə ekrandakı cəm təzələnir», «plan hazır olanda adama yazılır», «vərəqdə ad, cəm və iş sayı var». Tor bunu əvvəlcədən demişdi.\u003c/p>\u003c/div>"},{"id":"xeber","ad":"Hadisənin adını: «siyahi.deyisdi» → «siyahi.yenilendi»","bas":["siyahi"],"yanir":[{"d":"sehife","g":3},{"d":"ekran","g":3},{"d":"uslub","g":2},{"d":"proqram","g":2},{"d":"vereq","g":2},{"d":"bildiris","g":2},{"d":"sablon","g":1},{"d":"hesabat","g":1}],"xett":["ekran-siyahi","ekran-sehife","ekran-uslub","proqram-siyahi","siyahi-vereq"],"html":"\u003cdiv>\u003ch3>Tor yazıdan əvvəl dedi\u003c/h3>\u003cul>\u003cli>\u003cb>Ekran kodu\u003c/b>güclü\u003csmall>eyni adı işlədir: «siyahi.deyisdi»\u003c/small>\u003c/li>\u003cli>\u003cb>Səhifə\u003c/b>güclü\u003csmall>eyni adı işlədir: «siyahi-cem»\u003c/small>\u003c/li>\u003cli>\u003cb>Üslub\u003c/b>orta\u003csmall>eyni adı işlədir: «siyahi-cem»\u003c/small>\u003c/li>\u003cli>\u003cb>Proqram\u003c/b>orta\u003csmall>onu çağırır\u003c/small>\u003c/li>\u003cli>\u003cb>Vərəq\u003c/b>orta\u003csmall>eyni məlumatı oxuyur: «setirler»\u003c/small>\u003c/li>\u003c/ul>\u003cp class=\"qeyd\">və daha 1 yer, zəifləyə-zəifləyə\u003c/p>\u003c/div>\u003cdiv>\u003ch3>Sonra həqiqətən dəyişdik\u003c/h3>\u003cp class=\"sinan\">Heç bir sınaq bunu görmədi: ekranı yoxlayan sınaq köhnə adı özü yazır. Qırığı yalnız tor dedi.\u003c/p>\u003cp style=\"margin-top:12px\">Yazılan kimi dedi: «siyahi.deyisdi» indi «siyahi.yenilendi» adlanır, amma köhnə adla qalan yer var. Harada: Ekran kodu (\u003ccode>ekran/ekran.js\u003c/code>, sətir 5).\u003c/p>\u003c/div>"},{"id":"hesabat","ad":"Hesabatın ayırıcısını: «;» əvəzinə «,»","bas":["hesabat"],"yanir":[{"d":"proqram","g":3},{"d":"sablon","g":2},{"d":"sehife","g":2},{"d":"uslub","g":1},{"d":"vereq","g":1},{"d":"ekran","g":1},{"d":"siyahi","g":1},{"d":"bildiris","g":1}],"xett":["hesabat-proqram","hesabat-sablon","ekran-hesabat","ekran-sehife","ekran-uslub"],"html":"\u003cdiv>\u003ch3>Tor yazıdan əvvəl dedi\u003c/h3>\u003cul>\u003cli>\u003cb>Proqram\u003c/b>güclü\u003csmall>onu çağırır\u003c/small>\u003c/li>\u003cli>\u003cb>Vərəq şablonu\u003c/b>orta\u003csmall>eyni məlumatı oxuyur: «kim»\u003c/small>\u003c/li>\u003cli>\u003cb>Səhifə\u003c/b>orta\u003csmall>eyni adı işlədir: «siyahi-cem»\u003c/small>\u003c/li>\u003cli>\u003cb>Üslub\u003c/b>zəif\u003csmall>eyni adı işlədir: «siyahi-cem»\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv>\u003ch3>Sonra həqiqətən dəyişdik\u003c/h3>\u003cp class=\"sinan\">Uğursuz olan sınaq: «yazılan hesabat geri oxunur». Tor bunu əvvəlcədən demişdi.\u003c/p>\u003cp style=\"margin-top:12px\">Yazılan kimi dedi: ayırıcı işarə «;» indi «,» oldu, amma burada köhnəsi gözlənir. Harada: Hesabat (\u003ccode>src/hesabat.js\u003c/code>, sətir 8).\u003c/p>\u003c/div>"},{"id":"ayar","ad":"Ayarın adını: «fasileFaizi» → «faiz»","bas":["ayar"],"yanir":[{"d":"siyahi","g":3},{"d":"proqram","g":2},{"d":"vereq","g":2},{"d":"bildiris","g":2},{"d":"sablon","g":2},{"d":"sehife","g":1},{"d":"uslub","g":1},{"d":"ekran","g":1},{"d":"hesabat","g":1}],"xett":["ayar-siyahi","proqram-siyahi","siyahi-vereq","bildiris-siyahi","sablon-vereq"],"html":"\u003cdiv>\u003ch3>Tor yazıdan əvvəl dedi\u003c/h3>\u003cul>\u003cli>\u003cb>Siyahı\u003c/b>güclü\u003csmall>eyni məlumatı oxuyur: «fasileFaizi»\u003c/small>\u003c/li>\u003cli>\u003cb>Proqram\u003c/b>orta\u003csmall>onu çağırır: «fasileFaizi»\u003c/small>\u003c/li>\u003cli>\u003cb>Vərəq\u003c/b>orta\u003csmall>eyni məlumatı oxuyur: «setirler»\u003c/small>\u003c/li>\u003cli>\u003cb>Bildiriş\u003c/b>orta\u003csmall>eyni adı işlədir: «plan.hazir»\u003c/small>\u003c/li>\u003cli>\u003cb>Vərəq şablonu\u003c/b>orta\u003csmall>eyni məlumatı oxuyur: «kim»\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv>\u003ch3>Sonra həqiqətən dəyişdik\u003c/h3>\u003cp class=\"sinan\">Uğursuz olan sınaq: «2 saatdan uzun plana fasilə əlavə olunur». Tor bunu əvvəlcədən demişdi.\u003c/p>\u003cp style=\"margin-top:12px\">Yazılan kimi dedi: «fasileFaizi» açarı ayar/proqram.json faylından çıxıb, orada indi «faiz», amma kod onu hələ oxuyur. Harada: Siyahı (\u003ccode>src/siyahi.js\u003c/code>, sətir 8).\u003c/p>\u003c/div>"},{"id":"sablon","ad":"Vərəq şablonunda xananın adını: «cem» → «umumi»","bas":["sablon"],"yanir":[{"d":"vereq","g":3},{"d":"uslub","g":3},{"d":"proqram","g":2},{"d":"siyahi","g":2},{"d":"sehife","g":1},{"d":"bildiris","g":1},{"d":"ekran","g":1},{"d":"hesabat","g":1}],"xett":["sablon-vereq","sablon-uslub","proqram-vereq","siyahi-vereq"],"html":"\u003cdiv>\u003ch3>Tor yazıdan əvvəl dedi\u003c/h3>\u003cul>\u003cli>\u003cb>Vərəq\u003c/b>güclü\u003csmall>həmin faylı açır: «../sablon/vereq.html»\u003c/small>\u003c/li>\u003cli>\u003cb>Üslub\u003c/b>güclü\u003csmall>eyni adı işlədir: «vereq-cem»\u003c/small>\u003c/li>\u003cli>\u003cb>Proqram\u003c/b>orta\u003csmall>onu çağırır: «../sablon/vereq.html»\u003c/small>\u003c/li>\u003cli>\u003cb>Siyahı\u003c/b>orta\u003csmall>eyni məlumatı oxuyur: «say»\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv>\u003ch3>Sonra həqiqətən dəyişdik\u003c/h3>\u003cp class=\"sinan\">Uğursuz olan sınaq: «vərəqdə ad, cəm və iş sayı var». Tor bunu əvvəlcədən demişdi.\u003c/p>\u003c/div>"},{"id":"uslub","ad":"Yuxarıdakı cəmin üslub adını: «siyahi-cem» → «cem-yeri»","bas":["uslub"],"yanir":[{"d":"ekran","g":3},{"d":"sehife","g":3},{"d":"siyahi","g":2},{"d":"vereq","g":1},{"d":"hesabat","g":1},{"d":"sablon","g":1},{"d":"proqram","g":1},{"d":"bildiris","g":1}],"xett":["ekran-uslub","ekran-sehife","ekran-siyahi"],"html":"\u003cdiv>\u003ch3>Tor yazıdan əvvəl dedi\u003c/h3>\u003cul>\u003cli>\u003cb>Ekran kodu\u003c/b>güclü\u003csmall>eyni adı işlədir: «siyahi-cem»\u003c/small>\u003c/li>\u003cli>\u003cb>Səhifə\u003c/b>güclü\u003csmall>eyni adı işlədir: «siyahi-cem»\u003c/small>\u003c/li>\u003cli>\u003cb>Siyahı\u003c/b>orta\u003csmall>eyni adı işlədir: «siyahi.deyisdi»\u003c/small>\u003c/li>\u003c/ul>\u003c/div>\u003cdiv>\u003ch3>Sonra həqiqətən dəyişdik\u003c/h3>\u003cp class=\"sinan\">Heç bir sınaq bunu görmədi: ekranı yoxlayan sınaq köhnə adı özü yazır. Qırığı yalnız tor dedi.\u003c/p>\u003cp style=\"margin-top:12px\">Yazılan kimi dedi: «siyahi-cem» indi «cem-yeri» adlanır, amma köhnə adla qalan yer var. Harada: Ekran kodu (\u003ccode>ekran/ekran.js\u003c/code>, sətir 6).\u003c/p>\u003c/div>"}],"qalx":[0.05,0.22,0.39,0.53,0.68,0.84,1]};
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  // canlı nümunə
+  const goster = id => {
+    const h = M.hal.find(x => x.id === id); if (!h) return;
+    const guc = new Map(h.yanir.map(y => [y.d, y.g]));
+    for (const g of $$('.sebeke [data-d]')) { const d = g.dataset.d; g.setAttribute('class', h.bas.includes(d) ? 'bas' : guc.has(d) ? 'y' + guc.get(d) : ''); }
+    for (const x of $$('.sebeke [data-x]')) x.classList.toggle('yan', h.xett.includes(x.dataset.x));
+    $('#cavab').innerHTML = h.html;
+  };
+  for (const i of $$('.sec input')) i.addEventListener('change', () => goster(i.value));
+  // çertyoj: oxunan qata qədər siqnal qalxır
+  const c = $('.cizgi'), Q = $$('.qatlar > li');
+  if (c && 'IntersectionObserver' in window && matchMedia('(min-width: 860px)').matches) {
+    c.classList.add('isle'); const qoy = n => { c.style.setProperty('--qalx', M.qalx[n - 1]); for (const t of $$('.cizgi .qt')) t.classList.toggle('bu', +t.dataset.q === n); }; qoy(1);
+    const o = new IntersectionObserver(E => { for (const e of E) if (e.isIntersecting) qoy(+e.target.dataset.q); }, { rootMargin: '-35% 0px -55% 0px' }); Q.forEach(q => o.observe(q));
+  }
+}
+</script>
+</body>
+</html>
